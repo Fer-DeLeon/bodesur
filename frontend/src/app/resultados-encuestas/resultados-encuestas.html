@@ -1,0 +1,67 @@
+<div class="pantalla-bodesur">
+  
+  <!-- BARRA SUPERIOR ESTÁNDAR BODESUR -->
+  <div class="barra-superior-oscura">
+    <div class="contenedor-marca">
+      <img src="assets/Logo4.png" alt="Logo" class="logo-barra">
+      <span>BODESUR</span>
+    </div>
+  </div>
+
+  <div class="contenedor-central-resorte">
+
+    @if (errorGeneral) {
+      <div class="mensaje-error">{{ errorGeneral }}</div>
+    }
+
+    <!-- Contenedor general oculto si está cargando -->
+    <div [style.display]="cargando ? 'none' : 'flex'" class="contenedor-graficos-general">
+      
+      <!-- ZONA DE PREGUNTA Y GRÁFICO -->
+      <div class="zona-grafico-activa">
+        
+        <!-- Paso 1: Barras -->
+        <div [style.display]="paso === 1 ? 'flex' : 'none'" class="paso-grafico">
+          <p class="texto-pregunta">Si tuviese que valorar la comida que usted y su familia pidieron, ¿Qué puntaje le pondría?</p>
+          <div class="caja-grafico">
+            <canvas id="canvasComida"></canvas>
+          </div>
+        </div>
+
+        <!-- Paso 2: Torta -->
+        <div [style.display]="paso === 2 ? 'flex' : 'none'" class="paso-grafico">
+          <p class="texto-pregunta">Si tuviese que valorar la atención recibida en nuestro local, ¿Cómo la describiría?</p>
+          <div class="caja-grafico">
+            <canvas id="canvasAtencion"></canvas>
+          </div>
+        </div>
+
+        <!-- Paso 3: Anillo -->
+        <div [style.display]="paso === 3 ? 'flex' : 'none'" class="paso-grafico">
+          <p class="texto-pregunta">En cuanto al tiempo de demora. Siendo 5 estrellas conforme y 1 estrella inconforme, ¿cómo lo calificaría?</p>
+          <div class="caja-grafico">
+            <canvas id="canvasDemora"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ZONA DE BOTONES -->
+      <div class="botonera-inferior">
+        <!-- Paginación -->
+        <div class="fila-botones">
+          @if (paso > 1) {
+            <button class="btn-oscuro" (click)="pasoAnterior()">ANTERIOR</button>
+          }
+          @if (paso < 3) {
+            <button class="btn-oscuro" (click)="siguientePaso()">SIGUIENTE</button>
+          }
+        </div>
+        
+        <!-- Volver -->
+        <button class="btn-beige" (click)="volver()">VOLVER</button>
+      </div>
+
+    </div>
+  </div>
+</div>

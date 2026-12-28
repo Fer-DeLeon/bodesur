@@ -1,0 +1,131 @@
+<div class="pantalla-bodesur">
+  
+  <!-- BARRA SUPERIOR -->
+  <div class="barra-superior-oscura">
+    <div class="contenedor-marca">
+      <img src="assets/Logo4.png" alt="Logo" class="logo-barra">
+      <span>BODESUR</span>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR CENTRAL "RESORTE" -->
+  <div class="contenedor-central-resorte">
+    
+    <h2 class="titulo-pantalla">{{ tituloPantalla }}</h2>
+
+    <!-- Formulario principal -->
+    <form [formGroup]="productoForm" (ngSubmit)="guardarProducto()" class="contenedor-formulario">
+
+      <!-- Inputs de texto -->
+      <div class="grupo-inputs">
+        <div class="input-contenedor">
+          <input formControlName="nombre" type="text" placeholder="Nombre" class="input-estilizado" />
+          <span *ngIf="productoForm.get('nombre')?.invalid && productoForm.get('nombre')?.touched" class="mensaje-error">Entre 3 y 40 caracteres.</span>
+        </div>
+
+        <div class="input-contenedor">
+          <textarea formControlName="descripcion" placeholder="Descripción" class="input-estilizado textarea-estilizado"></textarea>
+          <span *ngIf="productoForm.get('descripcion')?.invalid && productoForm.get('descripcion')?.touched" class="mensaje-error">Entre 5 y 150 caracteres.</span>
+        </div>
+
+        <!-- SELECT DE CATEGORÍA (Solo visible si no es bebida) -->
+        <div class="input-contenedor" *ngIf="tipoArticulo !== 'bebida'">
+          <select formControlName="categoria" class="input-estilizado" style="appearance: none; cursor: pointer;">
+            <option value="plato">Plato Principal</option>
+            <option value="postre">Postre</option>
+          </select>
+        </div>
+
+        <div class="fila-dos">
+        <div class="input-contenedor">
+          <input formControlName="tiempoElaboracion" type="text" inputmode="numeric" placeholder="Minutos" class="input-estilizado" />
+          <span *ngIf="productoForm.get('tiempoElaboracion')?.invalid && productoForm.get('tiempoElaboracion')?.touched" class="mensaje-error">Minutos mayor a cero.</span>
+        </div>
+
+        <div class="input-contenedor">
+          <input formControlName="precio" type="text" inputmode="numeric" placeholder="Precio ($)" class="input-estilizado" />
+          <span *ngIf="productoForm.get('precio')?.invalid && productoForm.get('precio')?.touched" class="mensaje-error">Precio mayor a cero.</span>
+        </div>
+        </div>
+      </div>
+
+      <div *ngIf="errorGeneral" class="mensaje-error" style="margin-top: 0;">
+        {{ errorGeneral }}
+      </div>
+
+      <!-- SECCIÓN DE FOTOS -->
+      <div class="contenedor-carga-fotos">
+        
+        <!-- Botón que abre el modal de opciones (Cámara / Galería) -->
+        <button type="button" class="btn-principal-fotos" (click)="abrirOpcionesFoto()" [disabled]="fotos.length >= 3">
+          <svg class="icono-foto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+            <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+          </svg>
+          <span>Seleccionar Imágenes ({{ fotos.length }}/3)</span>
+        </button>
+
+        <!-- Input oculto para la galería -->
+        <input type="file" #fileInput (change)="cargarMultiplesFotos($event)" accept="image/*" multiple style="display: none;" />
+
+        <!-- Vista previa de las fotos seleccionadas -->
+        <div class="miniaturas-grid" *ngIf="fotos.length > 0">
+          <div *ngFor="let foto of fotos; let i = index" class="miniatura-container" (click)="ampliarFoto(foto, i)">
+            <img [src]="foto" alt="Vista previa" />
+            <div class="miniatura-lupa"><i class="fa-solid fa-magnifying-glass"></i></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Cartel de éxito temporal -->
+      <div *ngIf="registroExitoso" class="mensaje-exito" style="margin-top: 10px;">
+        ¡{{ tipoArticulo === 'bebida' ? 'La bebida' : 'El artículo' }} se agregó correctamente!
+      </div>
+
+      <!-- Botones de Acción (Lado a Lado) -->
+      <div class="contenedor-botones-accion">
+        <button type="button" class="btn-beige btn-volver" (click)="volverAlMenu()">
+          VOLVER
+        </button>
+        <button type="submit" class="btn-naranja btn-guardar" [disabled]="cargando">
+          {{ cargando ? 'GUARDANDO...' : 'AGREGAR' }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+  <app-spinner *ngIf="cargando"></app-spinner>
+
+  <!-- MODAL OPCIONES FOTO (CÁMARA O GALERÍA) -->
+  <div *ngIf="mostrarOpciones" class="modal-opciones">
+    <div class="contenedor-opciones">
+      <button class="btn-opcion btn-naranja" (click)="abrirCamara()">Tomar Foto (Cámara)</button>
+      <button class="btn-opcion btn-naranja" (click)="seleccionarGaleria()">Abrir Galería</button>
+      <button class="btn-opcion btn-oscuro" (click)="cerrarOpciones()">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- MODAL CÁMARA ACTIVA -->
+  <div *ngIf="camaraActiva" class="modal-camara">
+    <video #videoElement autoplay playsinline class="video-modal"></video>
+    <p style="color: white; margin-bottom: 15px;">Capturadas: {{ fotos.length }}/3</p>
+    <div class="contenedor-botones-camara">
+      <button class="btn-naranja btn-modal" (click)="capturarFoto()">CAPTURAR</button>
+      <button class="btn-oscuro btn-modal" (click)="cerrarCamara()">CERRAR</button>
+    </div>
+  </div>
+
+  <!-- MODAL FOTO AMPLIADA (CON CRUZ ROJA) -->
+  <div *ngIf="fotoAmpliando" class="modal-foto-ampliada">
+    <div class="contenedor-foto-ampliada">
+      <!-- Botón rojo para eliminar -->
+      <button class="btn-eliminar-gigante" (click)="eliminarFotoAmpliada()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <img [src]="fotoAmpliando" alt="Foto Ampliada" />
+      <button class="btn-cerrar-ampliada" (click)="cerrarFotoAmpliada()">Volver</button>
+    </div>
+  </div>
+
+</div>

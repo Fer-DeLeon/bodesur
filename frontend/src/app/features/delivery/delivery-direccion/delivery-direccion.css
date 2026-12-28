@@ -1,0 +1,12 @@
+.fila-busqueda {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.fila-busqueda .input-estilizado {
+  flex: 1;
+}
+
+.btn-buscar {
+  flex: 0 0 auto;
+}

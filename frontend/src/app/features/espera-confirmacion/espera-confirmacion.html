@@ -1,0 +1,47 @@
+<div class="pantalla-bodesur">
+  <!-- Barra superior oscura -->
+  <header class="barra-superior-oscura">
+    <div class="contenedor-marca">
+      <img src="assets/Logo4.png" alt="Logo Bodesur" class="logo-barra">
+      <span class="texto-marca">BODESUR</span>
+    </div>
+  </header>
+
+  <!-- Contenedor Central Adaptable -->
+  <main class="contenedor-central-espera">
+    
+    @if (!registroRechazado) {
+      <div class="estado-espera">
+        <h1 class="titulo-bodesur">BODESUR</h1>
+
+        <div class="contenedor-logo-redondo">
+          <img src="assets/Logo4.png" alt="Logo Bodesur" class="logo-redondo">
+        </div>
+
+        <div class="ovalo-beige">
+          <p>TU SOLICITUD DE REGISTRO<br>ESTÁ SIENDO ANALIZADA.<br>PRONTO RECIBIRÁS UNA<br>RESPUESTA.</p>
+        </div>
+
+        <h3 class="texto-agradecimiento">MUCHAS GRACIAS POR<br>ELEGIRNOS.</h3>
+      </div>
+    }
+
+    @if (registroRechazado) {
+      <div class="estado-rechazado">
+        <h2 class="subtitulo-rechazo">Ante su solicitud</h2>
+        
+        <div class="contenedor-logo-redondo-chico">
+          <img src="assets/Logo4.png" alt="Logo Bodesur" class="logo-redondo">
+        </div>
+
+        <div class="franja-rechazo">
+          <h3>SU PEDIDO HA SIDO<br>RECHAZADO POR<br>NUESTRO DUEÑO</h3>
+        </div>
+
+        <p class="texto-despedida">MUCHAS GRACIAS POR<br>VISITARNOS.<br>¡LOS ESPERAMOS PRONTO!</p>
+
+        <button type="button" class="btn-beige btn-volver" (click)="volverAlInicio()">VOLVER AL INICIO</button>
+      </div>
+    }
+  </main>
+</div>

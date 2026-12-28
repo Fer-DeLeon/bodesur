@@ -1,0 +1,217 @@
+/* Variables base de Bodesur unificadas */
+:root {
+  --bodesur-fondo: #1f130b;
+  --bodesur-naranja: #c78b4f;
+  --bodesur-tinto: #59221d;
+  --negro-barra: #1a1a1a;
+}
+
+/* Estructura para evitar scroll */
+.pantalla-bodesur {
+  background-color: var(--bodesur-fondo);
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.barra-superior-oscura {
+  flex: 0 0 8vh;
+  min-height: 60px;
+  background-color: #1a1a1a;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--bodesur-naranja);
+}
+
+.contenedor-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-barra {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--bodesur-naranja);
+}
+
+.texto-marca {
+  color: white;
+  font-family: Arial, sans-serif;
+  font-size: 1.1rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* Contenedor principal */
+.contenedor-central-espera {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+/* --- VISTAS: ESPERA Y RECHAZO --- */
+.estado-espera, .estado-rechazado {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  width: 100%;
+  padding: 2vh 0;
+}
+
+.titulo-bodesur {
+  font-family: Arial, sans-serif;
+  font-size: clamp(2rem, 5vh, 2.8rem);
+  font-weight: bold;
+  color: var(--bodesur-naranja);
+  margin: 0;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.contenedor-logo-redondo {
+  width: 140px;
+  height: 140px;
+  background-color: #141414;
+  border: 2px solid var(--bodesur-naranja);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.logo-redondo {
+  width: 124%;
+  height: 124%;
+  object-fit: cover;
+}
+
+/* ÓVALO ADAPTADO A TEMA OSCURO (Cero superficies claras) */
+.ovalo-beige {
+  width: 90%;
+  max-width: 320px;
+  background-color: #141414;
+  border: 2px solid var(--bodesur-naranja);
+  border-radius: 50%;
+  padding: 2.5rem 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.6);
+  text-align: center;
+}
+
+.ovalo-beige p {
+  font-family: Arial, sans-serif;
+  font-size: 1.1rem;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.4;
+  font-weight: bold;
+}
+
+.texto-agradecimiento {
+  font-family: Arial, sans-serif;
+  font-size: 1.1rem;
+  font-weight: normal;
+  color: #ebdcc9;
+  text-align: center;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* --- VISTA: REGISTRO RECHAZADO --- */
+.estado-rechazado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3vh;
+  width: 100%;
+}
+
+.subtitulo-rechazo {
+  font-family: Arial, sans-serif;
+  font-size: 1.8rem;
+  text-align: center;
+  font-weight: normal;
+  color: #fca5a5;
+  margin: 0;
+}
+
+.contenedor-logo-redondo-chico {
+  width: 110px;
+  height: 110px;
+  background-color: #141414;
+  border: 2px solid var(--bodesur-tinto);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+.franja-rechazo {
+  background-color: #141414;
+  width: 100%;
+  padding: 1.5rem 0;
+  text-align: center;
+  border-top: 2px solid var(--bodesur-tinto);
+  border-bottom: 2px solid var(--bodesur-tinto);
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+}
+
+.franja-rechazo h3 {
+  color: #fca5a5;
+  font-family: Arial, sans-serif;
+  font-size: 1.2rem;
+  font-weight: bold;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.texto-despedida {
+  font-family: Arial, sans-serif;
+  font-size: 1.2rem;
+  text-align: center;
+  color: #ebdcc9;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* BOTÓN REEMPLAZADO POR TINTO CORPORATIVO SÓLIDO (Cero blancos) */
+.btn-beige {
+  padding: 0.8rem 2rem;
+  font-size: 1rem;
+  border-radius: 20px;
+  font-family: Arial, sans-serif;
+  border: none;
+  background-color: var(--bodesur-tinto) !important;
+  color: #ffffff !important;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.4);
+  transition: transform 0.1s ease, filter 0.2s ease;
+}
+
+.btn-beige:active {
+  transform: scale(0.95);
+  filter: brightness(0.9);
+}

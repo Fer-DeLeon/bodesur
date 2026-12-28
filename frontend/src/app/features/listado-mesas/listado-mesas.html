@@ -1,0 +1,80 @@
+<div class="pantalla-bodesur">
+  
+  <!-- BARRA SUPERIOR -->
+  <div class="barra-superior-oscura">
+    <div class="contenedor-marca">
+      <img src="assets/Logo4.png" alt="Logo" class="logo-barra">
+      <span>BODESUR</span>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR CENTRAL "RESORTE" -->
+  <div class="contenedor-central-resorte">
+    
+    <h2 class="titulo-pantalla">GESTIÓN DE MESAS</h2>
+
+    @if (errorGeneral) {
+      <div class="mensaje-error">{{ errorGeneral }}</div>
+    }
+    @if (mensajeExito) {
+      <div class="mensaje-exito">{{ mensajeExito }}</div>
+    }
+
+    <!-- Lista de Mesas Paginadas (Máximo 4) -->
+    <main class="contenedor-lista">
+      @for (mesa of mesasPaginadas; track mesa.id) {
+        <div class="tarjeta-mesa">
+          <div class="info-mesa">
+            <span class="numero-mesa">Mesa {{ mesa.numero }}</span>
+            <span class="detalle-mesa">Capacidad: {{ mesa.capacidad }} | {{ mesa.tipo | uppercase }}</span>
+            <span class="estado-mesa" [ngClass]="mesa.disponibilidad === 'vacia' ? 'texto-verde' : 'texto-rojo'">
+              {{ textoEstado(mesa.disponibilidad) | uppercase }}
+            </span>
+          </div>
+          
+          <div class="acciones-mesa">
+           @if (mesa.qrBase64) {
+              <div class="contenedor-boton-qr">
+                <button class="btn-beige btn-ver-qr" (click)="mesa.mostrarQr = !mesa.mostrarQr">
+                  {{ mesa.mostrarQr ? 'CERRAR QR' : 'VER QR' }}
+                </button>
+                
+                @if (mesa.mostrarQr) {
+                  <div class="contenedor-qr">
+                    <img [src]="mesa.qrBase64" class="qr-imagen-grande" alt="QR Mesa">
+                    <button class="btn-descargar-qr" (click)="descargarQr(mesa)">DESCARGAR</button>
+                  </div>
+                }
+              </div>
+            }
+
+            @if (mesa.disponibilidad !== 'vacia') {
+              <button class="btn-beige btn-cambiar" (click)="liberarMesa(mesa)">
+                LIBERAR
+              </button>
+            } @else {
+              <button class="btn-beige btn-cambiar" (click)="ocuparMesa(mesa)">
+                OCUPAR
+              </button>
+            }
+          </div>
+        </div>
+      } @empty {
+        <app-estado-vacio tipo="mesa" texto="No hay mesas registradas."></app-estado-vacio>
+      }
+    </main>
+
+    <!-- Bloque de Paginación -->
+    @if (mesas.length > 0) {
+      <div class="bloque-paginacion">
+        <button (click)="cambiarPagina(-1)" [disabled]="paginaActual === 1" class="btn-flecha">❮</button>
+        <span>PÁGINA {{ totalPaginas === 0 ? 0 : paginaActual }} DE {{ totalPaginas }}</span>
+        <button (click)="cambiarPagina(1)" [disabled]="paginaActual >= totalPaginas" class="btn-flecha">❯</button>
+      </div>
+    }
+
+    <!-- Botón Volver -->
+    <button class="btn-beige btn-volver" (click)="volver()">VOLVER</button>
+
+  </div>
+</div>

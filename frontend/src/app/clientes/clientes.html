@@ -1,0 +1,74 @@
+<div class="pantalla-bodesur">
+  
+  <!-- BARRA SUPERIOR -->
+  <div class="barra-superior-oscura">
+    <div class="contenedor-marca">
+      <img src="assets/Logo4.png" alt="Logo" class="logo-barra">
+      <span>BODESUR</span>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR CENTRAL "RESORTE" -->
+  <div class="contenedor-central-resorte">
+    
+    <!-- Sección Superior -->
+    <div class="seccion-superior">
+        <img src="assets/LogoCircular.png" alt="Logo de Bodesur" class="logo-pantalla">
+      <h2 class="titulo-pantalla">Cliente NO<br>Registrado</h2>
+      <p class="texto-instructivo">Por favor completá tu nombre y foto<br>para ingresar.</p>
+    </div>
+
+    <!-- Formulario flexible -->
+    <form [formGroup]="formAnonimo" (ngSubmit)="confirmarIngreso()" class="contenedor-formulario">
+
+      <!-- Inputs -->
+      <div class="contenedor-inputs">
+        <input formControlName="nombre" type="text" placeholder="Nombre:" class="input-registro" />
+        
+        <!-- Botón Cámara / Contenedor Unificado -->
+        @if (!fotoResultado?.dataUrl && !camaraActiva) {
+          <div class="caja-camara-unificada" (click)="abrirCamara()">
+            <span class="icono-camara">📷</span>
+            <span>Tocá acá para sacarte la foto</span>
+          </div>
+        } 
+        
+        @if (fotoResultado?.dataUrl && !camaraActiva) {
+          <div class="contenedor-foto-resultado-limpio" (click)="abrirCamara()">
+            <img [src]="fotoResultado!.dataUrl" alt="Foto capturada" class="foto-resultado-limpia" />
+            <span class="texto-cambiar-foto">(Clic en la foto para cambiarla)</span>
+          </div>
+        }
+
+        <!-- Vista de cámara incrustada -->
+        @if (camaraActiva) {
+          <div class="vista-camara">
+            <video #videoElement autoplay playsinline muted style="width:100%; border-radius:8px; background:#000; margin-bottom: 10px;"></video>
+            <div class="contenedor-botones" style="flex-direction: row; gap: 10px;">
+              <button type="button" class="btn-beige" style="flex:1;" (click)="cerrarCamara()">CANCELAR</button>
+              <button type="button" class="btn-naranja" style="flex:1;" (click)="capturarFoto()">TOMAR FOTO</button>
+            </div>
+          </div>
+        }
+
+        @if (errorGeneral || (formAnonimo.invalid && formAnonimo.touched)) {
+          <div class="mensaje-error">
+            {{ errorGeneral || 'El nombre debe tener entre 2 y 30 letras.' }}
+          </div>
+        }
+      </div>
+
+      <!-- Contenedor de Botones Inferiores -->
+      <div class="contenedor-botones">
+        <button type="submit" [disabled]="guardando" class="btn-naranja">
+          {{ guardando ? 'INGRESANDO...' : 'INGRESAR' }}
+        </button>
+        <button type="button" class="btn-beige" (click)="volver()">
+          Volver
+        </button>
+      </div>
+      
+    </form>
+  </div>
+  <app-spinner *ngIf="guardando"></app-spinner>
+</div>

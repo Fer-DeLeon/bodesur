@@ -1,0 +1,54 @@
+<div class="pantalla-bodesur">
+  <div class="barra-superior-oscura">
+    <div class="contenedor-marca">
+      <img src="assets/Logo4.png" alt="Logo" class="logo-barra">
+      <span>BODESUR</span>
+    </div>
+    <span class="titulo-barra">A DOMICILIO</span>
+  </div>
+
+  <div class="contenido">
+    <h2 class="titulo-pantalla">PEDIDOS A DOMICILIO</h2>
+
+    @if (errorGeneral) { <div class="mensaje-error">{{ errorGeneral }}</div> }
+    @if (mensajeExito) { <div class="mensaje-exito">{{ mensajeExito }}</div> }
+
+    @if (pedidos.length === 0) {
+      <app-estado-vacio tipo="delivery" texto="No hay pedidos a domicilio para confirmar."></app-estado-vacio>
+    }
+
+    <div class="lista una-por-pagina">
+      @for (p of paginar(pedidos, pagina, POR_PAGINA); track p.id) {
+        <div class="tarjeta">
+          <p class="tarjeta-titulo">{{ p.clienteNombre }}</p>
+          <p>📍 {{ p.direccion }}@if (p.referencia) { ({{ p.referencia }}) }</p>
+          <p>🕒 {{ formatearFecha(p.fecha) }}</p>
+          <ul class="lista-items">
+            @for (i of p.items; track $index) { <li>{{ i.cantidad }} × {{ i.producto?.nombre }}</li> }
+          </ul>
+          <p><strong>Total: ${{ p.total }}</strong></p>
+
+          @if (rechazandoId === p.id) {
+            <div class="campo">
+              <label [for]="'motivo-' + p.id">Motivo del rechazo</label>
+              <textarea [id]="'motivo-' + p.id" class="input-estilizado" [(ngModel)]="motivo" maxlength="200"
+                        placeholder="Por ejemplo: la dirección está fuera de la zona de envío"></textarea>
+            </div>
+            <div class="botones-fila">
+              <button type="button" class="btn btn-secundario" (click)="rechazandoId = null">VOLVER</button>
+              <button type="button" class="btn btn-peligro" [disabled]="procesando" (click)="rechazar(p)">RECHAZAR</button>
+            </div>
+          } @else {
+            <div class="botones-fila">
+              <button type="button" class="btn btn-peligro" [disabled]="procesando" (click)="abrirRechazo(p)">RECHAZAR</button>
+              <button type="button" class="btn btn-ok" [disabled]="procesando" (click)="confirmar(p)">CONFIRMAR</button>
+            </div>
+          }
+        </div>
+      }
+    </div>
+    <app-paginador texto="Pedido" [pagina]="pagina" [total]="totalPaginas(pedidos, POR_PAGINA)" (cambio)="pagina = $event; rechazandoId = null"></app-paginador>
+
+    <button type="button" class="btn btn-secundario btn-volver" (click)="volver()">VOLVER</button>
+  </div>
+</div>

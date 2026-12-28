@@ -1,0 +1,19 @@
+.fila-campos {
+  display: flex;
+  gap: 1rem;
+}
+
+.fila-campos .campo {
+  flex: 1;
+}
+
+textarea.input-estilizado {
+  min-height: 70px;
+}
+
+.subtitulo {
+  margin: 0.5rem 0 0;
+  color: var(--bodesur-naranja);
+  font-size: 1.2rem;
+  text-align: center;
+}

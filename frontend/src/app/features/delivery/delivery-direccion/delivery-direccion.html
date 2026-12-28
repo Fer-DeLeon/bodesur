@@ -1,0 +1,44 @@
+<div class="pantalla-bodesur">
+  <div class="barra-superior-oscura">
+    <div class="contenedor-marca">
+      <img src="assets/Logo4.png" alt="Logo" class="logo-barra">
+      <span>BODESUR</span>
+    </div>
+    <span class="titulo-barra">A DOMICILIO</span>
+  </div>
+
+  <div class="contenido">
+    <h2 class="titulo-pantalla">¿DÓNDE TE LO LLEVAMOS?</h2>
+
+    @if (cargado && !esRegistrado) {
+      <p class="mensaje-vacio">Los pedidos a domicilio son solo para clientes registrados.</p>
+    } @else {
+      <p class="texto-ayuda">Escribí tu dirección o tocá el mapa para marcarla.</p>
+
+      <div class="fila-busqueda">
+        <input type="text" class="input-estilizado" [(ngModel)]="textoBusqueda" maxlength="120"
+               placeholder="Calle y altura" (keyup.enter)="buscar()">
+        <button type="button" class="btn btn-principal btn-buscar" (click)="buscar()">BUSCAR</button>
+      </div>
+
+      <div #mapa class="mapa"></div>
+
+      @if (elegida) {
+        <div class="tarjeta">
+          <p class="tarjeta-titulo">📍 {{ elegida.direccion }}</p>
+          <input type="text" class="input-estilizado" [(ngModel)]="referencia" maxlength="100"
+                 placeholder="Piso, departamento o indicaciones (opcional)">
+        </div>
+      }
+    }
+
+    @if (errorGeneral) { <div class="mensaje-error">{{ errorGeneral }}</div> }
+
+    <div class="botones-fila">
+      <button type="button" class="btn btn-secundario" (click)="volver()">VOLVER</button>
+      @if (esRegistrado) {
+        <button type="button" class="btn btn-principal" [disabled]="!elegida" (click)="continuar()">ELEGIR COMIDA</button>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,73 @@
+<div class="pantalla-bodesur">
+  
+  <!-- BARRA SUPERIOR -->
+  <div class="barra-superior-oscura">   
+    <div class="contenedor-marca">
+      <img src="assets/Logo4.png" alt="Logo" class="logo-barra">
+      <span>BODESUR</span>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR CENTRAL "RESORTE" -->
+  <div class="contenedor-central-resorte">
+    
+    <!-- Sección Superior: Título y Foto -->
+    <div class="seccion-superior">
+      <h2 class="titulo-perfil">
+        PERFIL:<br>MOZO
+      </h2>
+
+      <div class="seccion-icono">
+        <div class="circulo-icono">
+          <img src="assets/Mozo.jpg" alt="Foto Mozo" class="foto-circulo">
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTENEDOR DINÁMICO DE BOTONES -->
+    <div class="contenedor-botones-roles">
+      
+      @if (!mostrandoListaMesas) {
+        <!-- Menú Principal del Mozo -->
+        <button class="btn-naranja btn-rol" (click)="irRecibirPedidos()">RECIBIR PEDIDOS</button>
+        <button class="btn-naranja btn-rol" (click)="irPedidosListos()">PEDIDOS PENDIENTES</button>
+        <button class="btn-naranja btn-rol" (click)="irPagos()">PAGOS</button>
+        <button class="btn-naranja btn-rol" (click)="irQrMesa()">LEER QR DE MESA</button>
+        <button class="btn-naranja btn-rol" (click)="abrirListaMesas()">CHAT CON CLIENTES</button>      
+        
+        <button class="btn-beige btn-rol btn-volver" (click)="volverAlMenu()">VOLVER AL MENÚ</button>
+      
+      } @else {
+        <!-- Sub-menú de Selección de Mesa para el Chat -->
+        <p class="texto-instruccion">Seleccioná una mesa para chatear:</p>
+        
+        @for (mesa of mesasActivas; track mesa.id) {
+          <button class="btn-naranja btn-rol" (click)="abrirChatMesa(mesa)">
+            Chat Mesa {{ mesa.numero }}
+          </button>
+        }
+        
+        @if (mesasActivas.length === 0) {
+          <app-estado-vacio tipo="mesa" texto="No hay mesas ocupadas."></app-estado-vacio>
+        }
+        
+        <button class="btn-beige btn-rol btn-volver" (click)="cerrarListaMesas()">VOLVER ATRÁS</button>
+      }
+
+    </div>
+    
+  </div>
+
+  <!-- MODAL DEL CHAT DINÁMICO -->
+  @if (mostrarChat && mesaSeleccionada) {
+    <app-chat
+      [mesaId]="mesaSeleccionada.id"
+      [numeroMesa]="mesaSeleccionada.numero"
+      rol="mozo"
+      [nombreUsuario]="nombreMozo"
+      [usuarioId]="mozoId"
+      (cerrar)="cerrarChat()">
+    </app-chat>
+  }
+
+</div>

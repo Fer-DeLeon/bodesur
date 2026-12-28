@@ -1,0 +1,98 @@
+<div class="pantalla-bodesur">
+  <div class="barra-superior-oscura">
+    <div class="contenedor-marca">
+      <img src="assets/Logo4.png" alt="Logo" class="logo-barra">
+      <span>BODESUR</span>
+    </div>
+    <span class="titulo-barra">RESERVAS</span>
+  </div>
+
+  <div class="contenido">
+    <h2 class="titulo-pantalla">RESERVAR MESA</h2>
+
+    @if (cargado && !esRegistrado) {
+      <p class="mensaje-vacio">Las reservas son solo para clientes registrados. Registrate para poder reservar.</p>
+    }
+
+    @if (esRegistrado) {
+      <div class="pestanias">
+        <button type="button" [class.activa]="pestania === 'nueva'" (click)="pestania = 'nueva'">NUEVA RESERVA</button>
+        <button type="button" [class.activa]="pestania === 'mis'" (click)="pestania = 'mis'">MIS RESERVAS ({{ misReservas.length }})</button>
+      </div>
+    }
+
+    @if (esRegistrado && pestania === 'nueva') {
+      <form class="formulario" [formGroup]="form" (ngSubmit)="reservar()">
+        <div class="campo">
+          <label for="fecha">Día</label>
+          <input id="fecha" type="date" class="input-estilizado" formControlName="fecha" [min]="fechaMinima" [max]="fechaMaxima">
+          @if (invalido('fecha')) { <p class="texto-error-campo">Elegí el día de la reserva.</p> }
+        </div>
+
+        <div class="campo">
+          <label for="hora">Horario</label>
+          <select id="hora" class="input-estilizado" formControlName="hora">
+            <option value="" disabled>Elegí un horario</option>
+            @for (h of horarios; track h) { <option [value]="h">{{ h }}</option> }
+          </select>
+          @if (invalido('hora')) { <p class="texto-error-campo">Elegí el horario.</p> }
+        </div>
+
+        <div class="fila-campos">
+          <div class="campo">
+            <label for="personas">Personas</label>
+            <input id="personas" type="text" inputmode="numeric" maxlength="2" class="input-estilizado" formControlName="personas">
+            @if (invalido('personas')) { <p class="texto-error-campo">De 1 a 12 personas.</p> }
+          </div>
+          <div class="campo">
+            <label for="tipo">Tipo de mesa</label>
+            <select id="tipo" class="input-estilizado" formControlName="tipoMesa">
+              <option value="estandar">Estándar</option>
+              <option value="vip">VIP</option>
+              <option value="discapacitados">Movilidad reducida</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="comentario">Comentario (opcional)</label>
+          <textarea id="comentario" class="input-estilizado" formControlName="comentario" maxlength="150" placeholder="Por ejemplo: es un cumpleaños"></textarea>
+          @if (invalido('comentario')) { <p class="texto-error-campo">Hasta 150 caracteres.</p> }
+        </div>
+
+        @if (errorGeneral) { <div class="mensaje-error">{{ errorGeneral }}</div> }
+        @if (mensajeExito) { <div class="mensaje-exito">{{ mensajeExito }}</div> }
+
+        <button type="submit" class="btn btn-principal" [disabled]="guardando">
+          {{ guardando ? 'ENVIANDO...' : 'RESERVAR' }}
+        </button>
+      </form>
+    }
+
+    @if (esRegistrado && pestania === 'mis') {
+      @if (mensajeExito) { <div class="mensaje-exito">{{ mensajeExito }}</div> }
+      @if (misReservas.length === 0) {
+        <app-estado-vacio tipo="reserva" texto="Todavía no tenés reservas." subtexto="Tocá NUEVA para reservar una mesa."></app-estado-vacio>
+      } @else {
+        <div class="lista">
+          @for (r of paginar(misReservas, paginaReservas, RESERVAS_POR_PAGINA); track r.id) {
+            <div class="tarjeta">
+              <p class="tarjeta-titulo">{{ textoFecha(r.fechaHora) }}</p>
+              <p>{{ r.personas }} personas · Mesa {{ r.mesaNumero || 'a asignar' }}</p>
+              <span class="etiqueta-estado" [class.ok]="r.estado === 'confirmada'" [class.mal]="r.estado === 'rechazada' || r.estado === 'vencida'">
+                {{ textoEstado(r.estado) }}
+              </span>
+              @if (r.motivoRechazo) { <p>Motivo: {{ r.motivoRechazo }}</p> }
+              @if (r.estado === 'pendiente' || r.estado === 'confirmada') {
+                <button type="button" class="btn btn-secundario" (click)="cancelar(r)">CANCELAR RESERVA</button>
+              }
+            </div>
+          }
+        </div>
+        <app-paginador [pagina]="paginaReservas" [total]="totalPaginas(misReservas, RESERVAS_POR_PAGINA)" (cambio)="paginaReservas = $event"></app-paginador>
+      }
+    }
+
+    <button type="button" class="btn btn-secundario btn-volver" (click)="volver()">VOLVER</button>
+  </div>
+</div>

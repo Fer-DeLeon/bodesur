@@ -1,0 +1,216 @@
+/* CONTENEDOR PRINCIPAL ESTRICTO (Fondo unificado) */
+.pantalla-bodesur { 
+  height: 100dvh; 
+  overflow: hidden; 
+  display: flex; 
+  flex-direction: column; 
+  background-color: #1f130b; /* Fondo unificado corporativo */
+  box-sizing: border-box; 
+  font-family: Arial, sans-serif; 
+  color: white; 
+}
+
+/* BARRA SUPERIOR (Header oscuro con borde naranja) */
+.barra-superior-oscura { 
+  flex: 0 0 8vh; 
+  min-height: 60px; 
+  background-color: #1a1a1a; 
+  padding: 0 1.5rem; 
+  display: flex; 
+  align-items: center; 
+  border-bottom: 2px solid #c78b4f;
+}
+
+.contenedor-marca { 
+  display: flex; 
+  align-items: center; 
+  gap: 10px; 
+  font-size: 0.9rem; 
+}
+
+.logo-barra { 
+  width: clamp(30px, 4.5vh, 40px); 
+  height: clamp(30px, 4.5vh, 40px); 
+  object-fit: cover; 
+  clip-path: circle(43% at 50% 50%); 
+}
+
+/* CONTENEDOR RESORTE CENTRAL */
+.contenedor-central-resorte { 
+  flex: 1; 
+  display: flex; 
+  flex-direction: column; 
+  padding: 2vh 1.5rem; 
+  width: 100%; 
+  max-width: 380px; 
+  margin: 0 auto; 
+  box-sizing: border-box; 
+}
+
+.titulo-pantalla { 
+  font-family: Arial, sans-serif; 
+  font-size: clamp(1.4rem, 3.5vh, 1.8rem); 
+  text-align: center; 
+  font-weight: normal; 
+  letter-spacing: 1px; 
+  margin: 0 0 2vh 0; 
+}
+
+.texto-maquina-mediano { 
+  font-family: Arial, sans-serif; 
+  font-size: clamp(1rem, 2.2vh, 1.2rem); 
+  text-align: center; 
+}
+
+.contenedor-vacio { 
+  flex: 1; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+}
+
+.mensaje-error { 
+  background-color: rgba(239, 68, 68, 0.2); 
+  border: 2px solid #ef4444; 
+  padding: 10px; 
+  border-radius: 6px; 
+  text-align: center; 
+  color: white; 
+  font-weight: bold; 
+  width: 100%; 
+}
+
+.mt-auto { margin-top: auto; }
+
+/* CARTEL DESCUENTO (Original intacto) */
+.cartel-descuento { 
+  background-color: #10b981; 
+  color: white; 
+  border-radius: 8px; 
+  padding: clamp(0.6rem, 1.5vh, 1rem); 
+  display: flex; 
+  align-items: center; 
+  gap: 15px; 
+  width: 100%; 
+  margin-bottom: 2vh; 
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3); 
+  border: 2px solid #047857; 
+  box-sizing: border-box; 
+}
+
+.icono-descuento { 
+  font-size: clamp(1.5rem, 3.5vh, 2rem); 
+}
+
+.titulo-descuento { 
+  margin: 0; 
+  font-weight: bold; 
+  font-family: Arial, sans-serif; 
+  font-size: clamp(1rem, 2vh, 1.2rem); 
+}
+
+.texto-descuento { 
+  margin: 0; 
+  font-family: Arial, sans-serif; 
+  font-size: clamp(0.85rem, 1.8vh, 1rem); 
+}
+
+/* CONTENEDOR DE JUEGOS Y ACCIONES */
+.contenedor-juego-activo { 
+  flex: 1; 
+  width: 100%; 
+  display: flex; 
+  flex-direction: column; 
+  justify-content: center; 
+}
+
+.contenedor-acciones { 
+  width: 100%; 
+  display: flex; 
+  flex-direction: column; 
+  gap: clamp(0.6rem, 1.5vh, 1rem); 
+  margin-top: 2vh; 
+}
+
+.bloque-paginacion { 
+  background-color: #1a1a1a; 
+  color: white; 
+  border-radius: 6px; 
+  padding: clamp(0.6rem, 1.2vh, 0.8rem); 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  font-size: clamp(0.85rem, 1.8vh, 1rem); 
+  font-weight: bold; 
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3); 
+}
+
+.btn-flecha { 
+  background: none; 
+  border: none; 
+  color: white; 
+  font-size: clamp(1.2rem, 2.5vh, 1.4rem); 
+  cursor: pointer; 
+}
+
+.btn-flecha:disabled { 
+  opacity: 0.3; 
+  cursor: not-allowed; 
+}
+
+/* BOTÓN CLARO REEMPLAZADO POR TINTO CORPORATIVO SÓLIDO */
+.btn-beige { 
+  border-radius: 8px; 
+  border: none; 
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3); 
+  cursor: pointer; 
+  font-family: Arial, sans-serif; 
+  letter-spacing: 1px; 
+  background-color: #59221d !important; 
+  color: #ffffff !important; 
+  font-weight: bold; 
+  width: 100%; 
+  padding: clamp(0.8rem, 2vh, 1.2rem); 
+  font-size: clamp(0.9rem, 2vh, 1.1rem); 
+  text-align: center;
+}
+
+button:active { 
+  transform: scale(0.95); 
+  filter: brightness(0.9); 
+}
+
+.footer-equipo { 
+  flex: 0 0 auto; 
+  padding-bottom: 2vh; 
+  text-align: center; 
+  opacity: 0.8; 
+  font-size: clamp(0.75rem, 1.5vh, 0.9rem); 
+  font-family: Arial, sans-serif; 
+}
+
+/* ESTILOS INTERNOS DE LOS JUEGOS INTACTOS (Sin modificar sus colores) */
+::ng-deep .tarjeta-juego { background-color: #ebdcc9; border-radius: 8px; padding: clamp(1rem, 2vh, 1.5rem); display: flex; flex-direction: column; align-items: center; justify-content: space-between; color: black; box-shadow: 0 4px 6px rgba(0,0,0,0.3); height: 100%; width: 100%; box-sizing: border-box; }
+::ng-deep .titulo-juego { font-family: Arial, sans-serif; font-size: clamp(1.2rem, 3vh, 1.6rem); margin: 0; letter-spacing: 1px; font-weight: bold; }
+::ng-deep .subtitulo-juego { font-family: Arial, sans-serif; font-size: clamp(0.85rem, 1.8vh, 1rem); margin: 5px 0 15px 0; font-weight: bold; color: #4a3324; text-align: center; }
+::ng-deep .btn-juego { width: 100%; padding: clamp(0.8rem, 2vh, 1.2rem); font-size: clamp(0.9rem, 2vh, 1.1rem); border-radius: 6px; border: 2px solid #1a1a1a; background-color: #c78b4f; font-weight: bold; color: black; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.3); letter-spacing: 1px; }
+::ng-deep .btn-juego:disabled { opacity: 0.6; cursor: not-allowed; }
+::ng-deep .contenedor-mensaje-juego { min-height: 4vh; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5vh; }
+::ng-deep .mensaje-juego { font-family: Arial, sans-serif; font-size: clamp(0.9rem, 2vh, 1.1rem); font-weight: bold; margin: 0; text-align: center; color: #4a3324; }
+::ng-deep .mensaje-juego.ganador { color: #10b981; font-size: clamp(1rem, 2.2vh, 1.2rem); }
+
+.subtitulo-juego-general {
+  text-align: center;
+  color: white;
+}
+
+.cartel-aviso {
+  background-color: #ffcc00;
+  color: #000;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  margin-bottom: 15px;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+}

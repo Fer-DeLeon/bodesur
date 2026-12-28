@@ -1,0 +1,78 @@
+<div class="pantalla-bodesur">
+  
+  <!-- BARRA SUPERIOR -->
+  <div class="barra-superior-oscura">
+    <div class="contenedor-marca">
+      <img src="assets/Logo4.png" alt="Logo" class="logo-barra">
+      <span>BODESUR</span>
+    </div>
+
+    @if (rolUsuario !== 'cliente' && rolUsuario !== 'anonimo' && rolUsuario !== '') {
+      <button class="btn-modo-empleado" (click)="irModoEmpleado()">
+        MODO EMPLEADO
+      </button>
+    }
+  </div>
+
+  <!-- CONTENEDOR CENTRAL "RESORTE" -->
+  <div class="contenedor-central-resorte">
+    
+    <!-- Sección Superior -->
+    <div class="seccion-superior">
+      <h1 class="titulo-superior">Bienvenido {{ nombres }}</h1>
+      
+      <div class="circulo-logo">
+        <img src="assets/Logo4.png" alt="Logo Bodesur" class="imagen-logo">
+      </div>
+      
+      <h2 class="marca">BODESUR</h2>
+
+      <h3 class="titulo-inferior">Escaneá el QR de ingreso<br>para anotarte en la lista de espera.</h3>
+    </div>
+
+    @if (infoMesa) {
+      <div class="tarjeta-info-mesa">
+        <p class="titulo-info-mesa">MESA {{ infoMesa.numero }}</p>
+        <p>Cantidad de lugares: <strong>{{ infoMesa.capacidad }}</strong></p>
+        <p>Tipo: <strong>{{ infoMesa.tipo | uppercase }}</strong></p>
+        <p>Disponibilidad:
+          <strong [class.texto-libre]="infoMesa.disponibilidad === 'vacia'" [class.texto-ocupada]="infoMesa.disponibilidad !== 'vacia'">
+            {{ textoEstado(infoMesa.disponibilidad) | uppercase }}
+          </strong>
+        </p>
+      </div>
+    }
+
+    @if (errorGeneral) {
+      <div class="mensaje-error">
+        {{ errorGeneral }}
+      </div>
+    }
+
+    <!-- Botones -->
+    <div class="contenedor-botones">
+      <button class="btn-naranja" (click)="escanearQrIngreso()">
+        Escanear código QR
+      </button>
+      @if (rolUsuario === 'cliente') {
+        <div class="fila-opciones-cliente">
+          <button class="btn-naranja" (click)="irReservar()">Reservar mesa</button>
+          <button class="btn-naranja" (click)="irDelivery()">Pedido a domicilio</button>
+        </div>
+      }
+      <button class="btn-beige" (click)="cerrarSesion()">
+        Cerrar Sesión
+      </button>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR CÁMARA WEB (Solo visible en PC) -->
+  <div *ngIf="camaraWebActiva" class="overlay-camara-web">
+    <div class="contenedor-video">
+      <video #videoWeb autoplay playsinline class="video-web"></video>
+      <canvas #canvasWeb style="display: none;"></canvas>
+      <div class="mensaje-escaneo">Enfocá el QR en la cámara</div>
+      <button class="btn-cancelar-camara" (click)="cerrarCamaraWeb()">CANCELAR</button>
+    </div>
+  </div>
+</div>

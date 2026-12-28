@@ -1,0 +1,140 @@
+<div class="pantalla-bodesur">
+
+  <!-- BARRA SUPERIOR -->
+  <div class="barra-superior-oscura">
+    <div class="contenedor-marca">
+      <img src="assets/Logo4.png" alt="Logo" class="logo-barra">
+      <span>BODESUR</span>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR CENTRAL "RESORTE" -->
+  <div class="contenedor-central-resorte">
+
+    <h2 class="titulo-pantalla">NUEVO EMPLEADO</h2>
+
+    <form [formGroup]="empleadoForm" (ngSubmit)="guardarEmpleado()" class="contenedor-formulario">
+
+      <div class="grupo-inputs">
+        <!-- Nombre -->
+        <div class="input-contenedor">
+          <input formControlName="nombres" type="text" placeholder="Nombre" class="input-estilizado" />
+          <span *ngIf="empleadoForm.get('nombres')?.invalid && empleadoForm.get('nombres')?.touched" class="mensaje-validacion">
+            Solo letras.
+          </span>
+        </div>
+
+        <!-- Apellido -->
+        <div class="input-contenedor">
+          <input formControlName="apellidos" type="text" placeholder="Apellido" class="input-estilizado" />
+          <span *ngIf="empleadoForm.get('apellidos')?.invalid && empleadoForm.get('apellidos')?.touched" class="mensaje-validacion">
+            Solo letras.
+          </span>
+        </div>
+
+        <!-- DNI -->
+        <div class="input-contenedor">
+          <input formControlName="dni" type="text" inputmode="numeric" placeholder="DNI" maxlength="8" class="input-estilizado" />
+          <span *ngIf="empleadoForm.get('dni')?.invalid && empleadoForm.get('dni')?.touched" class="mensaje-validacion">
+            7 u 8 números.
+          </span>
+        </div>
+
+        <!-- Reemplazá el bloque completo del CUIL por este: -->
+        <div class="input-contenedor">
+          <input formControlName="cuil" type="text" inputmode="numeric" placeholder="CUIL" maxlength="11" class="input-estilizado" />
+          <span *ngIf="empleadoForm.get('cuil')?.invalid && empleadoForm.get('cuil')?.touched" class="mensaje-validacion">
+            11 números, sin guiones.
+          </span>
+        </div>
+
+        <!-- Correo -->
+        <div class="input-contenedor ancho-completo">
+          <input formControlName="correo" type="email" placeholder="Correo electrónico" class="input-estilizado" />
+          <span *ngIf="empleadoForm.get('correo')?.invalid && empleadoForm.get('correo')?.touched" class="mensaje-validacion">
+            Ingresá un correo válido.
+          </span>
+        </div>
+
+        <!-- Contraseña -->
+        <div class="input-contenedor">
+          <input formControlName="contrasena" type="password" placeholder="Contraseña" class="input-estilizado" />
+          <span *ngIf="empleadoForm.get('contrasena')?.invalid && empleadoForm.get('contrasena')?.touched" class="mensaje-validacion">
+            Mínimo 6 caracteres.
+          </span>
+        </div>
+
+        <!-- Repetir Contraseña -->
+        <div class="input-contenedor">
+          <input formControlName="repetirContrasena" type="password" placeholder="Repetir contraseña" class="input-estilizado" />
+          <span *ngIf="empleadoForm.hasError('noCoinciden') && empleadoForm.get('repetirContrasena')?.touched" class="mensaje-validacion">
+            No coinciden.
+          </span>
+        </div>
+
+        <!-- Perfil -->
+        <div class="input-contenedor">
+          <select formControlName="perfil" class="input-estilizado" style="appearance: none; cursor: pointer;">
+            <option value="" disabled selected>Perfil</option>
+            <option value="dueno">Dueño</option>
+            <option value="supervisor">Supervisor</option>
+            <option value="metre">Metre</option>
+            <option value="mozo">Mozo</option>
+            <option value="cocinero">Cocinero</option>
+            <option value="cantinero">Cantinero</option>
+            <option value="repartidor">Repartidor</option>
+          </select>
+          <span *ngIf="empleadoForm.get('perfil')?.invalid && empleadoForm.get('perfil')?.touched" class="mensaje-validacion">
+            Elegí el perfil.
+          </span>
+        </div>
+
+        <!-- Reemplazá el bloque de Botón Cámara / Resultado Integrado por este: -->
+        <div *ngIf="!fotoResultado?.dataUrl && !camaraActiva" class="input-estilizado caja-camara" (click)="abrirCamara()">
+          <span>📷 Foto</span>
+        </div>
+        
+        <div *ngIf="fotoResultado?.dataUrl && !camaraActiva" class="contenedor-foto-resultado" (click)="abrirCamara()">
+          <img [src]="fotoResultado!.dataUrl" alt="Foto del empleado" class="foto-resultado" />
+          <small>Tocá para cambiarla</small>
+        </div>
+
+        <!-- Vista de cámara -->
+        <div *ngIf="camaraActiva" class="vista-camara ancho-completo">
+          <video #videoElement autoplay playsinline muted style="width:100%; border-radius:12px; background:#000; margin-bottom: 10px;"></video>
+          <div class="contenedor-botones" style="flex-direction: row;">
+            <button type="button" class="btn-beige" style="flex:1;" (click)="cerrarCamara()">CANCELAR</button>
+            <button type="button" class="btn-naranja" style="flex:1;" (click)="capturarFoto()">TOMAR FOTO</button>
+          </div>
+        </div>
+
+        <!-- MENSAJE DE ERROR ÚNICO -->
+        <div *ngIf="errorGeneral" class="mensaje-error ancho-completo">
+          {{ errorGeneral }}
+        </div>
+      </div>
+
+      <!-- Botones de acción -->
+      <div class="contenedor-botones">
+        <button type="button" class="btn-oscuro btn-qr" (click)="escanearDNI()">
+          Completar con el QR del DNI
+        </button>
+
+        <div class="fila-acciones">
+          <button type="button" class="btn-beige" (click)="volver()">VOLVER</button>
+          <button type="submit" class="btn-naranja" [disabled]="cargando">
+            {{ cargando ? 'GUARDANDO...' : 'AGREGAR' }}
+          </button>
+        </div>
+
+        <div *ngIf="registroExitoso" class="mensaje-exito">
+          ¡El empleado se agregó correctamente!
+        </div>
+      </div>
+
+    </form>
+
+  </div>
+
+  <app-spinner *ngIf="cargando"></app-spinner>
+</div>

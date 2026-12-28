@@ -1,0 +1,122 @@
+<div class="pantalla-bodesur">
+  
+  <!-- BARRA SUPERIOR -->
+  <div class="barra-superior-oscura">
+    <div class="contenedor-marca">
+      <img src="assets/Logo4.png" alt="Logo" class="logo-barra">
+      <span>BODESUR</span>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR CENTRAL "RESORTE" -->
+  <div class="contenedor-central-resorte">
+
+    <p class="texto-instructivo">
+      Por favor ingresá tu<br>información para registrarte.
+    </p>
+
+    <!-- Formulario flexible -->
+    <form [formGroup]="form" (ngSubmit)="confirmarRegistro()" class="contenedor-formulario">
+
+      <!-- Inputs Estilizados -->
+      <div class="grupo-inputs">
+        <div class="input-contenedor">
+          <input formControlName="nombres" type="text" placeholder="Nombre" class="input-estilizado" />
+          @if (errorCampo('nombres'); as e) {
+            <small class="mensaje-validacion">{{ e }}</small>
+          }
+        </div>
+
+        <div class="input-contenedor">
+          <input formControlName="apellidos" type="text" placeholder="Apellido" class="input-estilizado" />
+          @if (errorCampo('apellidos'); as e) {
+            <small class="mensaje-validacion">{{ e }}</small>
+          }
+        </div>
+
+        <div class="input-contenedor">
+          <input formControlName="dni" type="text" inputmode="numeric" placeholder="DNI" class="input-estilizado" />
+          @if (errorCampo('dni'); as e) {
+            <small class="mensaje-validacion">{{ e }}</small>
+          }
+        </div>
+
+        <div class="input-contenedor ancho-completo campo-correo">
+          <input formControlName="email" type="email" placeholder="Correo electrónico" class="input-estilizado" />
+          @if (errorCampo('email'); as e) {
+            <small class="mensaje-validacion">{{ e }}</small>
+          }
+        </div>
+
+        <!-- ... campos anteriores ... -->
+        
+        <div class="input-contenedor campo-clave">
+          <input formControlName="contrasena" type="password" placeholder="Contraseña" class="input-estilizado" />
+          @if (errorCampo('contrasena'); as e) {
+            <small class="mensaje-validacion">{{ e }}</small>
+          }
+        </div>
+
+        <!-- NUEVO CAMPO: Repetir contraseña -->
+        <div class="input-contenedor campo-clave">
+          <input formControlName="repetirContrasena" type="password" placeholder="Repetir contraseña" class="input-estilizado" />
+          @if (errorCampo('repetirContrasena'); as e) {
+            <small class="mensaje-validacion">{{ e }}</small>
+          }
+        </div>
+
+        <!-- Botón Cámara ... -->
+
+        <!-- Botón Cámara / Resultado Foto Integrado -->
+        @if (!fotoResultado?.dataUrl) {
+          <div class="input-estilizado caja-camara" (click)="abrirCamara()">
+            <span>📷 Foto</span>
+          </div>
+        } @else {
+          <div class="contenedor-foto-resultado-limpio" (click)="abrirCamara()">
+            <img [src]="fotoResultado!.dataUrl" alt="Foto del cliente" class="foto-resultado-limpia" />
+            <span class="texto-cambiar-foto">Tocá para cambiarla</span>
+          </div>
+        }
+
+        @if (errorGeneral || (form.invalid && form.touched)) {
+          <div class="mensaje-error ancho-completo campo-error">
+            {{ errorGeneral || 'Revisá los datos ingresados.' }}
+          </div>
+        }
+      </div>
+
+      <!-- Contenedor Inferior de Botones -->
+      <div class="contenedor-botones">
+        <!-- Botón DNI -->
+<!-- Botón DNI -->
+        <button type="button" class="btn-oscuro btn-qr" (click)="escanearDniParaAutocompletar()">
+          Completar con el QR del DNI
+        </button>
+
+        <!-- Fila Volver / Ingresar -->
+        <div class="fila-botones">
+          <button type="button" class="btn-beige btn-mitad" (click)="volver()">
+            Volver
+          </button>
+          <button type="submit" [disabled]="guardando" class="btn-naranja btn-mitad">
+            {{ guardando ? 'Enviando...' : 'Ingresar' }}
+          </button>
+        </div>
+      </div>
+      
+    </form>
+  </div>
+
+  <!-- Modal Cámara HTML5 -->
+  @if (camaraActiva) {
+    <div class="modal-camara">
+      <video #videoElement autoplay playsinline class="video-modal"></video>
+      <div class="contenedor-botones-camara">
+        <button type="button" (click)="capturarFoto()" class="btn-naranja btn-modal">Capturar</button>
+        <button type="button" (click)="cerrarCamara()" class="btn-beige btn-modal">Cancelar</button>
+      </div>
+    </div>
+  }
+
+</div>

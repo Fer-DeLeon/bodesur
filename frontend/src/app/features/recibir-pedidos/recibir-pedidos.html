@@ -1,0 +1,76 @@
+<div class="pantalla-bodesur">
+  
+  <!-- BARRA SUPERIOR -->
+  <div class="barra-superior-oscura">
+    <div class="contenedor-marca">
+      <img src="assets/Logo4.png" alt="Logo" class="logo-barra">
+      <span>BODESUR</span>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR CENTRAL "RESORTE" -->
+  <div class="contenedor-central-resorte">
+    <h2 class="titulo-pantalla">NUEVOS PEDIDOS</h2>
+    
+    @if (errorGeneral) {
+      <div class="mensaje-error">{{ errorGeneral }}</div>
+    }
+
+    @if (pedidosNuevos.length === 0) {
+      <app-estado-vacio tipo="pedido" texto="No hay pedidos nuevos para confirmar." subtexto="Te llega una notificación cuando una mesa haga un pedido."></app-estado-vacio>
+    }
+
+    <!-- Contenedor de Tickets -->
+    <div class="contenedor-tickets" appDeslizar (siguiente)="paginaActual < totalPaginas && cambiarPagina(1)" (anterior)="paginaActual > 1 && cambiarPagina(-1)">
+      @for (pedido of pedidosPaginados; track pedido.id) {
+        <div class="ticket">
+          
+          <div class="ticket-header">
+            <div class="info-mesa-fecha">
+              <span class="ticket-mesa">MESA: {{ pedido.numeroMesa }}</span>
+              <span class="ticket-fecha">{{ pedido.fechaFormateada }}</span>
+            </div>
+            <span class="ticket-total">${{ pedido.total }}</span>
+          </div>
+          
+          <div class="ticket-detalle">
+            <p class="detalle-titulo">Detalle:</p>
+            <ul class="lista-items">
+              @for (item of pedido.items; track item.producto.nombre) {
+                <li><span class="cantidad">{{ item.cantidad }} ×</span> {{ item.producto.nombre }}</li>
+              }
+            </ul>
+          </div>
+          
+          <div class="contenedor-botones-ticket">
+            <button class="btn-rojo" [disabled]="procesandoId === pedido.id" (click)="rechazarPedido(pedido.id)">
+              {{ procesandoId === pedido.id ? '...' : 'RECHAZAR' }}
+            </button>
+            <button class="btn-verde" [disabled]="procesandoId === pedido.id" (click)="aprobarPedido(pedido.id)">
+              {{ procesandoId === pedido.id ? '...' : 'CONFIRMAR' }}
+            </button>
+          </div>
+
+        </div>
+      }
+    </div>
+
+    <!-- Contenedor Inferior: Paginación y Volver -->
+    <div class="contenedor-acciones">
+      
+      @if (pedidosNuevos.length > 0) {
+        <div class="bloque-paginacion">
+          <button (click)="cambiarPagina(-1)" [disabled]="paginaActual === 1" class="btn-flecha">❮</button>
+          <span>PÁGINA {{ totalPaginas === 0 ? 0 : paginaActual }} DE {{ totalPaginas }}</span>
+          <button (click)="cambiarPagina(1)" [disabled]="paginaActual >= totalPaginas" class="btn-flecha">❯</button>
+        </div>
+      }
+
+      <button class="btn-beige btn-volver" (click)="volverAlMenu()">
+        VOLVER
+      </button>
+
+    </div>
+  </div>
+
+</div>

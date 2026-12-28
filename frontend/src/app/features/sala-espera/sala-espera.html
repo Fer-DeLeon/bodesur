@@ -1,0 +1,45 @@
+<div class="pantalla-bodesur">
+  
+  <!-- BARRA SUPERIOR -->
+  <div class="barra-superior-oscura">
+    <div class="contenedor-marca">
+      <img src="assets/Logo4.png" alt="Logo" class="logo-barra">
+      <span>BODESUR</span>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR CENTRAL "RESORTE" -->
+  <div class="contenedor-central-resorte">
+    
+    <h2 class="titulo-espera">Por favor,<br>aguarde...</h2>
+
+    <br>
+
+    <div class="contenedor-logo-centro">
+      <img src="assets/Logo4.png" alt="Logo Bodesur" class="logo-centro">
+    </div>
+
+    <br>
+
+    <div class="mensaje-ovalado">
+      En minutos se le asignará<br>una mesa...
+    </div>
+
+    @if (errorGeneral) {
+      <div class="mensaje-error">{{ errorGeneral }}</div>
+    }
+
+    <!-- Botones -->
+    <div class="contenedor-botones">
+      <br>
+      <button type="button" class="btn-encuestas" (click)="irAEncuestas()">
+        Visualizar encuestas<br>realizadas por otros clientes
+      </button>
+
+      <button type="button" class="btn-salir" (click)="abandonarFila()">
+        SALIR DE LA FILA
+      </button>
+    </div>
+
+  </div>
+</div>

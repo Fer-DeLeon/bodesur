@@ -1,0 +1,156 @@
+/* CONTENEDOR PRINCIPAL ESTRICTO */
+.pantalla-bodesur {
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: #1f130b; /* Fondo unificado corporativo */
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+/* BARRA SUPERIOR */
+.barra-superior-oscura {
+  flex: 0 0 8vh;
+  min-height: 60px;
+  background-color: #1a1a1a;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #ffffff;
+  border-bottom: 2px solid #c78b4f;
+}
+
+.contenedor-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.logo-barra {
+  width: clamp(35px, 5vh, 45px);
+  height: clamp(35px, 5vh, 45px);
+  object-fit: cover;
+  clip-path: circle(43% at 50% 50%); 
+}
+
+/* CONTENEDOR RESORTE */
+.contenedor-central-resorte {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  padding: 1vh 1.5rem;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* TÍTULO ESPERA */
+.titulo-espera {
+  font-family: Arial, sans-serif;
+  font-size: clamp(1.8rem, 4.5vh, 2.5rem);
+  text-align: center;
+  font-weight: bold;
+  line-height: 1.2;
+  color: #c78b4f;
+  margin: 0;
+}
+
+/* LOGO CENTRAL (Adaptado a oscuro corporativo) */
+.contenedor-logo-centro {
+  width: clamp(110px, 20vh, 180px);
+  height: clamp(110px, 20vh, 180px);
+  background-color: #141414;
+  border: 2px solid #c78b4f;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.logo-centro {
+  width: 124%;
+  height: 124%;
+  object-fit: cover;
+}
+
+/* MENSAJE OVALADO (Adaptado a oscuro corporativo) */
+.mensaje-ovalado {
+  width: 100%;
+  height: clamp(90px, 15vh, 150px);
+  background-color: #141414;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  font-size: clamp(1.1rem, 2.5vh, 1.5rem);
+  text-align: center;
+  border: 2px solid #c78b4f;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.6);
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+/* BOTONES */
+.contenedor-botones {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.8rem, 2vh, 1.5rem);
+  width: 100%;
+}
+
+.btn-encuestas, .btn-salir {
+  width: 100%;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  transition: transform 0.1s ease, filter 0.2s ease;
+  text-align: center;
+}
+
+.btn-encuestas {
+  background-color: #c78b4f !important;
+  color: #141414 !important;
+  border: none;
+  font-size: clamp(1rem, 2.2vh, 1.4rem);
+  padding: clamp(1rem, 2.5vh, 1.5rem) 1rem;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+/* Reemplazado el botón claro por el tinto corporativo sólido */
+.btn-salir {
+  background-color: #59221d !important;
+  color: #ffffff !important;
+  border: none;
+  font-size: clamp(1rem, 2vh, 1.2rem);
+  padding: clamp(1rem, 2vh, 1.2rem);
+  font-weight: bold;
+}
+
+button:active {
+  transform: scale(0.95);
+  filter: brightness(0.9);
+}
+
+/* FOOTER */
+.footer-equipo {
+  flex: 0 0 auto;
+  padding-bottom: 2vh;
+  text-align: center;
+  color: #b0a499;
+  opacity: 0.8;
+  font-size: clamp(0.75rem, 1.5vh, 0.9rem);
+  font-family: Arial, sans-serif;
+}

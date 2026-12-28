@@ -1,0 +1,98 @@
+<div class="pantalla-bodesur">
+
+  <!-- BARRA SUPERIOR -->
+  <div class="barra-superior-oscura">
+    <div class="contenedor-marca">
+      <img src="assets/Logo4.png" alt="Logo" class="logo-barra">
+      <span>BODESUR</span>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR CENTRAL "RESORTE" -->
+  <div class="contenedor-central-resorte">
+
+    <div class="bloque-superior">
+      <h2 class="titulo-pantalla">TU CUENTA</h2>
+    </div>
+
+    <!-- TARJETA DE CUENTA DETALLADA -->
+    <div class="tarjeta-cuenta">
+
+      <!-- Detalle de consumos -->
+      <div>
+        @for (l of paginar(lineas, paginaLineas, LINEAS_POR_PAGINA); track $index) {
+        <div class="fila-cuenta">
+          <span>{{ l.cantidad }} × {{ l.nombre }} <small class="precio-chico">(${{ l.precioUnitario }} cada uno)</small></span>
+          <span class="valor-cuenta">${{ l.importe }}</span>
+        </div>
+        }
+        <app-paginador texto="Consumos" [pagina]="paginaLineas" [total]="totalPaginas(lineas, LINEAS_POR_PAGINA)" (cambio)="paginaLineas = $event"></app-paginador>
+      </div>
+
+      <div class="fila-cuenta">
+        <span>Subtotal:</span>
+        <span class="valor-cuenta">${{ subtotal }}</span>
+      </div>
+
+      <!-- Descuento de juegos -->
+      @if (descuentoJuego > 0) {
+      <div class="fila-cuenta fila-descuento">
+        <span>Descuento juego ({{ descuentoJuego }}%):</span>
+        <span class="valor-cuenta">- ${{ montoDescuento }}</span>
+      </div>
+      }
+
+      <!-- Sección de Propina -->
+      <div class="fila-cuenta">
+        <span>Propina {{ porcentajePropina }}% ({{ nivelPropina }}):</span>
+        <span class="valor-cuenta">+ ${{ montoPropina }}</span>
+      </div>
+
+      <hr class="divisor-cuenta">
+
+      <!-- Escáner QR Propina -->
+      <div class="seccion-escaner">
+        @if (!propinaEscaneada) {
+        <p class="texto-instruccion">Para pagar, escaneá el QR de la propina.</p>
+        <button class="btn-naranja btn-normal" (click)="escanearPropina()">ESCANEAR PROPINA</button>
+        } @else {
+        <p class="texto-exito">✔ Propina registrada. ¿Querés cambiarla?</p>
+        <div class="niveles-propina">
+          @for (n of NIVELES; track n.codigo) {
+            <button type="button" class="nivel-propina" [class.elegido]="n.porcentaje === porcentajePropina"
+              [disabled]="yaPago || procesandoPago" (click)="cambiarPropina(n.codigo)">
+              <strong>{{ n.porcentaje }}%</strong>
+              <small>{{ n.nombre }}</small>
+            </button>
+          }
+        </div>
+        }
+      </div>
+      @if (yaPago) {
+      <p class="mensaje-error">Tu pago ya fue enviado. Esperá a que el mozo lo confirme.</p>
+      }
+
+      @if (errorGeneral) {
+      <p class="mensaje-error">{{ errorGeneral }}</p>
+      }
+
+      <!-- Total Final -->
+      <div class="caja-total">
+        <span>TOTAL A ABONAR:</span>
+        <span>${{ totalFinal }}</span>
+      </div>
+
+    </div>
+
+    <!-- BOTONES INFERIORES -->
+    <div class="contenedor-acciones">
+      <!-- Botón PAGAR CUENTA -->
+      <button class="btn-naranja btn-menu-gigante" [disabled]="!propinaEscaneada || procesandoPago || yaPago"
+        (click)="confirmarPago()" [class.boton-deshabilitado]="!propinaEscaneada || yaPago">
+        {{ procesandoPago ? 'PROCESANDO...' : 'PAGAR CUENTA' }}
+      </button>
+    </div>
+
+  </div>
+
+</div>

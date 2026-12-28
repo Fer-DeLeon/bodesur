@@ -1,0 +1,240 @@
+/* Fondo oscuro semi-transparente que cubre toda la pantalla */
+.chat-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.75);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end; /* Para que el modal quede abajo */
+}
+
+/* Contenedor del chat (el modal marrón) */
+.chat-modal {
+  width: 100%;
+  height: 85vh; /* Ocupa el 85% de la pantalla */
+  background-color: #1f130b; /* Fondo unificado un poco más profundo */
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  border: 1px solid #c78b4f; /* Borde naranja corporativo */
+  border-bottom: none;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 -4px 10px rgba(0,0,0,0.6);
+}
+
+/* Cabecera del chat */
+.chat-header {
+  border-bottom: 1px solid #c78b4f;
+  padding: 10px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #141414;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+}
+
+.handle-bar {
+  width: 40px;
+  height: 4px;
+  background-color: #5c3a26;
+  border-radius: 2px;
+  margin-bottom: 10px;
+}
+
+.header-contenido {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.titulo-chat {
+  color: #c78b4f;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+/* BOTÓN CERRAR SIN BLANCOS (Tinto y naranja corporativo) */
+.btn-cerrar {
+  background-color: #59221d !important;
+  color: #ffffff !important;
+  border: 1px solid #c78b4f !important;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.1s ease;
+}
+
+.btn-cerrar:active {
+  transform: scale(0.92);
+}
+
+/* Zona de mensajes */
+.historial-mensajes {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 15px;
+  background-color: #1f130b;
+}
+
+.burbuja-contenedor {
+  display: flex;
+  flex-direction: column;
+  max-width: 80%;
+}
+
+.mensaje-mio {
+  align-self: flex-end;
+}
+
+.mensaje-otro {
+  align-self: flex-start;
+}
+
+.burbuja-texto {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 14px;
+  border-radius: 12px;
+}
+
+/* Mis mensajes (Naranja corporativo) */
+.mensaje-mio .burbuja-texto {
+  background-color: #c78b4f;
+  color: #141414;
+  border-top-right-radius: 4px; /* Punta cuadrada arriba a la derecha */
+}
+
+.mensaje-mio .nombre-emisor {
+  color: #141414;
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+/* Mensajes del otro (Tinto / Marrón oscuro) */
+.mensaje-otro .burbuja-texto {
+  background-color: #59221d;
+  color: #ffffff;
+  border: 1px solid #7a2f28;
+  border-top-left-radius: 4px; /* Punta cuadrada arriba a la izquierda */
+}
+
+.mensaje-otro .nombre-emisor {
+  color: #ebdcc9;
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.texto-mensaje {
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.hora-mensaje {
+  font-size: 0.7rem;
+  opacity: 0.8;
+  text-align: right;
+  margin-top: 5px;
+}
+
+/* Caja de escritura */
+.caja-input {
+  display: flex;
+  gap: 10px;
+  padding: 15px;
+  border-top: 1px solid #c78b4f;
+  background-color: #141414;
+}
+
+.caja-input input {
+  flex: 1;
+  background-color: #1f130b;
+  border: 1px solid #5c3a26;
+  border-radius: 25px;
+  padding: 12px 20px;
+  color: #ffffff;
+  outline: none;
+}
+
+.caja-input input::placeholder {
+  color: #b0a499;
+}
+
+.btn-enviar {
+  background-color: #c78b4f;
+  color: #141414;
+  border: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+}
+
+.btn-enviar:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.texto-centro {
+  text-align: center;
+  color: #b0a499;
+  margin: auto;
+}
+
+
+/* Sin scroll: se ven los últimos 4 mensajes y los anteriores se piden con el botón */
+.historial-mensajes {
+  overflow: hidden;
+  justify-content: flex-end;
+}
+
+.navegacion-mensajes {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: auto;
+}
+
+.navegacion-mensajes button {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 8px;
+  border: 2px solid #c78b4f;
+  background: transparent;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.navegacion-mensajes button:disabled { opacity: 0.3; }
+
+.texto-mensaje {
+  overflow-wrap: anywhere;
+}
+
+
+.navegacion-mensajes {
+  margin: 0;
+  padding: 8px 15px;
+  background-color: #1f130b;
+}

@@ -1,0 +1,61 @@
+<div class="pantalla-bodesur">
+
+  <div class="barra-superior-oscura">
+    <div class="contenedor-marca">
+      <img src="assets/Logo4.png" alt="Logo" class="logo-barra">
+      <span>BODESUR</span>
+    </div>
+  </div>
+
+  <div class="contenedor-central-resorte">
+
+    <h2 class="titulo-perfil" style="margin-bottom: 1.5rem;">
+      INFORMACIÓN<br>DE LA MESA
+    </h2>
+
+    @if (!infoMesa) {
+      <div class="seccion-icono" style="margin-bottom: 1.5rem;">
+        <div class="circulo-icono">
+          <img src="assets/LeerQr.jpg" alt="Leer código QR" class="foto-circulo">
+        </div>
+      </div>
+    }
+
+    <div class="contenedor-botones-roles">
+
+      @if (infoMesa) {
+        <div class="tarjeta-info-mesa">
+          <p class="titulo-info-mesa">MESA {{ infoMesa.numero }}</p>
+          <p>Cantidad de lugares: <strong>{{ infoMesa.capacidad }}</strong></p>
+          <p>Tipo: <strong>{{ infoMesa.tipo | uppercase }}</strong></p>
+          <p>Disponibilidad:
+            <strong [class.texto-libre]="infoMesa.disponibilidad === 'vacia'" [class.texto-ocupada]="infoMesa.disponibilidad !== 'vacia'">
+              {{ textoEstado(infoMesa.disponibilidad) | uppercase }}
+            </strong>
+          </p>
+          @if (infoMesa.cliente) {
+            <p>Cliente: <strong>{{ infoMesa.cliente }}</strong></p>
+          }
+        </div>
+      } @else {
+        <p style="text-align: center; font-family: Arial, sans-serif; margin-bottom: 1rem;">
+          Escaneá el código QR de una mesa para ver su número, cantidad de lugares, tipo y disponibilidad.
+        </p>
+      }
+
+      @if (mensajeError) {
+        <div class="mensaje-error">{{ mensajeError }}</div>
+      }
+
+      <button class="btn-naranja btn-rol" (click)="procesarQR()">
+        {{ infoMesa ? 'ESCANEAR OTRA MESA' : 'ESCANEAR QR DE MESA' }}
+      </button>
+
+      <button class="btn-beige btn-rol" style="margin-top: 1rem;" (click)="volverAlMenu()">
+        VOLVER
+      </button>
+    </div>
+
+  </div>
+
+</div>

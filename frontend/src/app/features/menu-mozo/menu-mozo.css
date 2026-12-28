@@ -1,0 +1,196 @@
+/* CONTENEDOR PRINCIPAL ESTRICTO */
+.pantalla-bodesur {
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: #1f130b; /* Fondo unificado corporativo */
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+/* BARRA SUPERIOR */
+.barra-superior-oscura {
+  flex: 0 0 8vh;
+  min-height: 60px;
+  background-color: #1a1a1a;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #c78b4f;
+}
+
+.contenedor-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.logo-barra {
+  width: clamp(35px, 5vh, 45px);
+  height: clamp(35px, 5vh, 45px);
+  object-fit: cover;
+  clip-path: circle(43% at 50% 50%); 
+}
+
+/* CONTENEDOR RESORTE */
+.contenedor-central-resorte {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  padding: 1vh 1.5rem;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* SECCIÓN SUPERIOR */
+.seccion-superior {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.5rem, 1vh, 1.5rem);
+  width: 100%;
+}
+
+.titulo-perfil {
+  font-family: Arial, sans-serif;
+  font-size: clamp(1.2rem, 3.5vh, 1.8rem);
+  text-align: center;
+  font-weight: bold;
+  letter-spacing: 1px;
+  line-height: 1.2;
+  margin: 0;
+  color: #c78b4f;
+}
+
+.circulo-icono {
+  width: clamp(90px, 16vh, 150px);
+  height: clamp(90px, 16vh, 150px);
+  background-color: #141414; /* Oscuro corporativo en lugar de blanco */
+  border: 2px solid #c78b4f;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.foto-circulo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* BOTONES ROLES Y LISTAS DINÁMICAS (CERO BLANCOS) */
+.contenedor-botones-roles {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.4rem, 1vh, 0.8rem);
+}
+
+.texto-instruccion {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  font-size: clamp(0.9rem, 2vh, 1.1rem);
+  margin-bottom: 1vh;
+  color: #ebdcc9;
+}
+
+.texto-vacio {
+  text-align: center;
+  color: #b0a499;
+  opacity: 0.9;
+  font-size: clamp(0.85rem, 1.8vh, 1rem);
+  margin: 1vh 0;
+}
+
+.btn-rol {
+  width: 100%;
+  padding: clamp(0.7rem, 1.8vh, 1.2rem);
+  font-size: clamp(0.85rem, 1.8vh, 1.1rem);
+  border-radius: 6px;
+  border: none;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  transition: transform 0.1s ease, filter 0.2s ease;
+  text-align: center;
+}
+
+.btn-naranja {
+  background-color: #c78b4f !important;
+  color: #141414 !important;
+}
+
+/* Reemplazado el beige claro por el tinto corporativo sólido */
+.btn-beige {
+  background-color: #59221d !important;
+  color: #ffffff !important;
+}
+
+.btn-volver {
+  margin-top: clamp(0.2rem, 1vh, 0.8rem); /* Espacio extra muy sutil */
+}
+
+/* EFECTOS DE BOTONES */
+button:active {
+  transform: scale(0.95);
+  filter: brightness(0.9);
+}
+
+/* FOOTER */
+.footer-equipo {
+  flex: 0 0 auto;
+  padding-bottom: 2vh;
+  text-align: center;
+  opacity: 0.8;
+  font-size: clamp(0.75rem, 1.5vh, 0.9rem);
+  font-family: Arial, sans-serif;
+  color: #b0a499;
+}
+
+/* =====================================================================
+   Distribución: ocupar toda la pantalla y separar bien los botones
+   (pensado para dedos grandes: botones altos y con espacio entre sí)
+   ===================================================================== */
+.contenedor-central-resorte {
+  justify-content: space-between;
+  max-width: 420px;
+  padding: 3vh 1.5rem;
+}
+
+.circulo-icono {
+  width: clamp(100px, 17vh, 160px);
+  height: clamp(100px, 17vh, 160px);
+}
+
+.contenedor-botones-roles {
+  flex: 1;
+  justify-content: center;
+  gap: clamp(0.9rem, 2.2vh, 1.4rem);
+  margin-top: 2vh;
+}
+
+.btn-rol-gigante {
+  flex: 1 1 0;
+  max-height: 11vh;
+  min-height: 60px;
+}
+
+/* VOLVER separado de las acciones */
+.btn-volver {
+  margin-top: clamp(1.5rem, 4vh, 3rem);
+  min-height: 58px;
+}

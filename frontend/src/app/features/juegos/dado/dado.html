@@ -1,0 +1,19 @@
+<div class="tarjeta-juego">
+  <h3 class="titulo-juego">EL DADO</h3>
+
+  @if (cliente.tipoCliente !== 'anonimo') {
+    <p class="subtitulo-juego">Premio: 15% de descuento · Sacá un 6</p>
+  }
+
+  <div class="contenedor-dado" [class.animacion-dado]="tirando">
+    <span class="numero-dado">{{ caraActual }}</span>
+  </div>
+
+  <div class="contenedor-mensaje-juego">
+    <p class="mensaje-juego" [class.ganador]="mensaje?.includes('GANASTE')">{{ mensaje }}</p>
+  </div>
+
+  <button (click)="tirarDado()" [disabled]="tirando" class="btn-juego">
+    {{ tirando ? 'TIRANDO...' : 'TIRAR DADO' }}
+  </button>
+</div>

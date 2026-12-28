@@ -1,0 +1,89 @@
+<div class="pantalla-bodesur">
+  <!-- Barra superior oscura -->
+  <header class="barra-superior-oscura">
+    <div class="contenedor-marca">
+      <img src="assets/Logo4.png" alt="Logo" class="logo-barra">
+      <span class="texto-marca">BODESUR</span>
+    </div>
+    
+    <div class="titulo-derecha-pedido">
+      TU PEDIDO
+    </div>
+  </header>
+
+  <main class="contenedor-central-carrito">
+    <h2 class="titulo-carrito">Detalle del Pedido</h2>
+
+    @if (items().length === 0) {
+      <div class="carrito-vacio">
+        <img src="assets/LogoCircular.png" alt="Logo de Bodesur" class="logo-vacio">
+        <p>Tu pedido está vacío.</p>
+        <p class="precio-unitario">Elegí platos, bebidas o postres desde el menú.</p>
+        <button type="button" class="btn-naranja" (click)="volverAlMenu()">IR AL MENÚ</button>
+      </div>
+    } @else {
+      <!-- Lista de productos adaptable -->
+      <div class="lista-items">
+        @for (item of itemsPaginados(); track item.producto.id) {
+          <div class="tarjeta-item-carrito">
+            <div class="info-item">
+              <h3 class="nombre-producto">{{ item.producto.nombre }}</h3>
+              <p class="precio-unitario">${{ item.producto.precio }} cada uno</p>
+            </div>
+            
+            <div class="controles-cantidad">
+              <button type="button" class="btn-cantidad btn-menos" aria-label="Quitar uno" (click)="disminuir(item.producto.id!)">&minus;</button>
+              <span class="cantidad-num">{{ item.cantidad }}</span>
+              <button type="button" class="btn-cantidad btn-mas" aria-label="Agregar uno" (click)="aumentar(item.producto.id!)">+</button>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Paginación anclada -->
+      @if(items().length > itemsPorPagina) {
+        <div class="paginacion-controles">
+          <button class="btn-paginacion" [disabled]="paginaActual === 0" (click)="cambiarPagina(-1)">
+            ❮
+          </button>
+          <span class="paginacion-indicador">{{paginaActual + 1}} / {{totalPaginas()}}</span>
+          <button class="btn-paginacion" [disabled]="paginaActual >= totalPaginas() - 1" (click)="cambiarPagina(1)">
+            ❯
+          </button>
+        </div>
+      }
+
+      <!-- Resumen y botones finales anclados abajo -->
+      <div class="resumen-pedido">
+        @if (esDelivery) {
+          <div class="linea-tiempo">
+            <span>Envío a domicilio:</span>
+            <span class="tiempo-valor">sí</span>
+          </div>
+        }
+        <div class="cartel-importe-tiempo">
+          <div class="dato-grande">
+            <span class="etiqueta-dato">TOTAL A PAGAR</span>
+            <span class="valor-dato">${{ total() }}</span>
+          </div>
+          <div class="separador-dato"></div>
+          <div class="dato-grande">
+            <span class="etiqueta-dato">⏱ TIEMPO</span>
+            <span class="valor-dato">{{ tiempoTotalEstimado }} min</span>
+          </div>
+        </div>
+
+        @if (errorGeneral) {
+          <div class="mensaje-error">{{ errorGeneral }}</div>
+        }
+
+        <div class="botones-accion-carrito">
+          <button type="button" class="btn-beige" (click)="volverAlMenu()">Volver</button>
+          <button type="button" class="btn-naranja" [disabled]="confirmando" (click)="confirmarPedido()">
+            {{ confirmando ? 'Enviando...' : 'Confirmar Pedido' }}
+          </button>
+        </div>
+      </div>
+    } 
+  </main>
+</div>

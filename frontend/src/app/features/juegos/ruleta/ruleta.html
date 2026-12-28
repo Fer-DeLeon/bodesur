@@ -1,0 +1,20 @@
+<div class="tarjeta-juego">
+  <h3 class="titulo-juego">LA RULETA</h3>
+  
+  @if (cliente.tipoCliente !== 'anonimo') {
+    <p class="subtitulo-juego">Premio: 20% de descuento</p>
+  }
+
+  <div class="contenedor-ruleta-exterior">
+    <div class="flecha-ruleta">🔽</div>
+    <div class="rueda-colores" [style.transform]="'rotate(' + rotacionActual + 'deg)'"></div>
+  </div>
+
+  <div class="contenedor-mensaje-juego">
+    <p class="mensaje-juego" [class.ganador]="mensaje?.includes('GANASTE')">{{ mensaje }}</p>
+  </div>
+
+  <button (click)="girarRuleta()" [disabled]="girando" class="btn-juego">
+    {{ girando ? 'GIRANDO...' : 'GIRAR RULETA' }}
+  </button>
+</div>

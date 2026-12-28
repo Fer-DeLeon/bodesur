@@ -1,0 +1,349 @@
+/* CONTENEDOR PRINCIPAL ESTRICTO */
+.pantalla-bodesur {
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: #1f130b; /* Fondo unificado corporativo */
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+/* BARRA SUPERIOR */
+.barra-superior-oscura {
+  flex: 0 0 8vh;
+  min-height: 55px;
+  background-color: #1a1a1a;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #c78b4f;
+}
+
+.contenedor-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.logo-barra {
+  width: clamp(30px, 4.5vh, 45px);
+  height: clamp(30px, 4.5vh, 45px);
+  object-fit: cover;
+  clip-path: circle(43% at 50% 50%); 
+}
+
+/* CONTENEDOR RESORTE */
+.contenedor-central-resorte {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  padding: 1vh 1.5rem;
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* SECCIÓN SUPERIOR */
+.seccion-superior {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.5rem, 2vh, 1.5rem);
+}
+
+.titulo-pantalla {
+  font-family: Arial, sans-serif;
+  font-size: clamp(1.8rem, 4.5vh, 2.5rem);
+  text-align: center;
+  font-weight: bold;
+  line-height: 1.1;
+  margin: 0;
+  color: #c78b4f;
+}
+
+.texto-instructivo {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  font-size: clamp(1rem, 2.5vh, 1.3rem);
+  line-height: 1.2;
+  margin: 0;
+  color: #ebdcc9;
+}
+
+/* FORMULARIO Y CAMPOS (CERO CLAROS) */
+.contenedor-formulario {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 3vh, 2rem);
+}
+
+.contenedor-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.8rem, 1.8vh, 1.2rem);
+}
+
+.input-registro {
+  width: 100%;
+  padding: clamp(0.9rem, 2vh, 1.2rem);
+  font-size: clamp(1rem, 2vh, 1.2rem);
+  border-radius: 8px;
+  border: 1px solid #5c3a26;
+  background-color: #141414 !important;
+  color: #ffffff !important;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  outline: none;
+}
+
+.input-registro::placeholder {
+  color: #b0a499;
+}
+
+/* CAJA DE CÁMARA UNIFICADA (Adaptada a oscuro corporativo) */
+.caja-camara-unificada {
+  width: 100%;
+  min-height: clamp(55px, 8vh, 65px);
+  padding: clamp(0.5rem, 1vh, 1rem);
+  border-radius: 8px;
+  border: 1px solid #5c3a26;
+  background-color: #141414;
+  color: #b0a499;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  font-size: clamp(1rem, 2vh, 1.2rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.texto-cambiar-foto {
+  font-size: clamp(0.75rem, 1.5vh, 0.9rem);
+  color: #ebdcc9;
+  opacity: 0.9;
+}
+
+.mensaje-error {
+  background-color: rgba(239, 68, 68, 0.2);
+  padding: clamp(6px, 1.2vh, 10px);
+  border-radius: 4px;
+  text-align: center;
+  font-size: clamp(0.85rem, 1.6vh, 1rem);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+/* BOTONES INFERIORES (CERO BLANCOS) */
+.contenedor-botones {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.6rem, 1.5vh, 1rem);
+}
+
+.btn-naranja, .btn-beige {
+  width: 100%;
+  padding: clamp(0.9rem, 2vh, 1.2rem);
+  font-size: clamp(1rem, 2vh, 1.2rem);
+  border-radius: 8px;
+  border: none;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  transition: transform 0.1s ease, filter 0.2s ease;
+  text-align: center;
+}
+
+.btn-naranja { 
+  background-color: #c78b4f !important; 
+  color: #141414 !important; 
+}
+
+/* Reemplazado el beige claro por el tinto corporativo sólido */
+.btn-beige { 
+  background-color: #59221d !important; 
+  color: #ffffff !important; 
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.95);
+  filter: brightness(0.9);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* MODAL CÁMARA */
+.modal-camara {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100dvh;
+  background-color: rgba(0,0,0,0.95);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 1.5rem;
+  box-sizing: border-box;
+}
+
+.video-modal {
+  width: 100%;
+  max-width: 320px;
+  border: 2px solid #c78b4f;
+  border-radius: 8px;
+  margin-bottom: 2vh;
+}
+
+.contenedor-botones-camara {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+  max-width: 320px;
+}
+
+.btn-modal { padding: clamp(0.8rem, 2vh, 1rem) 0; }
+
+/* FOOTER */
+.footer-equipo {
+  flex: 0 0 auto;
+  padding-bottom: 1.5vh;
+  text-align: center;
+  opacity: 0.8;
+  font-size: clamp(0.7rem, 1.4vh, 0.85rem);
+  font-family: Arial, sans-serif;
+  color: #b0a499;
+}
+
+/* ESTILOS PARA LA FOTO LIMPIA (Igual a alta-cliente) */
+.contenedor-foto-resultado-limpio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+.foto-resultado-limpia {
+  width: clamp(90px, 18vh, 140px);
+  height: clamp(90px, 18vh, 140px);
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.texto-cambiar-foto {
+  color: #c78b4f;
+  font-weight: bold;
+  font-size: clamp(0.85rem, 1.8vh, 1rem);
+}
+
+/* =====================================================================
+   Distribución: ocupar toda la pantalla y separar bien los botones
+   (pensado para dedos grandes: botones altos y con espacio entre sí)
+   ===================================================================== */
+.contenedor-central-resorte {
+  justify-content: space-between;
+  max-width: 420px;
+  padding: 2vh 1.5rem;
+}
+
+.logo-pantalla {
+  width: clamp(100px, 17vh, 170px);
+  height: clamp(100px, 17vh, 170px);
+  border-radius: 50%;
+  border: 3px solid #c78b4f;
+}
+
+.contenedor-formulario {
+  flex: 1;
+  justify-content: space-between;
+  margin-top: 2vh;
+}
+
+.contenedor-inputs {
+  gap: clamp(1rem, 3vh, 2rem);
+}
+
+.input-registro {
+  min-height: 56px;
+}
+
+.caja-camara-unificada {
+  min-height: clamp(70px, 14vh, 140px);
+}
+
+.contenedor-botones {
+  gap: clamp(1.5rem, 4vh, 2.5rem);
+}
+
+.contenedor-botones button {
+  min-height: 58px;
+}
+
+
+/* =====================================================================
+   Entra completa aunque aparezcan los mensajes de error
+   ===================================================================== */
+.logo-pantalla {
+  width: clamp(80px, 13vh, 150px);
+  height: clamp(80px, 13vh, 150px);
+}
+
+.titulo-pantalla {
+  font-size: clamp(1.6rem, 3.8vh, 2.3rem);
+}
+
+.seccion-superior {
+  gap: clamp(0.4rem, 1.4vh, 1rem);
+}
+
+.caja-camara-unificada {
+  min-height: clamp(60px, 10vh, 120px);
+}
+
+.contenedor-formulario {
+  gap: clamp(0.8rem, 2vh, 1.5rem);
+}
+
+.contenedor-inputs {
+  gap: clamp(0.8rem, 2vh, 1.4rem);
+}
+
+.contenedor-botones {
+  gap: clamp(1.2rem, 3vh, 2rem);
+}
+
+/* Corrección punto 9: campo del nombre y foto más grandes */
+.input-registro {
+  min-height: clamp(64px, 9vh, 80px) !important;
+  font-size: clamp(1.25rem, 3vh, 1.6rem) !important;
+  border-width: 2px !important;
+}
+.caja-camara-unificada {
+  min-height: clamp(120px, 20vh, 200px) !important;
+  font-size: clamp(1.1rem, 2.6vh, 1.4rem) !important;
+  border: 2px dashed #c78b4f !important;
+}
+.icono-camara { font-size: clamp(2.2rem, 6vh, 3.5rem); }
+.foto-resultado-limpia {
+  width: clamp(150px, 26vh, 230px) !important;
+  height: clamp(150px, 26vh, 230px) !important;
+  border: 3px solid #c78b4f;
+}

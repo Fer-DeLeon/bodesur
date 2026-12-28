@@ -1,0 +1,110 @@
+<div class="pantalla-bodesur">
+
+  <!-- Encabezado con Logo Redondo -->
+  <div class="barra-superior-oscura">
+    <div class="contenedor-marca">
+      <img src="assets/Logo.jpeg" alt="Logo" class="logo-barra">
+      <span>BODESUR</span>
+    </div>
+  </div>
+
+  <div class="contenedor-central">
+    <h2 class="titulo-seccion">CLIENTES EN ESPERA</h2>
+
+    <!-- Lista de Clientes (Paginada a 1) -->
+    <div class="contenedor-clientes">
+      @if (cargandoClientes) {
+        <p class="texto-cargando">Cargando lista...</p>
+      } @else {
+        @for (cliente of clientesPaginados; track cliente.id) {
+          <!-- Tarjeta clickeable para seleccionar -->
+          <div class="tarjeta-cliente" [class.seleccionado]="clienteSeleccionado?.id === cliente.id" (click)="seleccionarCliente(cliente)">
+            <div class="info-cliente">
+              <div class="foto-circulo">
+                @if (cliente.foto || cliente.fotoUrl) {
+                  <img [src]="cliente.foto || cliente.fotoUrl" alt="Foto cliente">
+                } @else {
+                  <span>{{ cliente.nombres?.charAt(0) || '?' }}</span>
+                }
+              </div>
+              <div class="datos-texto">
+                <span>{{ cliente.nombres || cliente.nombre }} {{ cliente.apellidos || cliente.apellido || '' }}</span>
+                <span class="subtexto-cliente">
+                  {{ cliente.dni ? 'DNI: ' + cliente.dni : 'Cliente Anónimo' }}
+                </span>
+                @if (cliente.mesaAsignadaId) {
+                  <span class="alerta-mesa">Ya tiene Mesa {{ cliente.mesaAsignadaNumero }}</span>
+                }
+              </div>
+            </div>
+
+            <div class="acciones-cliente">
+              <button class="btn-rechazar" (click)="eliminarDeLista(cliente, $event)">ELIMINAR</button>
+              <button class="btn-aceptar" (click)="seleccionarCliente(cliente); $event.stopPropagation()">
+                {{ clienteSeleccionado?.id === cliente.id ? 'SELECCIONADO' : 'SELECCIONAR' }}
+              </button>
+            </div>
+          </div>
+        }
+      }
+
+      <!-- Bloque de Paginación -->
+      @if (clientesPendientes.length > 0) {
+        <div class="bloque-paginacion">
+          <button (click)="cambiarPagina(-1)" [disabled]="paginaActual === 1" class="btn-flecha">❮</button>
+          <span>PÁGINA {{ totalPaginas === 0 ? 0 : paginaActual }} DE {{ totalPaginas }}</span>
+          <button (click)="cambiarPagina(1)" [disabled]="paginaActual >= totalPaginas" class="btn-flecha">❯</button>
+        </div>
+      } @else {
+        <app-estado-vacio tipo="cliente" texto="No hay clientes esperando."></app-estado-vacio>
+      }
+    </div>
+
+    <h3 class="subtitulo-seccion">MESAS LIBRES</h3>
+
+    <!-- Carrusel de Mesas -->
+    @if (cargandoMesas) {
+      <p class="texto-cargando">Cargando mesas...</p>
+    } @else {
+      <div class="carrusel-mesas" appDeslizar (siguiente)="paginaMesas < totalPaginasMesas && (paginaMesas = paginaMesas + 1)" (anterior)="paginaMesas > 1 && (paginaMesas = paginaMesas - 1)">
+        @for (mesa of mesasVisibles; track mesa.id) {
+          <div class="tarjeta-mesa" [class.seleccionado]="mesaSeleccionada?.id === mesa.id" (click)="seleccionarMesa(mesa)">
+            <span class="mesa-titulo">Mesa {{ mesa.numero }}</span>
+            <span class="mesa-detalle">Comensales: {{ mesa.capacidad }}</span>
+            <span class="mesa-detalle">Tipo: {{ mesa.tipo }}</span>
+          </div>
+        }
+        @if (mesasLibres.length === 0) {
+          <p class="texto-cargando nulo">No hay mesas libres.</p>
+        }
+        @if (mesasReservadas > 0) {
+          <p class="texto-cargando nulo">{{ mesasReservadas }} {{ mesasReservadas === 1 ? 'mesa está reservada' : 'mesas están reservadas' }} y no se {{ mesasReservadas === 1 ? 'puede' : 'pueden' }} asignar.</p>
+        }
+      </div>
+      <app-paginador texto="Mesas" [pagina]="paginaMesas" [total]="totalPaginasMesas" (cambio)="paginaMesas = $event"></app-paginador>
+    }
+
+    <!-- Zona Inferior: Mensajes y Asignación con distribución espaciada -->
+    <div class="zona-inferior">
+      @if (mensajeError) {
+        <div class="mensaje-error">{{ mensajeError }}</div>
+      }
+      
+      <!-- Fila de botones principales (Volver a la izquierda, Acciones a la derecha con gran separación) -->
+      <div class="botones-asignacion">
+        <div class="fila-acciones-asignacion">
+          <button class="btn-azul" [disabled]="!clienteSeleccionado || asignando" (click)="escanearMesa()">
+            📷 ESCANEAR QR
+          </button>
+          <button class="btn-verde" [disabled]="!clienteSeleccionado || !mesaSeleccionada || asignando" (click)="confirmarAsignacion()">
+            {{ asignando ? 'ASIGNANDO...' : 'ASIGNAR' }}
+          </button>
+        </div>
+        <button type="button" class="btn-beige-largo" (click)="volverAlMenu()">VOLVER</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spinner global activo durante asignaciones pesadas -->
+  <app-spinner *ngIf="asignando || cargandoClientes || cargandoMesas"></app-spinner>
+</div>

@@ -1,0 +1,22 @@
+<div class="tarjeta-juego">
+  <h3 class="titulo-juego">LA MONEDA</h3>
+  
+  @if (cliente.tipoCliente !== 'anonimo') {
+    <p class="subtitulo-juego">Premio: 10% de descuento · Si sale cara, ganás</p>
+  }
+
+  <div class="contenedor-3d">
+    <div class="moneda-3d" [style.transform]="'rotateY(' + rotacionY + 'deg)'">
+      <span class="cara-moneda frente">😀</span>
+      <span class="cara-moneda dorso">🦅</span>
+    </div>
+  </div>
+
+  <div class="contenedor-mensaje-juego">
+    <p class="mensaje-juego" [class.ganador]="mensaje?.includes('GANASTE')">{{ mensaje }}</p>
+  </div>
+
+  <button (click)="lanzarMoneda()" [disabled]="lanzando" class="btn-juego">
+    {{ lanzando ? 'LANZANDO...' : 'LANZAR MONEDA' }}
+  </button>
+</div>

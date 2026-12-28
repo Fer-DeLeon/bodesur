@@ -1,0 +1,149 @@
+/* CONTENEDOR PRINCIPAL ESTRICTO */
+.pantalla-bodesur {
+  height: 100dvh; /* 100dvh respeta el alto real descontando la barra del celu */
+  overflow: hidden; /* Prohibición absoluta de scrollear */
+  display: flex;
+  flex-direction: column;
+  background-color: #1f130b; /* Fondo unificado un poco más profundo */
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+/* BARRA SUPERIOR */
+.barra-superior-oscura {
+  flex: 0 0 8vh; /* Ocupa siempre un 8% del alto */
+  min-height: 60px;
+  background-color: #1a1a1a;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #ffffff;
+  border-bottom: 2px solid #c78b4f;
+}
+
+.contenedor-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-barra {
+  width: clamp(35px, 5vh, 45px); /* Se achica en celus chicos, se agranda en grandes */
+  height: clamp(35px, 5vh, 45px);
+  object-fit: cover;
+  clip-path: circle(43% at 50% 50%); 
+}
+
+/* CONTENEDOR RESORTE */
+.contenedor-central-resorte {
+  flex: 1; /* Ocupa todo el espacio sobrante */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly; /* Reparte el espacio vacío automáticamente */
+  align-items: center;
+  padding: 1vh 1.5rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* SECCIÓN SUPERIOR (Textos y Logo central) */
+.seccion-superior {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2vh; /* Espacio dinámico entre título, logo y marca */
+}
+
+.titulo-inicio {
+  color: #ebdcc9;
+  text-align: center;
+  font-size: clamp(1.3rem, 3.5vh, 1.8rem);
+  font-weight: normal;
+  font-family: Arial, sans-serif;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.contenedor-logo-centro {
+  width: clamp(140px, 22vh, 220px);
+  height: clamp(140px, 22vh, 220px);
+  background-color: #141414;
+  border: 2px solid #c78b4f;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.logo-centro {
+  width: 124%;
+  height: 124%;
+  object-fit: cover;
+}
+
+.marca-inicio {
+  color: #c78b4f;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: clamp(2.2rem, 5vh, 3.5rem);
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+/* BOTONES (CERO BLANCOS) */
+.contenedor-botones {
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.8rem, 2vh, 1.2rem);
+}
+
+.btn-naranja, .btn-beige {
+  width: 100%;
+  padding: clamp(1rem, 2.5vh, 1.4rem);
+  font-size: clamp(1.1rem, 2.2vh, 1.3rem);
+  border-radius: 8px;
+  border: none;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  transition: transform 0.1s ease, filter 0.2s ease;
+  text-align: center;
+}
+
+.btn-naranja {
+  background-color: #c78b4f !important;
+  color: #141414 !important;
+}
+
+/* Reemplazado el beige claro por el tinto corporativo sólido */
+.btn-beige {
+  background-color: #59221d !important;
+  color: #ffffff !important;
+}
+
+button:active {
+  transform: scale(0.95);
+  filter: brightness(0.9);
+}
+
+/* FOOTER */
+.footer-equipo {
+  flex: 0 0 auto;
+  padding-bottom: 2vh;
+  text-align: center;
+  color: #f3d9b8;
+  font-size: clamp(0.95rem, 2vh, 1.1rem);
+  line-height: 1.4;
+  font-family: Arial, sans-serif;
+}
+/* Botones principales bien separados (dedos grandes) */
+.contenedor-botones {
+  gap: clamp(1.1rem, 2.8vh, 1.8rem);
+}

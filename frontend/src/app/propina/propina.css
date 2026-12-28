@@ -1,0 +1,289 @@
+/* CONTENEDOR PRINCIPAL ESTRICTO */
+.pantalla-bodesur {
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: #1f130b; /* Fondo unificado un poco más profundo */
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+/* BARRA SUPERIOR */
+.barra-superior-oscura {
+  flex: 0 0 8vh;
+  min-height: 60px;
+  background-color: #1a1a1a;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  border-bottom: 2px solid #c78b4f;
+}
+
+.contenedor-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.logo-barra {
+  width: clamp(30px, 4.5vh, 40px);
+  height: clamp(30px, 4.5vh, 40px);
+  object-fit: cover;
+  clip-path: circle(43% at 50% 50%); 
+}
+
+/* CONTENEDOR CENTRAL DISTRIBUIDO */
+.contenedor-central-resorte {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Empuja los elementos a los bordes */
+  align-items: center;
+  padding: 3vh 1.5rem;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.bloque-superior {
+  width: 100%;
+  text-align: center;
+}
+
+.titulo-pantalla {
+  font-family: Arial, sans-serif;
+  font-size: clamp(1.4rem, 3.5vh, 2rem);
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin: 0;
+  color: #c78b4f;
+}
+
+/* TARJETA DE LA CUENTA (Adaptada a modo oscuro corporativo) */
+.tarjeta-cuenta {
+  background-color: #141414;
+  border: 1px solid #5c3a26;
+  border-radius: 12px;
+  padding: clamp(1.2rem, 3vh, 1.8rem);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.fila-cuenta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  font-size: clamp(0.9rem, 2vh, 1.1rem);
+  padding-bottom: 1vh;
+  margin-bottom: 1.5vh;
+  border-bottom: 1px solid #332117;
+  color: #b0a499;
+}
+
+.fila-cuenta:last-of-type {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.valor-cuenta {
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.fila-descuento {
+  color: #34d399 !important; /* Verde esmeralda adaptado a oscuro */
+}
+
+.divisor-cuenta {
+  border: 0;
+  border-top: 1px dashed #5c3a26;
+  margin: 1.5vh 0;
+  width: 100%;
+}
+
+/* SECCIÓN DEL ESCÁNER */
+.seccion-escaner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1.5vh 0;
+  width: 100%;
+}
+
+.texto-instruccion {
+  font-family: Arial, sans-serif;
+  font-size: clamp(0.85rem, 1.8vh, 1rem);
+  text-align: center;
+  margin: 0 0 1.5vh 0;
+  color: #ebdcc9;
+}
+
+.texto-exito {
+  color: #34d399;
+  font-weight: bold;
+  font-size: clamp(0.9rem, 2vh, 1.1rem);
+  text-align: center;
+  margin: 1vh 0;
+}
+
+.mensaje-error {
+  color: #fca5a5;
+  text-align: center;
+  font-size: clamp(0.85rem, 1.8vh, 1rem);
+  font-weight: bold;
+  margin: 1vh 0;
+}
+
+/* CAJA DEL TOTAL FINAL */
+.caja-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #c78b4f;
+  color: #141414;
+  padding: clamp(0.8rem, 2vh, 1.2rem);
+  border-radius: 8px;
+  font-size: clamp(1.2rem, 2.5vh, 1.5rem);
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  margin-top: 1.5vh;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* CONTROLES INFERIORES */
+.contenedor-acciones {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2vh, 1.5rem);
+  align-items: center;
+}
+
+.btn-naranja, .btn-beige {
+  border-radius: 8px;
+  border: none;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  letter-spacing: 1px;
+  transition: transform 0.1s ease, filter 0.2s ease;
+  text-align: center;
+}
+
+.btn-naranja { 
+  background-color: #c78b4f !important; 
+  color: #141414 !important; 
+  font-weight: bold; 
+}
+
+/* Reemplazado el beige claro por el tinto corporativo sólido */
+.btn-beige { 
+  background-color: #59221d !important; 
+  color: #ffffff !important; 
+  font-weight: bold; 
+}
+
+.btn-normal {
+  width: 100%;
+  padding: clamp(0.9rem, 2.2vh, 1.2rem);
+  font-size: clamp(1rem, 2vh, 1.2rem);
+}
+
+.btn-menu-gigante {
+  width: 100%;
+  height: clamp(70px, 10vh, 90px);
+  font-size: clamp(1.2rem, 3vh, 1.5rem);
+  font-weight: bold;
+  transition: opacity 0.3s ease;
+}
+
+.boton-deshabilitado {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.95);
+  filter: brightness(0.9);
+}
+
+/* FOOTER */
+.footer-equipo {
+  flex: 0 0 auto;
+  padding-bottom: 2vh;
+  text-align: center;
+  opacity: 0.8;
+  font-size: clamp(0.75rem, 1.5vh, 0.9rem);
+  font-family: Arial, sans-serif;
+  color: #b0a499;
+}
+
+
+/* =====================================================================
+   La cuenta entra completa sin scroll: consumos paginados y filas compactas
+   ===================================================================== */
+.contenedor-central-resorte {
+  justify-content: space-between;
+  gap: clamp(0.6rem, 1.6vh, 1rem);
+}
+
+.tarjeta-cuenta {
+  padding: clamp(0.9rem, 2vh, 1.3rem);
+}
+
+.fila-cuenta {
+  padding-bottom: 0.6vh;
+  margin-bottom: 0.9vh;
+}
+
+.precio-chico {
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+.divisor-cuenta {
+  margin: 0.8vh 0;
+}
+
+.seccion-escaner {
+  gap: 0.5rem;
+}
+
+.texto-instruccion {
+  margin: 0;
+}
+
+/* Punto 21: cambiar la propina después de escanear */
+.niveles-propina {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+.nivel-propina {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 52px;
+  padding: 4px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #c78b4f;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.nivel-propina strong { font-size: 1.05rem; }
+.nivel-propina small { font-size: 0.7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.nivel-propina.elegido { background: #c78b4f; color: #1f130b; }

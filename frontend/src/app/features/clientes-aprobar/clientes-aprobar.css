@@ -1,0 +1,326 @@
+/* CONTENEDOR PRINCIPAL ESTRICTO */
+.pantalla-bodesur {
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: #1f130b; /* Fondo unificado un poco más profundo */
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+/* BARRA SUPERIOR */
+.barra-superior-oscura {
+  flex: 0 0 8vh;
+  min-height: 60px;
+  background-color: #1a1a1a;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #c78b4f;
+}
+
+.contenedor-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.logo-barra {
+  width: clamp(35px, 5vh, 45px);
+  height: clamp(35px, 5vh, 45px);
+  object-fit: cover;
+  clip-path: circle(45% at 50% 50%); 
+}
+
+/* CONTENEDOR RESORTE */
+.contenedor-central-resorte {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* Alinea los elementos hacia arriba */
+  align-items: stretch; /* <-- CAMBIADO: Fuerza a que los hijos ocupen todo el ancho y no se centren */
+  padding: 2vh 1.5rem; 
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  gap: 20px; 
+  overflow-y: auto;
+}
+
+.titulo-pantalla {
+  font-family: Arial, sans-serif;
+  font-size: clamp(1.2rem, 3.5vh, 1.6rem);
+  text-align: center;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin: 0;
+  color: #c78b4f;
+}
+
+/* LISTA DE CLIENTES */
+.contenedor-clientes {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.5rem, 1.2vh, 1rem);
+}
+
+.tarjeta-cliente {
+  background-color: #141414; /* Oscuro corporativo en lugar de beige claro */
+  border-radius: 6px;
+  padding: clamp(0.6rem, 1.5vh, 1rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.5rem, 1.2vh, 0.8rem);
+  color: white;
+  border: 1px solid #5c3a26;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+}
+
+.info-cliente {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.foto-circulo {
+  width: clamp(45px, 8vh, 70px);
+  height: clamp(45px, 8vh, 70px);
+  background-color: #1a1a1a;
+  border: 1px solid #c78b4f;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: clamp(0.6rem, 1.2vh, 0.8rem);
+  font-weight: bold;
+  flex-shrink: 0;
+  color: #c78b4f;
+}
+
+.foto-circulo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.datos-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.texto-dato {
+  font-size: clamp(0.8rem, 1.8vh, 0.95rem);
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+/* BOTONES DE LA TARJETA (CERO BLANCOS) */
+.acciones-cliente {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px; /* Aumentamos la separación entre los botones para evitar errores */
+}
+
+.btn-rechazar, .btn-aceptar {
+  flex: 1;
+  padding: clamp(0.5rem, 1.2vh, 0.6rem);
+  border: none;
+  border-radius: 4px;
+  color: white;
+  font-family: Arial, sans-serif;
+  font-size: clamp(0.75rem, 1.5vh, 0.9rem);
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.1s ease, filter 0.1s ease;
+  text-align: center;
+}
+
+.btn-rechazar {
+  background-color: #59221d !important; /* Tinto corporativo */
+}
+
+.btn-aceptar {
+  background-color: #c78b4f !important; /* Naranja corporativo */
+  color: #141414 !important;
+}
+
+.btn-rechazar:active, .btn-aceptar:active {
+  transform: scale(0.95);
+  filter: brightness(0.9);
+}
+
+.mensaje-vacio {
+  text-align: center;
+  color: #ebdcc9;
+  opacity: 0.9;
+  font-size: clamp(0.9rem, 2vh, 1.1rem);
+}
+
+/* ACCIONES INFERIORES */
+/* ACCIONES INFERIORES */
+.contenedor-acciones {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.6rem, 1.5vh, 1rem);
+  margin-top: auto; /* Esto empuja los botones de paginación y volver bien hacia abajo */
+}
+
+/* PAGINACIÓN */
+.bloque-paginacion {
+  background-color: #1a1a1a;
+  color: white;
+  border-radius: 6px;
+  padding: clamp(0.6rem, 1.5vh, 1rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: clamp(0.8rem, 1.8vh, 1rem);
+  font-weight: bold;
+  border: 1px solid #5c3a26;
+}
+
+.btn-flecha {
+  background: none;
+  border: none;
+  color: white;
+  font-size: clamp(1rem, 2.5vh, 1.2rem);
+  cursor: pointer;
+}
+
+.btn-flecha:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.btn-volver {
+  width: 100%;
+  padding: clamp(0.8rem, 2vh, 1.2rem);
+  font-size: clamp(0.9rem, 2vh, 1.1rem);
+  border-radius: 6px;
+  border: none;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  cursor: pointer;
+  background-color: #59221d !important; /* Tinto corporativo sólido sin blancos */
+  color: white !important;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  transition: transform 0.1s ease, filter 0.1s ease;
+  text-align: center;
+}
+
+.btn-volver:active {
+  transform: scale(0.95);
+  filter: brightness(0.9);
+}
+
+/* FOOTER */
+.footer-equipo {
+  flex: 0 0 auto;
+  padding-bottom: 2vh;
+  text-align: center;
+  opacity: 0.8;
+  font-size: clamp(0.75rem, 1.5vh, 0.9rem);
+  font-family: Arial, sans-serif;
+}
+
+/* ==========================================
+   ESTILOS DEL MODAL DE CONFIRMACIÓN
+   ========================================== */
+.modal-confirmacion-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100dvh;
+  background-color: rgba(0,0,0,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 1.5rem;
+  box-sizing: border-box;
+}
+
+.modal-confirmacion-box {
+  background-color: #141414;
+  border: 2px solid #c78b4f;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 320px;
+  padding: 25px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+}
+
+.modal-titulo {
+  color: #c78b4f;
+  margin: 0;
+  font-size: 1.4rem;
+  text-align: center;
+}
+
+.modal-texto {
+  color: white;
+  margin: 0;
+  text-align: center;
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+
+/* Botones del modal super separados y de distinto color para evitar confusiones */
+.modal-botones-separados {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  gap: 40px; 
+  margin-top: 10px;
+}
+
+.btn-modal-no, .btn-modal-si {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  transition: transform 0.1s ease;
+}
+
+.btn-modal-no {
+  background-color: #59221d; /* Tinto */
+  color: white;
+}
+
+.btn-modal-si {
+  background-color: #c78b4f; /* Naranja */
+  color: #141414;
+}
+
+.btn-modal-no:active, .btn-modal-si:active {
+  transform: scale(0.95);
+}
+
+/* Corrección punto 6: foto del cliente más grande en el listado */
+.tarjeta-cliente { flex: 1; justify-content: space-between; }
+.info-cliente { gap: 1.2rem; }
+.foto-circulo {
+  width: clamp(100px, 17vh, 150px) !important;
+  height: clamp(100px, 17vh, 150px) !important;
+  border-width: 3px !important;
+  border-radius: 14px !important;
+}
+.texto-dato { font-size: clamp(1rem, 2.4vh, 1.25rem) !important; }
+.acciones-cliente button { min-height: 56px; }

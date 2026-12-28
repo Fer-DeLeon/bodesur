@@ -1,0 +1,101 @@
+<div class="pantalla-bodesur">
+  
+  <!-- BARRA SUPERIOR -->
+  <div class="barra-superior-oscura">   
+    <div class="contenedor-marca">
+      <img src="assets/Logo4.png" alt="Logo" class="logo-barra">
+      <span>BODESUR</span>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR CENTRAL "RESORTE" -->
+  <div class="contenedor-central-resorte">
+    
+    <div class="seccion-superior">
+      <h2 class="titulo-pantalla">AGREGAR MESA</h2>
+      <p class="texto-instructivo">
+        Ingresar los datos de la nueva mesa
+      </p>
+    </div>
+
+    <!-- Formulario flexible -->
+    <form [formGroup]="mesaForm" (ngSubmit)="guardarMesa()" class="contenedor-formulario">
+
+      <div class="grupo-inputs">
+        
+        <!-- Número -->
+        <div class="input-contenedor">
+          <input formControlName="numero" type="text" inputmode="numeric" placeholder="Número:" class="input-estilizado" />
+          <span *ngIf="mesaForm.get('numero')?.invalid && mesaForm.get('numero')?.touched" class="mensaje-validacion">
+            Ingresá un número de mesa entre 1 y 999.
+          </span>
+        </div>
+
+        <!-- Capacidad -->
+        <div class="input-contenedor">
+          <input formControlName="capacidad" type="text" inputmode="numeric" placeholder="Cantidad de comensales:" class="input-estilizado" />
+          <span *ngIf="mesaForm.get('capacidad')?.invalid && mesaForm.get('capacidad')?.touched" class="mensaje-validacion">
+            Ingresá una cantidad de comensales entre 1 y 20.
+          </span>
+        </div>
+
+        <!-- Tipo -->
+        <div class="input-contenedor">
+          <select formControlName="tipo" class="input-estilizado select-estilizado">
+            <option value="" disabled selected>Tipo:</option>
+            <option value="estandar">Estándar</option>
+            <option value="vip">VIP</option>
+            <option value="discapacitados">Para Discapacitados</option>
+          </select>
+          <span *ngIf="mesaForm.get('tipo')?.invalid && mesaForm.get('tipo')?.touched" class="mensaje-validacion">
+            Seleccioná un tipo.
+          </span>
+        </div>
+
+        <!-- Disponibilidad (Solo Lectura) -->
+        <input type="text" value="Disponibilidad: Vacía" class="input-estilizado input-deshabilitado" disabled />
+
+        <!-- Caja de Imagen Gigante -->
+        <div class="caja-imagen" (click)="abrirCamara()">
+          <span *ngIf="!fotoResultado?.dataUrl" class="texto-mesa-imagen">SELECCIONAR<br>IMAGEN</span>
+          <img *ngIf="fotoResultado?.dataUrl" [src]="fotoResultado.dataUrl" alt="Mesa" class="foto-resultado" />
+        </div>
+
+        @if (errorGeneral) {
+          <div class="mensaje-error">
+            {{ errorGeneral }}
+          </div>
+        }
+      </div> <!-- Cierre grupo-inputs -->
+
+      <!-- Botones Principales (Izquierda y Derecha con gran espacio) -->
+      <div class="contenedor-botones-principales">
+        <button type="button" class="btn-beige btn-mitad" (click)="volver()">
+          VOLVER
+        </button>
+        <button type="submit" class="btn-naranja btn-mitad" [disabled]="cargando">
+          {{ cargando ? 'GUARDANDO...' : 'AGREGAR' }}
+        </button>
+      </div>
+
+      <div *ngIf="registroExitoso" class="mensaje-exito" style="margin-top: 15px;">
+        ¡La mesa se agregó correctamente!
+      </div>
+
+    </form>
+  </div> <!-- Cierre contenedor central -->
+
+  <!-- Modal Cámara -->
+  <div *ngIf="camaraActiva" class="modal-camara">
+    <video #videoElement autoplay playsinline class="video-modal"></video>
+    <div class="contenedor-botones-camara">
+      <!-- Invertidos: Cancelar Izquierda, Capturar Derecha -->
+      <button type="button" (click)="cerrarCamara()" class="btn-beige btn-modal">CANCELAR</button>
+      <button type="button" (click)="capturarFoto()" class="btn-naranja btn-modal">CAPTURAR</button>
+    </div>
+  </div>
+
+  <!-- Spinner restaurado -->
+  <app-spinner *ngIf="cargando"></app-spinner>
+
+</div>

@@ -1,0 +1,174 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import 'tailwindcss';
+@import 'leaflet/dist/leaflet.css';
+
+/* Paleta de colores BODESUR extraída y adaptada */
+:root {
+  --bodesur-fondo: #1f130b; /* Marrón oscuro base con mejor contraste */
+  --bodesur-naranja: #c78b4f; /* Botones primarios */
+  --bodesur-naranja-hover: #b07842;
+  --bodesur-tinto: #59221d; /* Color estilo bodegón / tinto oscuro para volver y secundarios oscuros */
+  --bodesur-tinto-hover: #6d2a24;
+  --bodesur-oscuro: #141414; /* Inputs y botones oscuros / Headers */
+  --bodesur-texto: #ffffff;
+  /* Usados por las pantallas nuevas (reservas, delivery, factura) */
+  --bodesur-barra: #1a1a1a;
+  --bodesur-tarjeta: #4a3324;
+  --bodesur-campo: #141414;
+  --bodesur-borde: #5c3a26;
+  --bodesur-texto-suave: #ebdcc9;
+}
+
+body {
+  background-color: var(--bodesur-fondo);
+  color: var(--bodesur-texto);
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Clases globales para botones basadas en tus diseños */
+.btn-bodesur-primario {
+  background-color: var(--bodesur-naranja);
+  color: #141414;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.btn-bodesur-secundario {
+  background-color: var(--bodesur-tinto);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+/* Botones Globales BODESUR (Con bloqueo para que Tailwind no los estire) */
+.btn-naranja {
+  background-color: #c78b4f !important;
+  color: #141414 !important;
+  border-radius: 6px !important;
+  padding: 1rem 1.2rem !important;
+  font-family: Arial, sans-serif;
+  font-size: 1.1rem !important;
+  font-weight: bold !important;
+  border: none !important;
+  cursor: pointer !important;
+  text-align: center !important;
+  display: inline-block !important;
+  height: auto !important;
+}
+
+.btn-oscuro {
+  background-color: #141414 !important;
+  color: #ffffff !important;
+  border-radius: 6px !important;
+  padding: 1rem 1.2rem !important;
+  font-family: Arial, sans-serif;
+  font-size: 1.1rem !important;
+  font-weight: bold !important;
+  border: none !important;
+  cursor: pointer !important;
+  text-align: center !important;
+  display: inline-block !important;
+  height: auto !important;
+}
+
+/* ESTILO GLOBAL PARA EL BOTÓN VOLVER (BODEGÓN / TINTO SIN BLANCOS) */
+.btn-volver {
+  width: 100%;
+  padding: clamp(0.6rem, 1.5vh, 1rem);
+  font-size: clamp(0.85rem, 1.8vh, 1rem);
+  border-radius: 6px;
+  border: none;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.4);
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  background-color: #59221d !important; /* Tono tinto/caoba sólido sin blancos */
+  color: #ffffff !important;
+  transition: transform 0.1s ease, filter 0.2s ease;
+  text-align: center;
+  display: inline-block !important;
+  height: auto !important;
+}
+
+.btn-volver:hover {
+  background-color: #6d2a24 !important;
+}
+
+.btn-volver:active {
+  transform: scale(0.95);
+  filter: brightness(0.9);
+}
+
+.footer-equipo {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  text-align: center;
+}
+/* Mensajes de error y de éxito (para las pantallas que no definen los suyos) */
+.mensaje-error {
+  background-color: rgba(239, 68, 68, 0.2);
+  padding: clamp(8px, 1.5vh, 10px);
+  border-radius: 4px;
+  text-align: center;
+  font-size: clamp(0.9rem, 2vh, 1.1rem);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  margin: 0.5rem 0;
+}
+
+.mensaje-exito {
+  background-color: rgba(16, 185, 129, 0.2);
+  padding: clamp(8px, 1.5vh, 10px);
+  border-radius: 4px;
+  text-align: center;
+  font-size: clamp(0.9rem, 2vh, 1.1rem);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  margin: 0.5rem 0;
+}
+
+/* Modal informativo (reemplaza a los alert) */
+.modal-bodesur-fondo {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(31, 19, 11, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  z-index: 9000;
+}
+
+.modal-bodesur {
+  background-color: #4a3324;
+  border: 3px solid #c78b4f;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 360px;
+  padding: 1.5rem;
+  text-align: center;
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(199, 139, 79, 0.4);
+}
+
+.modal-bodesur-titulo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #c78b4f;
+  margin: 0 0 0.8rem 0;
+}
+
+.modal-bodesur-texto {
+  font-size: 1.1rem;
+  line-height: 1.4;
+  margin: 0 0 1.3rem 0;
+}
+
+.modal-bodesur .btn-naranja {
+  width: 100%;
+}

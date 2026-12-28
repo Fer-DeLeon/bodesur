@@ -1,0 +1,396 @@
+/* CONTENEDOR PRINCIPAL ESTRICTO */
+.pantalla-bodesur {
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: #1f130b; /* Fondo unificado un poco más profundo */
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+/* BARRA SUPERIOR */
+.barra-superior-oscura {
+  flex: 0 0 8vh;
+  min-height: 60px;
+  background-color: #1a1a1a;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #c78b4f;
+}
+
+.contenedor-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.logo-barra {
+  width: clamp(35px, 5vh, 45px);
+  height: clamp(35px, 5vh, 45px);
+  object-fit: cover;
+  clip-path: circle(43% at 50% 50%); 
+}
+
+/* CONTENEDOR RESORTE */
+.contenedor-central-resorte {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* Cambiamos a flex-start para que no flote raro al scrollear */
+  align-items: center;
+  padding: 2vh 1.5rem;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  overflow-y: auto; /* Esto permite el scroll interno solo cuando es necesario */
+  gap: 2vh; /* Mantiene la separación entre elementos */
+}
+
+.texto-instructivo {
+  text-align: center;
+  font-size: clamp(1rem, 2.5vh, 1.2rem);
+  font-family: Arial, sans-serif;
+  color: #ebdcc9;
+  line-height: 1.2;
+  margin: 0;
+  font-weight: bold;
+}
+
+/* FORMULARIO Y CAMPOS */
+.contenedor-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.5rem, 1.5vh, 1rem);
+  width: 100%;
+}
+
+.grupo-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.3rem, 1vh, 0.6rem); /* Reducido levemente el espacio entre inputs */
+}
+
+.input-contenedor {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-estilizado {
+  width: 100%;
+  padding: clamp(0.5rem, 1.5vh, 0.8rem); /* Reducido el padding interno */
+  font-size: clamp(0.9rem, 1.8vh, 1rem);
+  border-radius: 8px;
+  border: 1px solid #5c3a26;
+  background-color: #141414; /* Fondo oscuro corporativo en lugar de claro */
+  color: white;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.input-estilizado::placeholder {
+  color: #b0a499;
+}
+
+.mensaje-validacion {
+  color: #fca5a5;
+  font-size: clamp(0.7rem, 1.5vh, 0.8rem);
+  margin-top: 2px;
+}
+
+.caja-camara {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  color: #b0a499;
+  background-color: #141414;
+  padding: clamp(0.6rem, 1.8vh, 0.9rem);
+  border-radius: 8px;
+  border: 1px solid #5c3a26;
+}
+
+.contenedor-foto-resultado {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 8px;
+  border: 1px solid #5c3a26;
+  background-color: #141414;
+  box-sizing: border-box;
+}
+
+.foto-resultado {
+  width: clamp(80px, 15vh, 140px);
+  height: clamp(80px, 15vh, 140px);
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #c78b4f;
+}
+
+.mensaje-error {
+  background-color: rgba(239, 68, 68, 0.2);
+  padding: clamp(6px, 1.2vh, 10px);
+  border-radius: 4px;
+  text-align: center;
+  font-size: clamp(0.8rem, 1.8vh, 0.9rem);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+/* BOTONES */
+.contenedor-botones {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.5rem, 1.5vh, 0.8rem);
+}
+
+.fila-botones {
+  display: flex;
+  gap: 50px; /* Valor aumentado para separar los botones */
+  width: 100%;
+}
+
+.btn-oscuro, .btn-mitad, .btn-modal {
+  padding: clamp(0.8rem, 2vh, 1.2rem);
+  font-size: clamp(0.95rem, 2vh, 1.1rem);
+  border-radius: 8px;
+  border: none;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  transition: transform 0.1s ease, filter 0.2s ease;
+  text-align: center;
+}
+
+.btn-oscuro {
+  width: 100%;
+  background-color: #141414 !important;
+  color: white !important;
+  border: 1px solid #5c3a26 !important;
+}
+
+.btn-mitad {
+  flex: 1;
+}
+
+.btn-naranja {
+  background-color: #c78b4f !important;
+  color: #141414 !important;
+}
+
+/* Reemplazado el beige claro por el tinto corporativo sólido */
+.btn-beige {
+  background-color: #59221d !important;
+  color: white !important;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.95);
+  filter: brightness(0.9);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* MODAL CÁMARA */
+.modal-camara {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100dvh;
+  background-color: rgba(0,0,0,0.95);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 1.5rem;
+  box-sizing: border-box;
+}
+
+.video-modal {
+  width: 100%;
+  max-width: 320px;
+  border: 2px solid #c78b4f;
+  border-radius: 8px;
+  margin-bottom: 2vh;
+}
+
+.contenedor-botones-camara {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+  max-width: 320px;
+}
+
+.btn-modal {
+  flex: 1;
+  font-weight: bold;
+}
+
+/* FOOTER */
+.footer-equipo {
+  flex: 0 0 auto;
+  padding-bottom: 2vh;
+  text-align: center;
+  opacity: 0.8;
+  font-size: clamp(0.75rem, 1.5vh, 0.9rem);
+  font-family: Arial, sans-serif;
+}
+
+/* NUEVOS ESTILOS PARA LA FOTO LIMPIA */
+.contenedor-foto-resultado-limpio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+.foto-resultado-limpia {
+  width: clamp(90px, 18vh, 140px);
+  height: clamp(90px, 18vh, 140px);
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.texto-cambiar-foto {
+  color: #c78b4f;
+  font-weight: bold;
+  font-size: clamp(0.85rem, 1.8vh, 1rem);
+}
+
+.btn-qr {
+  padding: clamp(0.3rem, 1vh, 0.5rem) !important;
+  font-size: clamp(0.75rem, 1.5vh, 0.85rem) !important;
+  width: 60%;
+  margin: 0 auto;
+  opacity: 0.9;
+}
+
+/* =====================================================================
+   Distribución: ocupar toda la pantalla y separar bien los botones
+   (pensado para dedos grandes: botones altos y con espacio entre sí)
+   ===================================================================== */
+.contenedor-central-resorte {
+  justify-content: space-between;
+  max-width: 420px;
+  padding: 2vh 1.5rem 3vh;
+}
+
+.contenedor-formulario {
+  flex: 1;
+  justify-content: space-between;
+  gap: clamp(1rem, 2.5vh, 2rem);
+}
+
+.grupo-inputs {
+  flex: 1;
+  justify-content: space-evenly;
+  gap: clamp(0.5rem, 1.5vh, 1rem);
+}
+
+.input-estilizado {
+  min-height: 48px;
+  padding: clamp(0.7rem, 1.8vh, 1rem);
+  font-size: clamp(1rem, 2vh, 1.1rem);
+}
+
+.fila-botones {
+  gap: clamp(2rem, 12vw, 3.5rem) !important;
+}
+
+.fila-botones button {
+  min-height: 56px;
+}
+
+.contenedor-botones {
+  gap: clamp(1.2rem, 3vh, 2rem);
+}
+
+.btn-qr {
+  min-height: 52px;
+  width: 100%;
+}
+
+.caja-camara {
+  min-height: 52px;
+}
+
+.btn-qr {
+  padding: clamp(0.7rem, 1.8vh, 1rem) !important;
+  font-size: clamp(0.95rem, 2vh, 1.05rem) !important;
+  width: 100% !important;
+}
+
+.fila-botones .btn-mitad {
+  flex: 1 1 0 !important;
+  width: auto !important;
+  max-width: none !important;
+  padding: 0 !important;
+  font-size: clamp(1rem, 2.2vh, 1.15rem) !important;
+}
+
+
+/* =====================================================================
+   Todo el formulario entra en la pantalla sin hacer scroll: de a dos por fila
+   ===================================================================== */
+.contenedor-central-resorte {
+  overflow-y: hidden;
+}
+
+.grupo-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 0.8rem;
+  row-gap: clamp(0.6rem, 1.6vh, 1rem);
+  align-content: space-evenly;
+}
+
+.ancho-completo {
+  grid-column: 1 / -1;
+}
+
+.input-contenedor {
+  min-width: 0;
+}
+
+.caja-camara {
+  justify-content: center;
+  font-weight: bold;
+  min-height: 50px;
+}
+
+.mensaje-validacion {
+  font-size: 0.8rem;
+}
+
+.foto-resultado-limpia {
+  max-height: 9vh;
+  width: auto;
+}
+
+/* Orden de la grilla: Nombre | Apellido, DNI | Foto, Correo, Contraseña | Repetir */
+.campo-correo { order: 1; }
+.campo-clave { order: 2; }
+.campo-error { order: 3; }
+
+.grupo-inputs .input-estilizado {
+  padding-left: 0.7rem;
+  padding-right: 0.5rem;
+  font-size: 0.98rem;
+}
+

@@ -1,0 +1,25 @@
+<div class="lista-espera-wrapper">
+    <h2>Clientes en espera</h2>
+
+    <p class="error" *ngIf="mensajeError">{{ mensajeError }}</p>
+
+    <div class="cliente-item" *ngFor="let cliente of clientesEnEspera">
+        <img [src]="cliente.fotoUrl" [alt]="cliente.nombres" class="foto-cliente" />
+
+        <div class="info">
+            <p>{{ cliente.nombres }} {{ cliente.apellidos }}</p>
+        </div>
+
+        <select [(ngModel)]="mesaSeleccionada[cliente.id]">
+            <option [ngValue]="null" disabled selected>Elegir mesa</option>
+            <option *ngFor="let mesa of mesasLibres" [value]="mesa.id">
+                Mesa {{ mesa.numero }} ({{ mesa.cantidad_comensales }} personas)
+            </option>
+        </select>
+
+        <button (click)="asignar(cliente.id)">Asignar mesa</button>
+        <button (click)="quitarDeLista(cliente.id)">Quitar</button>
+    </div>
+
+    <p *ngIf="clientesEnEspera.length === 0">No hay clientes esperando.</p>
+</div>

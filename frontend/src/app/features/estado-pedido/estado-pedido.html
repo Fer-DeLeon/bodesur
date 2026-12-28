@@ -1,0 +1,164 @@
+<div class="pantalla-bodesur">
+  <!-- BARRA SUPERIOR -->
+  <div class="barra-superior-oscura">
+    <div class="contenedor-marca">
+      <img src="assets/Logo4.png" alt="Logo" class="logo-barra">
+      <span>BODESUR</span>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR CENTRAL "RESORTE" -->
+  <div class="contenedor-central-resorte">
+
+    <!-- PANTALLA 1: ESPERANDO APROBACIÓN DEL MOZO -->
+    @if (estadoPedido === 'pendiente_mozo') {
+      <div class="pantalla-estado-distribuida">
+        
+        <div class="bloque-superior-espera">
+          <p class="texto-maquina-grande">Por favor,<br>aguarde...</p>
+        </div>
+        
+        <div class="seccion-icono-centro">
+          <div class="circulo-icono-grande">
+            <img src="assets/Logo4.png" alt="Logo Espera" class="foto-circulo">
+          </div>
+        </div>
+        
+        <div class="bloque-medio-espera">
+          <p class="texto-maquina-mediano">En minutos el mozo le<br>confirmará el pedido</p>
+        </div>
+        
+        <div class="bloque-inferior-botones">
+          <button class="btn-naranja btn-espera-gigante" (click)="verEncuestas()">
+            VER ENCUESTAS
+          </button>
+        </div>
+
+      </div>
+    }
+
+    <!-- PANTALLA 2: PEDIDO CONFIRMADO / EN PREPARACIÓN / LISTO / ENTREGADO -->
+    @else if (estadoPedido === 'pendiente' || estadoPedido === 'en preparacion' || estadoPedido === 'listo' || estadoPedido === 'entregado') {
+      <div class="pantalla-estado-distribuida">
+        
+        <div class="bloque-superior-confirmado">
+          <p class="texto-maquina-mediano">
+            TU PEDIDO FUE CONFIRMADO<br>
+            <i class="fa-solid fa-circle-check" style="color: #10b981; font-size: clamp(1.2rem, 3vh, 1.5rem); margin-top: 5px;"></i>
+          </p>
+        </div>
+
+        <div class="caja-estado-centro">
+          <h2 class="titulo-estado">ESTADO DEL<br>PEDIDO:</h2>
+          <hr class="linea-separadora">
+          <p class="valor-estado">{{ textoEstado(estadoPedido) | uppercase }}</p>
+        </div>
+
+        <div class="bloque-medio-tiempo">
+          <p class="texto-maquina-mediano-fuerte">TIEMPO APROXIMADO: <span>{{ tiempoEstimado }} MINUTOS</span></p>
+        </div>
+
+        <div class="bloque-inferior-botones-doble">
+          @if (errorGeneral) {
+            <div class="mensaje-error">{{ errorGeneral }}</div>
+          }
+          <p class="texto-maquina-chico-claro">Por favor, cuando llegue el<br>pedido a la mesa, confirmalo.</p>
+          <div class="contenedor-botones-columna">
+            <!-- BOTÓN BLOQUEADO HASTA QUE EL ESTADO SEA 'entregado' -->
+            <button class="btn-beige btn-normal" 
+                    [disabled]="estadoPedido !== 'entregado'" 
+                    [style.opacity]="estadoPedido !== 'entregado' ? '0.5' : '1'"
+                    (click)="confirmarRecepcion()">
+              YA RECIBÍ MI PEDIDO
+            </button>
+            <button class="btn-naranja btn-normal" (click)="irAJuegos()">JUGÁ POR DESCUENTOS</button>
+          </div>
+        </div>
+
+      </div>
+    }
+
+    <!-- PANTALLA 3: PEDIDO RECHAZADO -->
+    @else if (estadoPedido === 'rechazado') {
+      <div class="pantalla-estado-distribuida">
+        
+        <div class="bloque-superior-rechazo">
+          <!-- Letra agrandada -->
+          <p class="texto-maquina-mediano">Hemos detectado un error</p>
+        </div>
+
+        <div class="caja-estado-centro-rechazo">
+          <h2 class="titulo-estado">TU PEDIDO<br>FUE<br><span class="texto-rojo">RECHAZADO</span></h2>
+        </div>
+
+        <div class="bloque-medio-rechazo">
+          <!-- Letra agrandada -->
+          <p class="texto-maquina-mediano mb-2">Tu pedido quedó guardado: modificalo y volvé a enviarlo</p>
+          <!-- Botón convertido en gigante -->
+          <button class="btn-beige btn-menu-gigante" style="margin-bottom: 0;" (click)="irAMenuRechazado()">MODIFICAR PEDIDO</button>
+        </div>
+
+        <div class="bloque-inferior-botones">
+          <p class="texto-maquina-chico-claro mb-2">¿Tenés alguna consulta para<br>hacerle a nuestros mozos?</p>
+          <button class="btn-naranja btn-normal" (click)="abrirChat()">CHAT DE CONSULTAS</button>
+        </div>
+
+      </div>
+    }
+
+    <!-- PANTALLA 4: RECIBIDO (COMIENDO / PAGAR) -->
+    @else if (estadoPedido === 'recibido') {
+      <div class="pantalla-estado-distribuida">
+        
+        <div class="seccion-icono-arriba">
+          <div class="circulo-icono-grande">
+            <img src="assets/Logo4.png" alt="Logo" class="foto-circulo">
+          </div>
+        </div>
+
+        <div class="bloque-medio-exito">
+          <p class="texto-maquina-verde">
+            ¡Deseamos que estés disfrutando de nuestro menú!
+          </p>
+        </div>
+
+        <div class="bloque-inferior-botones-pago">
+          @if (errorGeneral) {
+            <div class="mensaje-error">{{ errorGeneral }}</div>
+          }
+          <button type="button" class="btn-naranja btn-menu-gigante" [disabled]="pidiendoCuenta" (click)="pedirCuenta()">
+            {{ pidiendoCuenta ? 'AVISANDO...' : 'PEDIR LA CUENTA' }}
+          </button>
+
+            <div class="fila-botones">
+              <button type="button" class="btn-beige btn-normal" (click)="irAJuegos()">Juegos</button>
+            
+              <!-- Si no la hizo, hace la encuesta nueva. Si la hizo, ve resultados viejos -->
+              @if (!encuestaCompletada) {
+                <button type="button" class="btn-beige btn-normal" (click)="irAEncuesta()">Encuesta</button>
+              } @else {
+                <button type="button" class="btn-beige btn-normal" (click)="verEncuestas()">Ver Encuestas</button>
+              }
+            </div>
+          
+        </div>
+
+      </div>
+    } 
+    
+    <!-- PANTALLA POR DEFECTO: CARGANDO (Evita parpadeo) -->
+    @else {
+      <div class="pantalla-estado-distribuida" style="justify-content: center;">
+        <p class="texto-maquina-mediano">Cargando estado...</p>
+      </div>
+    }
+
+  </div>
+
+  <!-- MODAL DEL CHAT -->
+  @if (mostrarChat) {
+    <app-chat [mesaId]="mesaIdDinamico" [numeroMesa]="numeroMesa" rol="cliente" [nombreUsuario]="nombreClienteDinamico"
+      (cerrar)="mostrarChat = false">
+    </app-chat>
+  }
+</div>

@@ -1,0 +1,75 @@
+<div class="pantalla-bodesur">
+  <!-- BARRA SUPERIOR -->
+  <div class="barra-superior-oscura">
+    <div class="contenedor-marca">
+      <img src="assets/Logo4.png" alt="Logo" class="logo-barra">
+      <span>BODESUR</span>
+    </div>
+  </div>
+
+  @if (numeroMesa) {
+    <p class="texto-mesa">Tu mesa asignada: número {{ numeroMesa }}</p>
+  }
+  
+  @if (errorGeneral) {
+    <div class="mensaje-error">
+      {{ errorGeneral }}
+    </div>
+  }
+
+  <!-- CONTENEDOR CENTRAL "RESORTE" -->
+  <div class="contenedor-central-resorte">
+
+    @if (!mesaVerificada) {
+      <!-- Punto 10: primero tiene que escanear el QR de SU mesa -->
+      <div class="seccion-icono">
+        <div class="circulo-icono">
+          <img src="assets/Menu.jpg" alt="Mesa" class="foto-circulo">
+        </div>
+      </div>
+
+      <div class="seccion-menu">
+        <p class="texto-maquina">
+          @if (numeroMesa) {
+            Andá a la <strong>mesa {{ numeroMesa }}</strong><br>y escaneá el QR que está en ella
+          } @else {
+            Escaneá el QR que está<br>en tu mesa
+          }
+        </p>
+        <button type="button" class="btn-naranja btn-menu-gigante" (click)="escanearQRMenu()">
+          📷 ESCANEAR MI MESA
+        </button>
+        <p class="texto-maquina-chico">
+          Con tu mesa confirmada vas a poder ver el menú, hacer consultas al mozo y seguir tu pedido.
+        </p>
+      </div>
+    } @else {
+      <p class="mesa-ok">✔ Mesa {{ numeroMesa }} confirmada</p>
+
+      <div class="seccion-menu">
+        <button type="button" class="btn-naranja btn-menu-gigante" (click)="irAlMenu()">
+          🍽 VER EL MENÚ
+        </button>
+        <!-- Con la mesa asignada no se sale de la aplicación: se consulta el estado del pedido -->
+        <button type="button" class="btn-beige btn-normal" (click)="verEstadoPedido()">ESTADO DE MI PEDIDO</button>
+      </div>
+
+      <div class="seccion-chat">
+        <p class="texto-maquina-chico">
+          ¿Tenés alguna consulta para hacerle a nuestros mozos?
+        </p>
+        <button type="button" class="btn-naranja btn-normal" (click)="abrirChat()">
+          💬 CHAT DE CONSULTAS
+        </button>
+      </div>
+    }
+
+  </div>
+
+  <!-- MODAL DEL CHAT -->
+  @if (mostrarChat) {
+    <app-chat [mesaId]="mesaIdDinamico" [numeroMesa]="numeroMesa" rol="cliente" [nombreUsuario]="nombreClienteDinamico"
+      (cerrar)="mostrarChat = false">
+    </app-chat>
+  }
+</div>

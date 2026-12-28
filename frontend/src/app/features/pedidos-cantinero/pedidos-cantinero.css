@@ -1,0 +1,322 @@
+/* CONTENEDOR PRINCIPAL ESTRICTO */
+.pantalla-bodesur {
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: #1f130b; /* Fondo unificado corporativo */
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+/* BARRA SUPERIOR */
+.barra-superior-oscura {
+  flex: 0 0 8vh;
+  min-height: 60px;
+  background-color: #1a1a1a;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #c78b4f;
+}
+
+.contenedor-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.logo-barra {
+  width: clamp(35px, 5vh, 45px);
+  height: clamp(35px, 5vh, 45px);
+  object-fit: cover;
+  clip-path: circle(43% at 50% 50%); 
+}
+
+/* CONTENEDOR RESORTE */
+.contenedor-central-resorte {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; 
+  align-items: center;
+  padding: 1.5vh 1.5rem; 
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.titulo-pantalla {
+  font-family: Arial, sans-serif;
+  font-size: clamp(1.4rem, 3.5vh, 1.8rem);
+  text-align: center;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin: 0;
+  color: #c78b4f;
+}
+
+.mensaje-vacio {
+  text-align: center;
+  color: #ebdcc9;
+  opacity: 0.9;
+  font-size: clamp(1rem, 2.5vh, 1.2rem);
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+/* LISTA DE TICKETS (Adaptada a modo oscuro corporativo) */
+.contenedor-tickets {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.6rem, 1.8vh, 1.2rem); 
+  flex: 1;
+  justify-content: center;
+}
+
+.ticket {
+  background-color: #141414;
+  border: 1px solid #5c3a26;
+  border-radius: 8px;
+  padding: clamp(0.8rem, 1.8vh, 1.2rem); 
+  display: flex;
+  flex-direction: column;
+  color: white;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.ticket-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start; /* Alineación arriba para dejar lugar a la fecha */
+  font-weight: bold;
+  font-size: clamp(1.1rem, 2.2vh, 1.3rem); 
+  text-transform: uppercase;
+  color: #c78b4f;
+}
+
+.info-mesa-fecha {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 60%;
+}
+
+.ticket-mesa {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ticket-fecha {
+  font-size: clamp(0.7rem, 1.5vh, 0.85rem);
+  color: #b0a499;
+  text-transform: none; 
+  font-weight: normal;
+}
+
+.estado-texto {
+  color: #fb923c; /* Naranja adaptado a oscuro */
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ticket-detalle {
+  margin-top: clamp(0.4rem, 1vh, 0.6rem);
+  padding-top: clamp(0.4rem, 1vh, 0.6rem);
+  border-top: 1px dashed #5c3a26;
+  display: flex;
+  flex-direction: column;
+}
+
+.detalle-titulo {
+  margin: 0 0 4px 0;
+  font-weight: bold;
+  font-size: clamp(0.9rem, 2vh, 1.1rem);
+  color: #ebdcc9;
+}
+
+.lista-items {
+  margin: 0;
+  padding-left: 20px;
+  font-size: clamp(0.9rem, 2vh, 1.1rem);
+  font-weight: normal;
+  line-height: 1.2;
+  max-height: 10vh; /* Altura estricta para evitar scroll general */
+  overflow-y: auto;
+  scrollbar-width: none; 
+  color: #ffffff;
+}
+
+.lista-items::-webkit-scrollbar {
+  display: none; 
+}
+
+.lista-items li {
+  margin-bottom: 4px;
+}
+
+.cantidad {
+  margin-right: 6px;
+  color: #fb923c; 
+  font-weight: bold;
+}
+
+/* BOTONES DEL TICKET */
+.contenedor-botones-ticket {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem; /* separados para no tocar el equivocado */
+  margin-top: clamp(0.6rem, 1.5vh, 1rem);
+}
+
+.btn-naranja, .btn-verde {
+  flex: 1;
+  padding: clamp(0.6rem, 1.2vh, 0.8rem);
+  border: none;
+  border-radius: 6px;
+  color: #141414;
+  font-family: Arial, sans-serif;
+  font-size: clamp(0.8rem, 1.8vh, 0.95rem);
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.1s ease, filter 0.1s ease;
+  text-align: center;
+}
+
+.btn-naranja { background-color: #c78b4f !important; color: #141414 !important; }
+.btn-verde { background-color: #34d399 !important; color: #141414 !important; }
+
+/* ACCIONES INFERIORES Y PAGINACIÓN */
+.contenedor-acciones {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.6rem, 1.5vh, 0.8rem);
+  margin-top: 1vh;
+}
+
+.bloque-paginacion {
+  background-color: #1a1a1a;
+  color: white;
+  border-radius: 6px;
+  padding: clamp(0.6rem, 1.2vh, 0.8rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: clamp(0.85rem, 1.8vh, 1rem);
+  font-weight: bold;
+  border: 1px solid #5c3a26;
+}
+
+.btn-flecha {
+  background: none;
+  border: none;
+  color: white;
+  font-size: clamp(1.2rem, 2.5vh, 1.4rem);
+  cursor: pointer;
+}
+
+.btn-flecha:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Reemplazado el botón claro por el tinto corporativo sólido */
+.btn-volver {
+  width: 100%;
+  padding: clamp(0.8rem, 1.8vh, 1.1rem);
+  font-size: clamp(0.9rem, 2vh, 1.1rem);
+  border-radius: 6px;
+  border: none;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  cursor: pointer;
+  background-color: #59221d !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  transition: transform 0.1s ease, filter 0.1s ease;
+  text-align: center;
+}
+
+button:active {
+  transform: scale(0.95);
+  filter: brightness(0.9);
+}
+
+/* FOOTER */
+.footer-equipo {
+  flex: 0 0 auto;
+  padding-bottom: 1.5vh;
+  text-align: center;
+  opacity: 0.8;
+  font-size: clamp(0.75rem, 1.5vh, 0.85rem);
+  font-family: Arial, sans-serif;
+  color: #b0a499;
+}
+
+.btn-naranja:disabled, .btn-verde:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+
+/* =====================================================================
+   Un pedido por página: la tarjeta se estira y ocupa todo el alto libre
+   (sin huecos vacíos y sin scroll)
+   ===================================================================== */
+.contenedor-tickets {
+  justify-content: stretch;
+  margin: 1.2vh 0;
+}
+
+.ticket {
+  flex: 1;
+  justify-content: space-between;
+  gap: 1vh;
+}
+
+.ticket-detalle {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ticket-mesa {
+  font-size: clamp(1.15rem, 2.8vh, 1.5rem);
+}
+
+.lista-items li {
+  font-size: clamp(1rem, 2.3vh, 1.25rem);
+  margin: 0.6vh 0;
+}
+
+.contenedor-botones-ticket button {
+  min-height: 60px;
+  font-size: 1.05rem;
+}
+
+
+/* Sin scroll interno: con un pedido por página la lista entra completa */
+.lista-items {
+  max-height: none;
+  overflow: visible;
+}
+
+/* Correcciones 16/17: letra más grande en el ticket y un solo botón */
+.ticket-mesa { font-size: clamp(1.6rem, 3.6vh, 2.1rem) !important; }
+.ticket-fecha { font-size: clamp(1.15rem, 2.6vh, 1.4rem) !important; }
+.estado-texto { font-size: clamp(1rem, 2.2vh, 1.2rem) !important; }
+.detalle-titulo { font-size: clamp(1.2rem, 2.6vh, 1.4rem) !important; }
+.lista-items li { font-size: clamp(1.45rem, 3.4vh, 1.9rem) !important; line-height: 1.35; margin-bottom: 0.4rem; }
+.lista-items .cantidad { font-weight: bold; color: #c78b4f; }
+.contenedor-botones-ticket { display: flex; }
+.btn-unico { flex: 1; min-height: 64px; font-size: clamp(1.1rem, 2.6vh, 1.35rem) !important; font-weight: bold; }

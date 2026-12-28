@@ -1,0 +1,114 @@
+<div class="pantalla-bodesur">
+  
+  <!-- BARRA SUPERIOR -->
+  <div class="barra-superior-oscura">
+    <div class="contenedor-marca">
+      <img src="assets/Logo4.png" alt="Logo" class="logo-barra">
+      <span>BODESUR</span>
+    </div>
+  </div>
+
+  <div class="contenedor-central-resorte">
+    
+    <!-- Ícono fijo del portapapeles -->
+    <div class="seccion-icono-arriba">
+      <div class="circulo-icono-grande">
+        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#2c3e50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+          <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+          <circle cx="9" cy="10" r="1" fill="#e74c3c"></circle>
+          <line x1="12" y1="10" x2="16" y2="10"></line>
+          <circle cx="9" cy="14" r="1" fill="#3498db"></circle>
+          <line x1="12" y1="14" x2="16" y2="14"></line>
+          <circle cx="9" cy="18" r="1" fill="#2ecc71"></circle>
+          <line x1="12" y1="18" x2="16" y2="18"></line>
+        </svg>
+      </div>
+    </div>
+
+    <!-- PASO 1: Deslizador -->
+    @if (paso === 1) {
+      <div class="bloque-pregunta">
+        <p class="texto-pregunta">Si tuviese que valorar la comida que usted y su familia pidieron, ¿Qué puntaje le pondría?</p>
+        <p class="texto-aclaracion">(deslice para valorar)</p>
+        
+        <div class="contenedor-deslizador">
+          <input type="range" min="1" max="5" step="1" [(ngModel)]="respuestas.comida" class="deslizador">
+          <div class="etiquetas-deslizador">
+            <div class="etiqueta-item"><span>1</span><small>malo</small></div>
+            <div class="etiqueta-item"><span>2</span></div>
+            <div class="etiqueta-item"><span>3</span></div>
+            <div class="etiqueta-item"><span>4</span></div>
+            <div class="etiqueta-item"><span>5</span><small>excelente</small></div>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- PASO 2: Opciones -->
+    @if (paso === 2) {
+      <div class="bloque-pregunta">
+        <p class="texto-pregunta">Si tuviese que valorar la atención recibida en nuestro local, ¿Cómo la describiría?</p>
+
+        <div class="contenedor-opciones">
+          <label class="opcion-radio"><input type="radio" name="atencion" value="Excelente" [(ngModel)]="respuestas.atencion"> Excelente</label>
+          <label class="opcion-radio"><input type="radio" name="atencion" value="Muy buena" [(ngModel)]="respuestas.atencion"> Muy buena</label>
+          <label class="opcion-radio"><input type="radio" name="atencion" value="Buena" [(ngModel)]="respuestas.atencion"> Buena</label>
+          <label class="opcion-radio"><input type="radio" name="atencion" value="Regular" [(ngModel)]="respuestas.atencion"> Regular</label>
+          <label class="opcion-radio"><input type="radio" name="atencion" value="Mala" [(ngModel)]="respuestas.atencion"> Mala</label>
+        </div>
+      </div>
+    }
+
+    <!-- PASO 3: Estrellas -->
+    @if (paso === 3) {
+      <div class="bloque-pregunta">
+        <p class="texto-pregunta">En cuanto al tiempo de demora en cada etapa. Siendo 5 estrellas conforme y 1 estrella que no lo está, ¿cómo lo calificaría?</p>
+
+        <div class="contenedor-estrellas">
+          @for (estrella of estrellas; track estrella) {
+            <svg (click)="calificarDemora(estrella)" width="50" height="50" viewBox="0 0 24 24" 
+                 [attr.fill]="estrella <= respuestas.demora ? '#cccccc' : 'none'" 
+                 [attr.stroke]="'#cccccc'" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="cursor: pointer;">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          }
+        </div>
+
+        <p class="texto-agradecimiento">
+          TU OPINIÓN ES FUNDAMENTAL PARA NOSOTROS.<br>MUCHAS GRACIAS POR COMPLETAR LA ENCUESTA.
+        </p>
+      </div>
+    }
+
+    @if (errorGeneral) {
+      <div class="mensaje-error">
+        {{ errorGeneral }}
+      </div>
+    }
+
+    <!-- BOTONERA INFERIOR -->
+    <div class="contenedor-acciones">
+      
+      <!-- Fila de Navegación de Encuesta -->
+      <div class="fila-botones">
+        @if (paso > 1) {
+          <button class="btn-oscuro btn-normal" (click)="pasoAnterior()">ANTERIOR</button>
+        }
+        @if (paso < 3) {
+          <button class="btn-naranja btn-normal" (click)="siguientePaso()">SIGUIENTE</button>
+        }
+        @if (paso === 3) {
+          <button class="btn-naranja btn-normal" [disabled]="guardando" (click)="terminarEncuesta()">
+            {{ guardando ? 'GUARDANDO...' : 'TERMINAR' }}
+          </button>
+        }
+      </div>
+      
+      <!-- Volver -->
+      <button class="btn-beige btn-normal" (click)="volver()" style="margin-top: 1vh;">VOLVER AL ESTADO</button>
+      
+    </div>
+
+  </div>
+</div>

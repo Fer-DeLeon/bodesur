@@ -1,0 +1,294 @@
+/* CONTENEDOR PRINCIPAL ESTRICTO */
+.pantalla-bodesur {
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: #1f130b; /* Fondo unificado un poco más profundo */
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+/* BARRA SUPERIOR */
+.barra-superior-oscura {
+  flex: 0 0 8vh;
+  min-height: 60px;
+  background-color: #1a1a1a;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  border-bottom: 2px solid #c78b4f;
+}
+
+.contenedor-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.logo-barra {
+  width: clamp(30px, 4.5vh, 40px);
+  height: clamp(30px, 4.5vh, 40px);
+  object-fit: cover;
+  clip-path: circle(43% at 50% 50%); 
+}
+
+/* CONTENEDOR RESORTE CENTRAL */
+.contenedor-central-resorte {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 3vh 1.5rem;
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* PANTALLAS DISTRIBUIDAS (Flex Space-Between) */
+.pantalla-estado-distribuida {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* BLOQUES DE CONTENIDO */
+.bloque-superior-espera, .bloque-superior-confirmado, .bloque-superior-rechazo {
+  width: 100%;
+  margin-top: 2vh;
+}
+
+.bloque-medio-espera, .bloque-medio-tiempo {
+  width: 100%;
+}
+
+.bloque-medio-rechazo {
+  width: 100%;
+  margin-top: -2vh;
+}
+
+.bloque-inferior-botones, .bloque-inferior-botones-doble, .bloque-inferior-botones-pago {
+  width: 100%;
+  margin-bottom: 1vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* TEXTOS TIPO MÁQUINA DE ESCRIBIR */
+.texto-maquina-grande {
+  font-family: Arial, sans-serif;
+  font-size: clamp(1.8rem, 4vh, 2.2rem);
+  line-height: 1.3;
+  margin: 0;
+  letter-spacing: 1px;
+  color: #c78b4f;
+  font-weight: bold;
+}
+
+.texto-maquina-mediano {
+  font-family: Arial, sans-serif;
+  font-size: clamp(1.3rem, 2.8vh, 1.6rem);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.texto-maquina-mediano-fuerte {
+  font-family: Arial, sans-serif;
+  font-size: clamp(1rem, 2.2vh, 1.2rem);
+  margin: 0;
+  text-transform: uppercase;
+  color: #ebdcc9;
+}
+
+.texto-maquina-mediano-fuerte span {
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  color: #c78b4f;
+}
+
+.texto-maquina-chico-claro {
+  font-family: Arial, sans-serif;
+  font-size: clamp(0.9rem, 2vh, 1.1rem);
+  line-height: 1.4;
+  margin: 0;
+  color: #b0a499;
+}
+
+.texto-maquina-verde {
+  font-family: Arial, sans-serif;
+  font-size: clamp(1.6rem, 3.8vh, 2.0rem);
+  font-weight: bold;
+  color: #c78b4f;
+  margin: 0;
+}
+
+/* UTILIDADES DE MARGEN */
+.mt-2 { margin-top: 1.5vh; }
+.mb-2 { margin-bottom: 1.5vh; }
+
+/* CAJA DE ESTADO CENTRAL */
+.caja-estado-centro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.caja-estado-centro-rechazo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: -2vh;
+}
+
+.titulo-estado {
+  font-family: Arial, sans-serif;
+  font-size: clamp(1.4rem, 3.5vh, 2rem);
+  font-weight: bold;
+  letter-spacing: 2px;
+  line-height: 1.2;
+  margin: 0 0 1.5vh 0;
+  color: #c78b4f;
+}
+
+.linea-separadora {
+  width: 60%;
+  border: 0;
+  border-top: 1px solid #5c3a26;
+  margin: 1vh auto;
+}
+
+.valor-estado {
+  font-family: Arial, sans-serif;
+  font-size: clamp(1.2rem, 3vh, 1.6rem);
+  font-weight: bold;
+  margin: 0;
+  color: #c78b4f;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.texto-rojo {
+  color: #fca5a5;
+}
+
+/* ÍCONO CENTRAL GRANDE */
+.seccion-icono-centro {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.seccion-icono-arriba {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 4vh;
+}
+
+.circulo-icono-grande {
+  width: clamp(180px, 32vh, 250px);
+  height: clamp(180px, 32vh, 250px);
+  background-color: #141414;
+  border: 2px solid #c78b4f;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.foto-circulo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.2); 
+}
+
+/* BOTONES GENERALES (CERO BLANCOS) */
+.btn-naranja, .btn-beige {
+  border-radius: 8px;
+  border: none;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  letter-spacing: 1px;
+}
+
+.btn-naranja { 
+  background-color: #c78b4f !important; 
+  color: #141414 !important; 
+  font-weight: bold; 
+}
+
+/* Reemplazado el beige claro por el tinto corporativo sólido */
+.btn-beige { 
+  background-color: #59221d !important; 
+  color: #ffffff !important; 
+  font-weight: bold; 
+}
+
+.btn-normal {
+  width: 100%;
+  padding: clamp(0.9rem, 2.2vh, 1.2rem);
+  font-size: clamp(1rem, 2vh, 1.2rem);
+}
+
+/* BOTÓN DE ESPERA ESPECÍFICO */
+.btn-espera-gigante {
+  width: 100%;
+  padding: clamp(1.2rem, 3vh, 1.6rem);
+  font-size: clamp(1.2rem, 2.8vh, 1.5rem);
+}
+
+.btn-menu-gigante {
+  width: 100%;
+  height: clamp(80px, 12vh, 100px);
+  font-size: clamp(1.3rem, 3vh, 1.6rem);
+  font-weight: bold;
+  margin-bottom: 2vh;
+}
+
+.contenedor-botones-columna {
+  display: flex;
+  flex-direction: column;
+  gap: 2vh;
+  width: 100%;
+  margin-top: 2.5vh;
+}
+
+.fila-botones {
+  display: flex;
+  width: 100%;
+  gap: 15px; 
+}
+
+.fila-botones .btn-normal {
+  flex: 1; 
+}
+
+button:active {
+  transform: scale(0.95);
+  filter: brightness(0.9);
+  transition: transform 0.1s ease;
+}
+
+/* FOOTER */
+.footer-equipo {
+  flex: 0 0 auto;
+  padding-bottom: 2vh;
+  text-align: center;
+  opacity: 0.8;
+  font-size: clamp(0.75rem, 1.5vh, 0.9rem);
+  font-family: Arial, sans-serif;
+  color: #b0a499;
+}

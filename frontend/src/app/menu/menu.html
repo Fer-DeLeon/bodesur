@@ -1,0 +1,147 @@
+<div class="pantalla-bodesur">
+  <!-- Barra superior oscura institucional -->
+  <header class="barra-superior-oscura">
+    <div class="contenedor-marca">
+      <img src="assets/Logo4.png" alt="Logo Bodesur" class="logo-barra">
+      <span style="font-weight: bold; font-family: Arial, sans-serif;">BODESUR</span>
+    </div>
+
+    <!-- Botón de Carrito con Burbuja de Notificación -->
+    <button type="button" class="btn-naranja btn-carrito-header" (click)="verCarrito()">
+      <div class="contenedor-icono-carrito">
+        <i class="fa-solid fa-cart-shopping icono-fa-negro"></i>
+        @if (cantidadTotalCarrito() > 0) {
+          <span class="burbuja-notificacion">{{ cantidadTotalCarrito() }}</span>
+        }
+      </div>
+    </button>
+  </header>
+
+  <!-- Contenedor central -->
+  <main class="contenedor-central-menu">
+
+    <!-- Punto 31: recorrer el menú moviendo el celular -->
+    <button type="button" class="btn-movimiento" [class.activo]="movimientoActivo()" (click)="alternarMovimiento()">
+      {{ movimientoActivo() ? '📳 MOVIMIENTO ACTIVADO (tocá para apagar)' : '📳 RECORRER EL MENÚ MOVIENDO EL CELULAR' }}
+    </button>
+    @if (movimientoActivo()) {
+      <p class="ayuda-movimiento">Izquierda o derecha: fotos · Adelante o atrás: productos · Sacudir: volver al primero</p>
+    }
+    @if (avisoMovimiento()) {
+      <div class="aviso-movimiento">{{ avisoMovimiento() }}</div>
+    }
+
+    <div class="seccion-categorias">
+      <div class="botones-categorias">
+        <button type="button" class="btn-beige" [class.activo-naranja]="categoriaActiva() === 'platos'" (click)="cambiarCategoria('platos')">
+          PLATOS
+        </button>
+        <button type="button" class="btn-beige" [class.activo-naranja]="categoriaActiva() === 'bebidas'" (click)="cambiarCategoria('bebidas')">
+          BEBIDAS
+        </button>
+        <button type="button" class="btn-beige" [class.activo-naranja]="categoriaActiva() === 'postres'" (click)="cambiarCategoria('postres')">
+          POSTRES
+        </button>
+      </div>
+    </div>
+
+    @if (cargando()) {
+      <div class="contenedor-vacio">
+        <p class="cargando-texto">Cargando el menú...</p>
+      </div>
+    } @else {
+
+      <div class="grid-productos">
+        @for (producto of productosPaginados(); track producto.id) {
+          <div class="tarjeta-producto">
+            
+            <div class="cuerpo-tarjeta">
+              @if (producto.fotosBase64 && producto.fotosBase64.length > 0) {
+                <div class="carrusel-foto">
+                  <div class="carrusel-pista" appDeslizar (siguiente)="moverFoto(1)" (anterior)="moverFoto(-1)" (scroll)="onScrollFoto(producto, $event)">
+                    @for (foto of producto.fotosBase64; track $index) {
+                      <div class="item-foto">
+                        <img [src]="foto" [alt]="producto.nombre" draggable="false">
+                      </div>
+                    }
+                  </div>
+                  @if (producto.fotosBase64.length > 1) {
+                    <button type="button" class="flecha-foto izquierda" (click)="moverFoto(-1)" aria-label="Foto anterior">❮</button>
+                    <button type="button" class="flecha-foto derecha" (click)="moverFoto(1)" aria-label="Foto siguiente">❯</button>
+                    <div class="carrusel-puntos">
+                      @for (f of producto.fotosBase64; track $index) {
+                        <span [class.activo]="$index === fotoActual(producto)"></span>
+                      }
+                    </div>
+                  }
+                </div>
+              }
+              <div class="info">
+                <h3>{{ producto.nombre }}</h3>
+                <p>{{ producto.descripcion }}</p>
+              </div>
+            </div>
+
+            <div class="footer-tarjeta">
+              <span class="precio-tiempo">
+                <span class="tiempo">
+                  <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                  {{ producto.tiempoElaboracion }} MINUTOS
+                </span>
+                <span class="precio">${{ producto.precio }}</span>
+              </span>
+              
+              <!-- Alternancia entre botón AGREGAR y CONTADOR -->
+              @if (obtenerCantidad(producto) === 0) {
+                <button type="button" class="btn-naranja btn-agregar" (click)="agregarPrimero(producto)">
+                  AGREGAR +
+                </button>
+              } @else {
+                <div class="contador-carrito">
+                  <button type="button" class="btn-contador" (click)="decrementar(producto)">-</button>
+                  <span class="cantidad-contador">{{ obtenerCantidad(producto) }}</span>
+                  <button type="button" class="btn-contador" (click)="incrementar(producto)">+</button>
+                </div>
+              }
+
+            </div>
+          </div>
+        } @empty {
+          <app-estado-vacio tipo="menu" texto="'No hay ' + categoriaActiva() + ' disponibles.'"></app-estado-vacio>
+        }
+      </div>
+
+      <!-- Contenedor Inferior con Paginación e Importe Total -->
+      <div class="contenedor-acciones">
+        @if (totalPaginasActual() > 0) {
+          <div class="bloque-paginacion">
+            <button (click)="cambiarPagina(-1)" [disabled]="paginaActualCategoria() === 0" class="btn-flecha">❮</button>
+            <span class="texto-paginacion">PÁGINA {{ paginaActualCategoria() + 1 }} DE {{ totalPaginasActual() }}</span>
+            <button (click)="cambiarPagina(1)" [disabled]="paginaActualCategoria() >= totalPaginasActual() - 1" class="btn-flecha">❯</button>
+          </div>
+        }
+        
+        @if (errorGeneral()) {
+          <div class="mensaje-error">{{ errorGeneral() }}</div>
+        }
+
+        <!-- Cartel de importe acumulado: SIEMPRE visible -->
+        <div class="cartel-importe-tiempo">
+          <div class="dato-grande">
+            <span class="etiqueta-dato">IMPORTE</span>
+            <span class="valor-dato">${{ importeTotal() }}</span>
+          </div>
+          <div class="separador-dato"></div>
+          <div class="dato-grande">
+            <span class="etiqueta-dato">⏱ TIEMPO</span>
+            <span class="valor-dato">{{ tiempoEstimado() }} min</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn-beige btn-volver" (click)="volver()">
+          VOLVER
+        </button>
+      </div>
+    }
+  </main>
+</div>

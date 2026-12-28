@@ -1,0 +1,97 @@
+<div class="pantalla-bodesur">
+  
+  <!-- BARRA SUPERIOR -->
+  <div class="barra-superior-oscura">
+    <div class="contenedor-marca">
+      <img src="assets/Logo4.png" alt="Logo" class="logo-barra">
+      <span>BODESUR</span>
+    </div>
+  </div>
+  
+  <!-- CONTENEDOR CENTRAL "RESORTE" -->
+  <div class="contenedor-central-resorte">
+    
+    <!-- Sección Superior -->
+    <div class="seccion-superior">
+      <div class="contenedor-logo-centro">
+        <img src="assets/Logo4.png" alt="Logo Bodesur" class="logo-centro">
+      </div>
+      <h2 class="marca-inicio">BODESUR</h2>
+      <p class="texto-instructivo">
+        Por favor ingresá tu usuario<br>y contraseña.
+      </p>
+    </div>
+
+    <!-- Formulario flexible -->
+    <form [formGroup]="formLogin" (ngSubmit)="ingresar()" class="contenedor-formulario">
+
+      <!-- Inputs -->
+      <input formControlName="email" type="email" placeholder="Correo electrónico" class="input-estilizado" />
+      <input formControlName="password" type="password" placeholder="Contraseña" class="input-estilizado" />
+
+      @if (errorGeneral) {
+        <div class="mensaje-error">
+          {{ errorGeneral }}
+        </div>
+      }
+      @if (mensajeInfo) {
+        <div class="mensaje-exito">{{ mensajeInfo }}</div>
+      }
+
+      <!-- Botones de Ingreso Rápido con Flechas Laterales -->
+      <div style="width: 100%; margin-top: 10px; margin-bottom: 10px; display: flex; flex-direction: column; align-items: center;">
+        <p style="color: white; font-size: 0.85rem; margin-bottom: 8px;">Ingreso rápido:</p>
+        
+        <div style="display: flex; align-items: center; width: 100%; gap: 5px;">
+          <!-- Flecha Izquierda -->
+          <button type="button" (click)="scrollRapido(-100)" style="background: transparent; border: none; color: white; font-size: 1.7rem; cursor: pointer; padding: 8px;">
+            ❮
+          </button>
+
+          <!-- Contenedor con Scroll -->
+          <div #scrollContainer appDeslizar (siguiente)="scrollRapido(120)" (anterior)="scrollRapido(-120)" style="display: flex; gap: 8px; overflow-x: hidden; scroll-behavior: smooth; padding-bottom: 5px; scrollbar-width: none; flex: 1; gap: 14px;">
+            <button type="button" (click)="ingresoRapido('dueno')" style="background: #c78b4f; border:none; padding: 12px 16px; min-height: 46px; font-size: 1rem; border-radius: 8px; font-weight: bold; flex-shrink: 0; cursor: pointer;">Dueño</button>
+            <button type="button" (click)="ingresoRapido('supervisor')" style="background: #c78b4f; border:none; padding: 12px 16px; min-height: 46px; font-size: 1rem; border-radius: 8px; font-weight: bold; flex-shrink: 0; cursor: pointer;">Supervisor</button>
+            <button type="button" (click)="ingresoRapido('metre')" style="background: #c78b4f; border:none; padding: 12px 16px; min-height: 46px; font-size: 1rem; border-radius: 8px; font-weight: bold; flex-shrink: 0; cursor: pointer;">Metre</button>
+            <button type="button" (click)="ingresoRapido('mozo')" style="background: #c78b4f; border:none; padding: 12px 16px; min-height: 46px; font-size: 1rem; border-radius: 8px; font-weight: bold; flex-shrink: 0; cursor: pointer;">Mozo</button>
+            <button type="button" (click)="ingresoRapido('cocinero')" style="background: #c78b4f; border:none; padding: 12px 16px; min-height: 46px; font-size: 1rem; border-radius: 8px; font-weight: bold; flex-shrink: 0; cursor: pointer;">Cocinero</button>
+            <button type="button" (click)="ingresoRapido('cantinero')" style="background: #c78b4f; border:none; padding: 12px 16px; min-height: 46px; font-size: 1rem; border-radius: 8px; font-weight: bold; flex-shrink: 0; cursor: pointer;">Cantinero</button>
+            <button type="button" (click)="ingresoRapido('cliente')" style="background: #c78b4f; border:none; padding: 12px 16px; min-height: 46px; font-size: 1rem; border-radius: 8px; font-weight: bold; flex-shrink: 0; cursor: pointer;">Cliente</button>
+            <button type="button" (click)="ingresoRapido('cliente2')" style="background: #c78b4f; border:none; padding: 12px 16px; min-height: 46px; font-size: 1rem; border-radius: 8px; font-weight: bold; flex-shrink: 0; cursor: pointer;">Cliente 2</button>
+            <button type="button" (click)="ingresoRapido('repartidor')" style="background: #c78b4f; border:none; padding: 12px 16px; min-height: 46px; font-size: 1rem; border-radius: 8px; font-weight: bold; flex-shrink: 0; cursor: pointer;">Repartidor</button>
+          </div>
+
+          <!-- Flecha Derecha -->
+          <button type="button" (click)="scrollRapido(100)" style="background: transparent; border: none; color: white; font-size: 1.7rem; cursor: pointer; padding: 8px;">
+            ❯
+          </button>
+        </div>
+      </div>
+      
+      <!-- Contenedor de Botones -->
+      <div class="contenedor-botones">
+        <button type="submit" [disabled]="ingresando" class="btn-naranja">
+          {{ ingresando ? 'Verificando...' : 'Ingresar' }}
+        </button>
+
+        <button type="button" (click)="ingresarConGoogle()" class="btn-google">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" class="icono-google">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+            <path fill="none" d="M0 0h48v48H0z"/>
+          </svg>
+          Ingresar con Google
+        </button>
+
+        <button type="button" (click)="volver()" class="btn-beige">
+          Volver
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <app-spinner *ngIf="ingresando"></app-spinner>
+  
+</div>

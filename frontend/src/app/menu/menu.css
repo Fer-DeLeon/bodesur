@@ -1,0 +1,496 @@
+/* Heredamos el fondo y estructura de Bodesur */
+.pantalla-bodesur {
+  background-color: #4a3324;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Barra superior oscura */
+.barra-superior-oscura {
+  flex: 0 0 8vh;
+  min-height: 60px;
+  background-color: #1a1a1a;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+.logo-barra {
+  width: clamp(35px, 5vh, 45px);
+  height: clamp(35px, 5vh, 45px);
+  object-fit: cover;
+  clip-path: circle(43% at 50% 50%); 
+}
+
+.contenedor-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px; 
+}
+
+/* Botón del Carrito y Burbuja de Notificación */
+.btn-carrito-header {
+  padding: clamp(0.4rem, 1.2vh, 0.6rem) clamp(0.8rem, 2.5vw, 1rem);
+  border-radius: 4px;
+  background-color: #c78b4f;
+  border: none;
+  cursor: pointer;
+  position: relative; /* Necesario para anclar la burbuja */
+}
+
+.contenedor-icono-carrito {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icono-fa-negro {
+  font-size: clamp(1.1rem, 2.5vh, 1.4rem);
+  color: #000000; 
+}
+
+.burbuja-notificacion {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  background-color: #ef4444; /* Rojo alerta */
+  color: white;
+  font-family: Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 10px;
+  border: 2px solid #1a1a1a; /* Borde oscuro para resaltar */
+  min-width: 14px;
+  text-align: center;
+}
+
+/* Contenedor central resorte */
+.contenedor-central-menu {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 1vh 1.5rem;
+  box-sizing: border-box;
+}
+
+/* Sección de categorías (Sin botones blancos) */
+.seccion-categorias {
+  width: 100%;
+}
+
+.botones-categorias {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(0.3rem, 1vh, 0.6rem);
+}
+
+.botones-categorias button {
+  padding: clamp(0.5rem, 1.2vh, 0.8rem) clamp(0.3rem, 1vw, 0.5rem);
+  font-size: clamp(0.75rem, 1.8vh, 0.85rem);
+  font-weight: bold;
+  text-align: center;
+  border-radius: 6px;
+  background-color: #1a1a1a !important; /* Oscuro por defecto */
+  color: #ffffff !important;           /* Texto blanco limpio */
+  border: 1px solid #59221d !important;  /* Marco sutil tinto */
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.botones-categorias button.activo-naranja {
+  background-color: #c78b4f !important; /* Naranja corporativo cuando está activo */
+  color: #141414 !important;           /* Texto oscuro para contraste */
+  border: 1px solid #c78b4f !important;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+/* Grilla (Tarjeta del producto) */
+.grid-productos {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.tarjeta-producto {
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #1a1a1a;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  padding: clamp(0.6rem, 1.5vh, 1rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.5rem, 1.2vh, 0.8rem);
+  color: #1a1a1a;
+  font-family: Arial, sans-serif;
+}
+
+.cuerpo-tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.5rem, 1.2vh, 0.8rem);
+}
+
+/* Carrusel e Imagen */
+.carrusel-foto {
+  position: relative;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #f5f5f5;
+}
+
+.carrusel-pista {
+  display: flex;
+  width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.carrusel-pista::-webkit-scrollbar {
+  display: none;
+}
+
+.item-foto {
+  flex: 0 0 100%;
+  width: 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.item-foto img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.carrusel-puntos {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding-bottom: 4px;
+}
+
+.carrusel-puntos span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #bdbdbd;
+}
+
+.carrusel-puntos span.activo {
+  background: #c78b4f;
+}
+
+/* Textos de la tarjeta */
+.info h3 {
+  font-size: clamp(1rem, 2.2vh, 1.2rem);
+  margin: 0 0 4px 0;
+  font-weight: bold;
+}
+
+.info p {
+  font-size: clamp(0.8rem, 1.8vh, 0.95rem);
+  color: #555;
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* Footer tarjeta */
+.footer-tarjeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px dashed #ccc;
+  padding-top: clamp(0.4rem, 1vh, 0.6rem);
+}
+
+.precio-tiempo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.precio {
+  font-size: clamp(1rem, 2.5vh, 1.2rem);
+  font-weight: bold;
+  color: #c78b4f;
+}
+
+.tiempo {
+  font-size: clamp(0.75rem, 1.8vh, 0.85rem);
+  color: #666;
+  font-weight: bold;
+}
+
+.btn-agregar {
+  padding: clamp(0.4rem, 1vh, 0.6rem) clamp(0.6rem, 2vw, 0.9rem);
+  font-size: clamp(0.75rem, 1.8vh, 0.85rem);
+  border-radius: 4px;
+  border: none;
+  background-color: #c78b4f;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* CONTROLES DE CANTIDAD ( - 1 + ) */
+.contador-carrito {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #efece8;
+  border-radius: 4px;
+  padding: 0.2rem;
+  border: 1px solid #1a1a1a;
+}
+
+.btn-contador {
+  background-color: #c78b4f;
+  color: black;
+  border: none;
+  border-radius: 4px;
+  width: clamp(24px, 3.5vh, 30px);
+  height: clamp(24px, 3.5vh, 30px);
+  font-size: clamp(1rem, 2vh, 1.2rem);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.cantidad-contador {
+  font-weight: bold;
+  font-size: clamp(0.9rem, 2vh, 1.1rem);
+  min-width: 20px;
+  text-align: center;
+  color: #1a1a1a;
+}
+
+/* ACCIONES INFERIORES, PAGINACIÓN E IMPORTE TOTAL */
+.contenedor-acciones {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.4rem, 1vh, 0.6rem);
+}
+
+.bloque-paginacion {
+  background-color: #1a1a1a;
+  color: white;
+  border-radius: 6px;
+  padding: clamp(0.4rem, 1vh, 0.6rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: clamp(0.8rem, 1.8vh, 0.95rem);
+  font-weight: bold;
+}
+
+.texto-paginacion {
+  letter-spacing: 0.5px;
+}
+
+.btn-flecha {
+  background: none;
+  border: none;
+  color: white;
+  font-size: clamp(1.2rem, 2.5vh, 1.4rem);
+  cursor: pointer;
+}
+
+.btn-flecha:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Cartel del Total a Pagar */
+.cartel-total {
+  background-color: #c78b4f;
+  color: #1a1a1a;
+  border-radius: 6px;
+  padding: clamp(0.5rem, 1.2vh, 0.8rem) 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  font-size: clamp(0.9rem, 2vh, 1.1rem);
+  font-weight: bold;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+.monto-total {
+  font-size: clamp(1rem, 2.2vh, 1.2rem);
+}
+
+.btn-volver {
+  width: 100%;
+  padding: clamp(0.6rem, 1.5vh, 0.8rem);
+  font-size: clamp(0.85rem, 1.8vh, 1rem);
+  border-radius: 6px;
+  border: none;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  cursor: pointer;
+  background-color: #ebdcc9;
+  color: black;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+/* MENSAJE VACÍO / CARGANDO (CENTRADOS PERFECTAMENTE) */
+.mensaje-vacio, .cargando-texto {
+  text-align: center;
+  font-size: clamp(1rem, 2.5vh, 1.2rem);
+  color: #ebdcc9;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Efectos botones generales */
+button:active {
+  transform: scale(0.95);
+  filter: brightness(0.9);
+}
+
+.btn-beige { background-color: #efece8; color: black; }
+
+/* FOOTER */
+.footer-equipo {
+  flex: 0 0 auto;
+  padding-bottom: 1.5vh;
+  text-align: center;
+  opacity: 0.8;
+  font-size: clamp(0.7rem, 1.5vh, 0.85rem);
+  font-family: Arial, sans-serif;
+}
+/* Punto 31: control por movimiento */
+.btn-movimiento {
+  width: 100%;
+  min-height: 48px;
+  margin-bottom: 0.6rem;
+  border: 2px dashed #c78b4f;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #c78b4f;
+  font-weight: bold;
+  font-size: 0.95rem;
+  font-family: Arial, sans-serif;
+  cursor: pointer;
+}
+
+.btn-movimiento.activo {
+  border-style: solid;
+  background-color: #c78b4f;
+  color: #141414;
+}
+
+.ayuda-movimiento {
+  margin: 0 0 0.6rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #ebdcc9;
+}
+
+.aviso-movimiento {
+  position: fixed;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 800;
+  padding: 0.9rem 1.4rem;
+  border-radius: 12px;
+  background-color: rgba(20, 20, 20, 0.85);
+  border: 2px solid #c78b4f;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 1.15rem;
+  pointer-events: none;
+}
+
+
+/* Fotos: se cambian con las flechas o moviendo el celular, no deslizando */
+.carrusel-pista {
+  overflow-x: hidden;
+}
+
+.carrusel-foto {
+  position: relative;
+}
+
+.flecha-foto {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background-color: rgba(20, 20, 20, 0.55);
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.flecha-foto.izquierda { left: 8px; }
+.flecha-foto.derecha { right: 8px; }
+
+/* Que la foto no se "arrastre" y se pueda deslizar con el dedo */
+.carrusel-pista img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* Corrección punto 12: importe y tiempo juntos y grandes */
+.cartel-importe-tiempo {
+  display: flex;
+  align-items: stretch;
+  background: #c78b4f;
+  color: #1a1a1a;
+  border-radius: 10px;
+  padding: clamp(0.5rem, 1.3vh, 0.8rem) 0.8rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+.dato-grande {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+.etiqueta-dato { font-size: clamp(0.75rem, 1.7vh, 0.9rem); font-weight: bold; letter-spacing: 1px; white-space: nowrap; }
+.valor-dato { font-size: clamp(1.6rem, 4vh, 2.2rem); font-weight: 900; line-height: 1.1; white-space: nowrap; }
+.separador-dato { width: 2px; background: rgba(0, 0, 0, 0.3); margin: 0 0.6rem; }

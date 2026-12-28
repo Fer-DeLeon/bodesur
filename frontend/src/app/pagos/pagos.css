@@ -1,0 +1,276 @@
+/* CONTENEDOR PRINCIPAL ESTRICTO */
+.pantalla-bodesur {
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: #1f130b; /* Fondo unificado un poco más profundo */
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+/* BARRA SUPERIOR */
+.barra-superior-oscura {
+  flex: 0 0 8vh;
+  min-height: 60px;
+  background-color: #1a1a1a;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #c78b4f;
+}
+
+.contenedor-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.logo-barra {
+  width: clamp(35px, 5vh, 45px);
+  height: clamp(35px, 5vh, 45px);
+  object-fit: cover;
+  clip-path: circle(43% at 50% 50%); 
+}
+
+/* CONTENEDOR RESORTE */
+.contenedor-central-resorte {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; 
+  align-items: center;
+  padding: 2vh 1.5rem; 
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.titulo-pantalla {
+  font-family: Arial, sans-serif;
+  font-size: clamp(1.4rem, 4vh, 2rem);
+  text-align: center;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin: 0;
+  color: #c78b4f;
+}
+
+.mensaje-vacio {
+  text-align: center;
+  color: #ebdcc9;
+  opacity: 0.9;
+  font-size: clamp(1rem, 2.5vh, 1.2rem);
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+/* LISTA DE TICKETS (Paginada a 2 máximo) */
+.contenedor-tickets {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2.5vh, 1.5rem); 
+  flex: 1;
+  justify-content: center;
+}
+
+.ticket {
+  background-color: #141414; /* Oscuro corporativo en lugar de beige claro */
+  border-radius: 8px;
+  padding: clamp(1rem, 2.2vh, 1.5rem); 
+  display: flex;
+  flex-direction: column;
+  color: white;
+  border: 1px solid #5c3a26;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.ticket-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: clamp(1.2rem, 2.8vh, 1.5rem); 
+  text-transform: uppercase;
+  margin-bottom: clamp(0.5rem, 1.5vh, 1rem);
+  color: #c78b4f;
+}
+
+.ticket-mesa {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ticket-detalle {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.fila-detalle {
+  display: flex;
+  justify-content: space-between;
+  font-family: Arial, sans-serif;
+  font-size: clamp(0.9rem, 2vh, 1.1rem);
+  border-bottom: 1px solid #332117;
+  padding-bottom: 5px;
+  color: #b0a499;
+}
+
+.descuento {
+  color: #34d399; /* Verde esmeralda adaptado a modo oscuro */
+  font-weight: bold;
+}
+
+.total-final {
+  border-bottom: none;
+  border-top: 1px dashed #5c3a26;
+  padding-top: 10px;
+  margin-top: 5px;
+  font-size: clamp(1.1rem, 2.5vh, 1.3rem);
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+/* BOTONES DEL TICKET (CERO BLANCOS) */
+.contenedor-botones-ticket {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(0.8rem, 2vh, 1.2rem);
+}
+
+.btn-naranja {
+  padding: clamp(0.8rem, 1.8vh, 1.1rem);
+  border: none;
+  border-radius: 6px;
+  color: #141414;
+  font-family: Arial, sans-serif;
+  font-size: clamp(0.85rem, 1.8vh, 1rem);
+  font-weight: bold;
+  cursor: pointer;
+  background-color: #c78b4f !important;
+  transition: transform 0.1s ease, filter 0.1s ease;
+  text-align: center;
+}
+
+.btn-completo {
+  width: 100%;
+}
+
+/* ACCIONES INFERIORES Y PAGINACIÓN */
+.contenedor-acciones {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.6rem, 1.5vh, 1rem);
+  margin-top: 1vh;
+}
+
+.bloque-paginacion {
+  background-color: #1a1a1a;
+  color: white;
+  border-radius: 6px;
+  padding: clamp(0.6rem, 1.2vh, 0.8rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: clamp(0.85rem, 1.8vh, 1rem);
+  font-weight: bold;
+  border: 1px solid #5c3a26;
+}
+
+.btn-flecha {
+  background: none;
+  border: none;
+  color: white;
+  font-size: clamp(1.2rem, 2.5vh, 1.4rem);
+  cursor: pointer;
+}
+
+.btn-flecha:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.btn-volver {
+  width: 100%;
+  padding: clamp(0.8rem, 2vh, 1.2rem);
+  font-size: clamp(0.9rem, 2vh, 1.1rem);
+  border-radius: 6px;
+  border: none;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  cursor: pointer;
+  background-color: #59221d !important; /* Tinto corporativo sólido sin blancos */
+  color: white !important;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  transition: transform 0.1s ease, filter 0.1s ease;
+  text-align: center;
+}
+
+button:active {
+  transform: scale(0.95);
+  filter: brightness(0.9);
+}
+
+/* FOOTER */
+.footer-equipo {
+  flex: 0 0 auto;
+  padding-bottom: 1.5vh;
+  text-align: center;
+  opacity: 0.8;
+  font-size: clamp(0.75rem, 1.5vh, 0.85rem);
+  font-family: Arial, sans-serif;
+  color: #b0a499;
+}
+
+
+/* =====================================================================
+   Un pedido por página: la tarjeta se estira y ocupa todo el alto libre
+   (sin huecos vacíos y sin scroll)
+   ===================================================================== */
+.contenedor-tickets {
+  justify-content: stretch;
+  margin: 1.2vh 0;
+}
+
+.ticket {
+  flex: 1;
+  justify-content: space-between;
+  gap: 1vh;
+}
+
+.ticket-detalle {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ticket-mesa {
+  font-size: clamp(1.15rem, 2.8vh, 1.5rem);
+}
+
+.lista-items li {
+  font-size: clamp(1rem, 2.3vh, 1.25rem);
+  margin: 0.6vh 0;
+}
+
+.contenedor-botones-ticket button {
+  min-height: 60px;
+  font-size: 1.05rem;
+}
+
+.ticket-detalle {
+  justify-content: space-evenly;
+  font-size: clamp(1rem, 2.3vh, 1.2rem);
+}
+

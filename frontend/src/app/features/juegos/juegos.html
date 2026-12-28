@@ -1,0 +1,85 @@
+<div class="pantalla-bodesur">
+  <!-- BARRA SUPERIOR -->
+  <div class="barra-superior-oscura">
+    <div class="contenedor-marca">
+      <img src="assets/Logo4.png" alt="Logo" class="logo-barra">
+      <span>BODESUR</span>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR CENTRAL "RESORTE" -->
+  <div class="contenedor-central-resorte">
+    <h2 class="titulo-pantalla">ZONA DE JUEGOS</h2>
+
+    @if (cargando) {
+      <div class="contenedor-vacio">
+        <p class="texto-maquina-mediano">Cargando sala de juegos...</p>
+      </div>
+    } @else if (cliente) {
+
+     @if (cliente.tipoCliente !== 'anonimo') {
+        @if (!yaJugo) {
+          <p class="subtitulo-juego-general">¡Tu PRIMERA partida vale descuento! Elegí bien: ganá hasta un 20%.</p>
+        } @else if (!cliente.descuentoAplicado) {
+          <p class="subtitulo-juego-general">El descuento era solo en la primera partida. ¡Seguí jugando por diversión!</p>
+        }
+      } @else {
+        <p class="subtitulo-juego-general">¡Divertite un rato mientras preparamos tu pedido!</p>
+        <div class="cartel-aviso">
+          Los descuentos son solo para Clientes registrados
+        </div>
+      }
+      
+      @if (cliente.descuentoAplicado) {
+        <div class="cartel-descuento">
+          <span class="icono-descuento">🎉</span>
+          <div>
+            <p class="titulo-descuento">¡Beneficio Activo!</p>
+            <p class="texto-descuento">Tenés un descuento del {{ cliente.descuentoAplicado }}%.</p>
+          </div>
+        </div>
+      }
+
+      <!-- RENDERIZADO DINÁMICO DEL JUEGO ACTIVO -->
+      <div class="contenedor-juego-activo">
+        @if (juegoActual === 0) {
+          <app-moneda [cliente]="cliente" (resultadoJuego)="procesarVictoria('moneda', $event)"></app-moneda>
+        } @else if (juegoActual === 1) {
+          <app-dado [cliente]="cliente" (resultadoJuego)="procesarVictoria('dado', $event)"></app-dado>
+        } @else if (juegoActual === 2) {
+          <app-ruleta [cliente]="cliente" (resultadoJuego)="procesarVictoria('ruleta', $event)"></app-ruleta>
+        }
+      </div>
+
+      <!-- CONTROLES INFERIORES -->
+      <div class="contenedor-acciones">
+        <div class="bloque-paginacion">
+          <button (click)="cambiarJuego(-1)" [disabled]="juegoActual === 0" class="btn-flecha">❮</button>
+          <span>JUEGO {{ juegoActual + 1 }} DE 3</span>
+          <button (click)="cambiarJuego(1)" [disabled]="juegoActual === 2" class="btn-flecha">❯</button>
+        </div>
+
+        <button class="btn-beige btn-volver" (click)="volver()">
+          VOLVER A MI MESA
+        </button>
+      </div>
+
+    } @else {
+      <div class="contenedor-vacio">
+        <p class="mensaje-error">{{ errorGeneral || 'No se pudieron cargar los datos.' }}</p>
+      </div>
+      <button class="btn-beige btn-volver mt-auto" (click)="volver()">VOLVER</button>
+    }
+  </div>
+
+  <!-- MODAL INFORMATIVO -->
+  @if (modalMensaje) {
+    <div class="modal-bodesur-fondo" (click)="cerrarModal()">
+      <div class="modal-bodesur" (click)="$event.stopPropagation()">
+        <p class="modal-bodesur-titulo">{{ modalTitulo }}</p>
+        <p class="modal-bodesur-texto">{{ modalMensaje }}</p>
+        <button type="button" class="btn-naranja" (click)="cerrarModal()">ENTENDIDO</button>
+      </div>
+    </div>
+  }
+</div>

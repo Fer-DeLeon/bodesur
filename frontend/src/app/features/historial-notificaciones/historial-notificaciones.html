@@ -1,0 +1,61 @@
+<div class="pantalla-bodesur">
+  
+  <!-- BARRA SUPERIOR -->
+  <div class="barra-superior-oscura">
+    <div class="contenedor-marca">
+      <img src="assets/Logo.jpeg" alt="Logo" class="logo-barra">
+      <span>BODESUR</span>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR CENTRAL "RESORTE" -->
+  <div class="contenedor-central-resorte">
+    
+    <h2 class="titulo-pantalla">{{ soloPagos ? 'NOTIFICACIONES DE PAGO' : 'NOTIFICACIONES' }}</h2>
+
+    @if (errorGeneral) {
+      <div class="mensaje-error">{{ errorGeneral }}</div>
+    }
+
+    <!-- Lista de Notificaciones -->
+    <div class="contenedor-lista">
+      @for (n of notificacionesPaginadas; track n.id) {
+        <div class="tarjeta-notificacion" [class.no-leido]="!n.leido" (click)="tocarNotificacion(n)">
+          <div class="info-notificacion">
+            
+            @if (!n.leido) {
+              <div class="indicador-leido">NUEVA</div>
+            }
+            
+            <div class="datos-texto">
+              <span class="titulo">{{ n.titulo }}</span>
+              <span class="mensaje">{{ n.mensaje }}</span>
+            </div>
+
+          </div>
+        </div>
+      } @empty {
+        <app-estado-vacio tipo="notificacion" texto="No tenés notificaciones pendientes."></app-estado-vacio>
+      }
+    </div>
+
+    <!-- Contenedor Inferior: Paginación y Volver -->
+    <div class="contenedor-acciones">
+      
+      <!-- Bloque de Paginación -->
+      @if (notificaciones.length > 0) {
+        <div class="bloque-paginacion">
+          <button (click)="cambiarPagina(-1)" [disabled]="paginaActual === 1" class="btn-flecha">❮</button>
+          <span>PÁGINA {{ totalPaginas === 0 ? 0 : paginaActual }} DE {{ totalPaginas }}</span>
+          <button (click)="cambiarPagina(1)" [disabled]="paginaActual >= totalPaginas" class="btn-flecha">❯</button>
+        </div>
+      }
+
+      <!-- Botón Volver -->
+      <button type="button" class="btn-beige btn-volver" (click)="volver()">
+        VOLVER
+      </button>
+
+    </div>
+  </div>
+</div>

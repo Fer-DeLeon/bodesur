@@ -1,0 +1,266 @@
+/* CONTENEDOR PRINCIPAL ESTRICTO */
+.pantalla-bodesur {
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: #1f130b; /* Fondo unificado un poco más profundo */
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+/* BARRA SUPERIOR */
+.barra-superior-oscura {
+  flex: 0 0 8vh;
+  min-height: 60px;
+  background-color: #1a1a1a;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #c78b4f;
+}
+
+.contenedor-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  font-family: Arial, sans-serif;
+}
+
+.logo-barra {
+  width: clamp(35px, 5vh, 45px);
+  height: clamp(35px, 5vh, 45px);
+  object-fit: cover;
+  clip-path: circle(43% at 50% 50%); 
+}
+
+.btn-modo-empleado {
+  color: #141414;
+  background-color: #c78b4f;
+  border: none;
+  padding: clamp(0.3rem, 1vh, 0.5rem) clamp(0.5rem, 1.5vw, 0.8rem);
+  border-radius: 4px;
+  font-size: clamp(0.7rem, 1.5vh, 0.85rem);
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  letter-spacing: 0.5px;
+  font-weight: bold;
+}
+
+/* CONTENEDOR RESORTE */
+.contenedor-central-resorte {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  padding: 1vh 1.5rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* SECCIÓN SUPERIOR */
+.seccion-superior {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.8rem, 2vh, 1.5rem);
+  width: 100%;
+  text-align: center;
+}
+
+.titulo-superior {
+  font-size: clamp(1.5rem, 4vh, 2rem);
+  font-weight: normal;
+  margin: 0;
+  line-height: 1.2;
+  color: #ebdcc9;
+}
+
+.titulo-inferior {
+  font-size: clamp(1.2rem, 3vh, 1.5rem);
+  font-weight: normal;
+  margin: 0;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.circulo-logo {
+  background-color: #141414;
+  width: clamp(120px, 20vh, 180px);
+  height: clamp(120px, 20vh, 180px);
+  border: 2px solid #c78b4f;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; 
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.imagen-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.24);
+}
+
+.marca {
+  font-family: Arial, sans-serif;
+  font-size: clamp(2.5rem, 6vh, 3.5rem);
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin: 0;
+  color: #c78b4f;
+}
+
+.mensaje-error {
+  background-color: rgba(239, 68, 68, 0.2);
+  padding: clamp(8px, 1.5vh, 10px);
+  border-radius: 4px;
+  text-align: center;
+  font-size: clamp(0.9rem, 2vh, 1.1rem);
+  width: 100%;
+  max-width: 320px;
+  font-family: Arial, sans-serif;
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+/* BOTONES INFERIORES (CERO BLANCOS) */
+.contenedor-botones {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.8rem, 2vh, 1.2rem);
+  width: 100%;
+  max-width: 320px;
+}
+
+.btn-naranja, .btn-beige {
+  width: 100%;
+  padding: clamp(1rem, 2.5vh, 1.4rem);
+  font-size: clamp(1.1rem, 2.2vh, 1.3rem);
+  border-radius: 8px;
+  border: none;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  transition: transform 0.1s ease, filter 0.2s ease;
+  text-align: center;
+}
+
+.btn-naranja {
+  background-color: #c78b4f !important;
+  color: #141414 !important;
+}
+
+/* Reemplazado el beige claro por el tinto corporativo sólido */
+.btn-beige {
+  background-color: #59221d !important;
+  color: #ffffff !important;
+}
+
+button:active {
+  transform: scale(0.95);
+  filter: brightness(0.9);
+}
+
+/* MODAL CÁMARA WEB */
+.overlay-camara-web {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100dvh;
+  background-color: rgba(0, 0, 0, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.contenedor-video {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 90%;
+  max-width: 500px;
+}
+
+.video-web {
+  width: 100%;
+  border-radius: 8px;
+  background-color: #000;
+  border: 2px solid #c78b4f;
+}
+
+.mensaje-escaneo {
+  color: #ebdcc9;
+  margin-top: 15px;
+  font-family: Arial, sans-serif;
+  font-size: 1.1rem;
+}
+
+.btn-cancelar-camara {
+  margin-top: 20px;
+  background-color: #59221d;
+  color: white;
+  border: 1px solid #c78b4f;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+/* FOOTER */
+.footer-equipo {
+  flex: 0 0 auto;
+  padding-bottom: 2vh;
+  text-align: center;
+  opacity: 0.8;
+  font-size: clamp(0.75rem, 1.5vh, 0.9rem);
+  font-family: Arial, sans-serif;
+  color: #b0a499;
+}
+/* Datos de la mesa escaneada */
+.tarjeta-info-mesa {
+  width: 100%;
+  background-color: #4a3324;
+  border: 2px solid #c78b4f;
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  text-align: center;
+  color: #ffffff;
+  font-size: clamp(0.95rem, 2.2vh, 1.1rem);
+}
+
+.tarjeta-info-mesa p {
+  margin: 0.2rem 0;
+}
+
+.titulo-info-mesa {
+  font-size: clamp(1.2rem, 3vh, 1.5rem);
+  font-weight: bold;
+  color: #c78b4f;
+}
+
+.texto-libre { color: #34d399; }
+.texto-ocupada { color: #fca5a5; }
+
+/* Opciones del cliente registrado: reservar y pedir a domicilio */
+.fila-opciones-cliente {
+  display: flex;
+  gap: clamp(1.5rem, 8vw, 2.5rem);
+  width: 100%;
+}
+
+.fila-opciones-cliente .btn-naranja {
+  flex: 1;
+}
+
+.contenedor-botones {
+  gap: clamp(1.1rem, 2.8vh, 1.8rem);
+}

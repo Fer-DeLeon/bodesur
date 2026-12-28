@@ -1,0 +1,90 @@
+<div class="pantalla-bodesur">
+  
+  <!-- BARRA SUPERIOR -->
+  <div class="barra-superior-oscura">
+    <div class="contenedor-marca">
+      <img src="assets/Logo.jpeg" alt="Logo" class="logo-barra">
+      <span>BODESUR</span>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR CENTRAL "RESORTE" -->
+  <div class="contenedor-central-resorte">
+
+    <h2 class="titulo-pantalla">CLIENTES POR APROBAR</h2>
+
+    @if (errorGeneral) {
+      <div class="mensaje-error">{{ errorGeneral }}</div>
+    }
+    @if (mensajeExito) {
+      <div class="mensaje-exito">{{ mensajeExito }}</div>
+    }
+
+    <!-- Lista de Clientes -->
+    <div class="contenedor-clientes">
+      @for (cliente of clientesPaginados; track cliente.id) {
+        <div class="tarjeta-cliente">
+          
+          <!-- Parte superior: Foto y Datos -->
+          <div class="info-cliente">
+            <div class="foto-circulo">
+              @if (cliente.fotoUrl) {
+                <img [src]="cliente.fotoUrl" alt="Foto cliente">
+              } @else {
+                <span>FOTO</span>
+              }
+            </div>
+            <div class="datos-texto">
+              <span class="texto-dato">NOMBRE: {{ cliente.nombres || cliente.nombre }}</span>
+              <span class="texto-dato">APELLIDO: {{ cliente.apellidos || '---' }}</span>
+            </div>
+          </div>
+          
+          <!-- Parte inferior: Botones -->
+          <div class="acciones-cliente">
+            <button class="btn-rechazar" (click)="abrirModalConfirmacion(cliente, 'rechazado')">RECHAZAR</button>
+            <button class="btn-aceptar" (click)="abrirModalConfirmacion(cliente, 'aprobado')">ACEPTAR</button>
+          </div>
+
+        </div>
+      } @empty {
+        <app-estado-vacio tipo="cliente" texto="No hay clientes pendientes de aprobación." subtexto="Te avisamos cuando alguien se registre."></app-estado-vacio>
+      }
+    </div>
+
+    <!-- Contenedor Inferior: Paginación y Volver -->
+    <div class="contenedor-acciones">
+      
+      <!-- Bloque de Paginación -->
+      <div class="bloque-paginacion">
+        <button (click)="cambiarPagina(-1)" [disabled]="paginaActual === 1" class="btn-flecha">❮</button>
+        <span>PÁGINA {{ totalPaginas === 0 ? 0 : paginaActual }} DE {{ totalPaginas }}</span>
+        <button (click)="cambiarPagina(1)" [disabled]="paginaActual >= totalPaginas || totalPaginas === 0" class="btn-flecha">❯</button>
+      </div>
+
+      <!-- Botón Volver -->
+      <button type="button" class="btn-beige btn-volver" (click)="volverAlMenu()">
+        VOLVER
+      </button>
+      
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIRMACIÓN DE ACCIÓN -->
+  @if (mostrarModalConfirmacion) {
+    <div class="modal-confirmacion-overlay">
+      <div class="modal-confirmacion-box">
+        <h3 class="modal-titulo">¿Estás seguro?</h3>
+        <p class="modal-texto">
+          ¿Desea <strong>{{ accionSeleccionada === 'aprobado' ? 'ACEPTAR' : 'RECHAZAR' }}</strong> a este cliente?
+        </p>
+        
+        <div class="modal-botones-separados">
+          <button class="btn-modal-no" (click)="cerrarModalConfirmacion()">No</button>
+          <button class="btn-modal-si" (click)="ejecutarAccionConfirmada()">Sí</button>
+        </div>
+      </div>
+    </div>
+  }
+
+</div>

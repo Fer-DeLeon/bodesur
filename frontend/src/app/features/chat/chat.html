@@ -1,0 +1,67 @@
+<div class="chat-overlay" (click)="cerrarChat()">
+  <!-- El modal interior evita que el click cierre la ventana si tocan adentro -->
+  <div class="chat-modal" (click)="$event.stopPropagation()">
+    
+    <!-- Cabecera -->
+    <div class="chat-header">
+      <div class="handle-bar"></div>
+      <div class="header-contenido">
+        <span class="titulo-chat">
+          💬 {{ esDelivery ? '📍 ' + (direccion || 'Pedido a domicilio') : 'Mesa ' + numeroMesa }} • {{ interlocutor }}
+        </span>
+        <button class="btn-cerrar" (click)="cerrarChat()">✖</button>
+      </div>
+    </div>
+
+    <!-- Para ver mensajes anteriores (sin scroll) -->
+    @if (hayAnteriores || paginaMensajes > 1) {
+      <div class="navegacion-mensajes">
+        <button type="button" [disabled]="!hayAnteriores" (click)="paginaMensajes = paginaMensajes + 1">❮ ANTERIORES</button>
+        <button type="button" [disabled]="paginaMensajes === 1" (click)="paginaMensajes = paginaMensajes - 1">RECIENTES ❯</button>
+      </div>
+    }
+
+    <!-- Historial de Mensajes -->
+    <div class="historial-mensajes">
+      @if (sinMesa) {
+        <p class="texto-centro">Todavía no tenés una mesa asignada. Cuando el metre te asigne una vas a poder consultar a los mozos.</p>
+      } @else if (!cargando) {
+        @for (mensaje of mensajesVisibles; track mensaje.id) {
+          
+          <div class="burbuja-contenedor" [ngClass]="esMio(mensaje) ? 'mensaje-mio' : 'mensaje-otro'">
+            <div class="burbuja-texto">
+              <span class="nombre-emisor">
+                {{ esMio(mensaje) ? etiquetaMia() : nombreDe(mensaje) }}
+              </span>
+              <span class="texto-mensaje">{{ mensaje.texto }}</span>
+              <span class="hora-mensaje">{{ mensaje.fecha | date:'dd/MM/yyyy HH:mm' }}</span>
+            </div>
+          </div>
+          
+        }
+        @if (mensajes.length === 0) {
+          <p class="texto-centro">{{ rol === 'cliente' ? 'No hay mensajes. Escribí tu consulta.' : 'Esta mesa todavía no hizo consultas.' }}</p>
+        }
+      }
+    </div>
+
+    @if (errorGeneral) {
+      <div class="mensaje-error">{{ errorGeneral }}</div>
+    }
+
+    <!-- Caja de entrada -->
+    <div class="caja-input">
+      <input 
+        type="text" 
+        [(ngModel)]="nuevoMensaje" 
+        [placeholder]="rol === 'cliente' ? 'Escribí tu mensaje aquí...' : 'Escribí tu respuesta aquí...'" 
+        (keyup.enter)="enviar()"
+        [disabled]="sinMesa"
+      >
+      <button class="btn-enviar" (click)="enviar()" [disabled]="!nuevoMensaje.trim() || enviando || sinMesa">
+        ➤
+      </button>
+    </div>
+
+  </div>
+</div>

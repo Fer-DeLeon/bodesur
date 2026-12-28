@@ -1,0 +1,457 @@
+/* ==========================================
+   ESTILOS DIRECTOS - BODESUR (SIN BORDES CLAROS)
+   ========================================== */
+
+/* CONTENEDOR PRINCIPAL ESTRICTO */
+.pantalla-bodesur {
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: #2b1b12; /* Marrón oscuro base */
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  color: #ffffff;
+}
+
+/* BARRA SUPERIOR */
+.barra-superior-oscura {
+  flex: 0 0 8vh;
+  min-height: 60px;
+  background-color: #141414; /* Negro pleno para el header */
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #c78b4f;
+}
+
+.contenedor-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.logo-barra {
+  width: clamp(35px, 5vh, 45px);
+  height: clamp(35px, 5vh, 45px);
+  object-fit: cover;
+  clip-path: circle(43% at 50% 50%); 
+}
+
+/* CONTENEDOR RESORTE */
+.contenedor-central-resorte {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 2vh 1.5rem;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  overflow-y: auto;
+  gap: 15px;
+}
+
+.titulo-pantalla {
+  font-family: Arial, sans-serif;
+  font-size: clamp(1.2rem, 3.5vh, 1.8rem);
+  text-align: center;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin: 0;
+  color: #c78b4f;
+}
+
+/* FORMULARIO Y CAMPOS */
+.contenedor-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.4rem, 1.5vh, 1rem);
+  width: 100%;
+}
+
+.grupo-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.4rem, 1vh, 0.8rem);
+}
+
+.input-contenedor {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-estilizado {
+  width: 100%;
+  padding: clamp(0.6rem, 1.5vh, 0.9rem);
+  font-size: clamp(0.85rem, 1.8vh, 1rem);
+  border-radius: 6px;
+  border: 2px solid #5c3a26; 
+  background-color: #5c3a26; 
+  color: #ffffff;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.input-estilizado::placeholder {
+  color: #ebdcc9;
+  opacity: 0.7;
+}
+
+.textarea-estilizado {
+  height: clamp(45px, 7vh, 70px);
+  resize: none;
+}
+
+.mensaje-error {
+  background-color: rgba(255, 0, 0, 0.3);
+  border: 1px solid #ff4d4d;
+  padding: clamp(3px, 0.8vh, 5px);
+  border-radius: 4px;
+  text-align: center;
+  font-size: clamp(0.7rem, 1.5vh, 0.8rem);
+  margin-top: 2px;
+}
+
+.mensaje-exito {
+  background-color: rgba(199, 139, 79, 0.3);
+  border: 1px solid #c78b4f;
+  color: #f3e5d8;
+  padding: clamp(8px, 1.5vh, 12px);
+  border-radius: 6px;
+  text-align: center;
+  font-size: clamp(0.85rem, 1.8vh, 0.95rem);
+}
+
+/* SECCIÓN DE CARGA DE FOTOS Y MINIATURAS */
+.contenedor-carga-fotos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-top: 5px;
+}
+
+.btn-principal-fotos {
+  width: 100%;
+  padding: clamp(0.6rem, 1.5vh, 0.9rem);
+  background-color: #3a2518;
+  border: 2px dashed #c78b4f;
+  color: #ffffff;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: clamp(0.85rem, 1.8vh, 1rem);
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-principal-fotos:hover:not(:disabled) {
+  background-color: #4a3020;
+}
+.btn-principal-fotos:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.icono-foto {
+  fill: #c78b4f;
+}
+
+.miniaturas-grid {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.miniatura-container {
+  position: relative;
+  width: 65px;
+  height: 65px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid #c78b4f;
+  cursor: zoom-in;
+}
+
+.miniatura-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 0.2s;
+}
+
+.miniatura-lupa {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s;
+  color: white;
+  font-size: 1.2rem;
+}
+
+.miniatura-container:hover .miniatura-lupa {
+  opacity: 1;
+}
+
+/* BOTONES INFERIORES LADO A LADO */
+.contenedor-botones-accion {
+  display: flex;
+  gap: 15px;
+  width: 100%;
+  margin-top: 15px;
+  margin-bottom: 2vh;
+}
+
+.btn-volver, .btn-guardar {
+  flex: 1;
+  padding: clamp(0.8rem, 2vh, 1.2rem);
+  font-size: clamp(0.9rem, 2vh, 1.1rem);
+  border-radius: 8px;
+  border: none;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.4);
+  transition: transform 0.1s ease, filter 0.2s ease;
+}
+
+.btn-volver {
+  background-color: #59221d; 
+  color: #ffffff;
+}
+
+.btn-guardar {
+  background-color: #c78b4f;
+  color: #141414;
+}
+
+.btn-volver:active, .btn-guardar:active:not(:disabled) {
+  transform: scale(0.95);
+  filter: brightness(0.9);
+}
+
+.btn-guardar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* MODALES */
+.modal-opciones, .modal-camara, .modal-foto-ampliada {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  box-sizing: border-box;
+}
+
+.modal-opciones {
+  background-color: rgba(0, 0, 0, 0.85);
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.contenedor-opciones {
+  background-color: #1f1f1f; 
+  border-top: 2px solid #c78b4f;
+  width: 100%;
+  border-radius: 20px 20px 0 0;
+  padding: 4vh 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.8rem, 2vh, 1rem);
+  box-sizing: border-box;
+}
+
+.btn-opcion {
+  padding: clamp(0.8rem, 2vh, 1.2rem);
+  font-size: clamp(0.9rem, 2vh, 1.1rem);
+  border-radius: 6px;
+  border: none;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  cursor: pointer;
+}
+
+/* MODAL CÁMARA */
+.modal-camara {
+  background-color: rgba(0, 0, 0, 0.95);
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.video-modal {
+  width: 100%;
+  max-width: 320px;
+  border: 2px solid #ffffff;
+  border-radius: 8px;
+  margin-bottom: 2vh;
+}
+
+.contenedor-botones-camara {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+  max-width: 320px;
+}
+
+.btn-naranja { background-color: #c78b4f; color: #141414; border: none; }
+.btn-oscuro { background-color: #141414; color: #ffffff; border: none; }
+.btn-modal {
+  flex: 1;
+  padding: clamp(0.8rem, 2vh, 1.2rem);
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* MODAL FOTO AMPLIADA */
+.modal-foto-ampliada {
+  background-color: rgba(0,0,0,0.9);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.contenedor-foto-ampliada {
+  position: relative;
+  width: 100%;
+  max-width: 350px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.contenedor-foto-ampliada img {
+  width: 100%;
+  border-radius: 12px;
+  border: 3px solid #c78b4f;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+}
+
+.btn-eliminar-gigante {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  background-color: #d9534f;
+  color: white;
+  border: 3px solid white;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  z-index: 101;
+}
+
+.btn-cerrar-ampliada {
+  width: 100%;
+  padding: 15px;
+  background-color: #141414;
+  color: white;
+  border: 2px solid #5c3a26;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* =====================================================================
+   Distribución: ocupar toda la pantalla y separar bien los botones
+   (pensado para dedos grandes: botones altos y con espacio entre sí)
+   ===================================================================== */
+.contenedor-central-resorte {
+  justify-content: space-between;
+  max-width: 420px;
+  overflow-y: auto;
+  padding: 2vh 1.5rem 3vh;
+}
+
+.contenedor-formulario {
+  flex: 1;
+  justify-content: space-between;
+  gap: clamp(1rem, 2.5vh, 2rem);
+}
+
+.grupo-inputs {
+  flex: 1;
+  justify-content: space-evenly;
+  gap: clamp(0.5rem, 1.5vh, 1rem);
+}
+
+.input-estilizado {
+  min-height: 48px;
+  padding: clamp(0.7rem, 1.8vh, 1rem);
+  font-size: clamp(1rem, 2vh, 1.1rem);
+}
+
+.contenedor-botones-accion {
+  gap: clamp(2rem, 12vw, 3.5rem) !important;
+}
+
+.contenedor-botones-accion button {
+  min-height: 56px;
+}
+
+.contenedor-botones-accion button {
+  flex: 1;
+}
+
+.textarea-estilizado {
+  min-height: 90px;
+}
+
+
+/* =====================================================================
+   Todo el formulario entra en la pantalla sin hacer scroll
+   ===================================================================== */
+.contenedor-central-resorte {
+  overflow-y: hidden;
+  gap: clamp(0.5rem, 1.5vh, 1rem);
+}
+
+.fila-dos {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.fila-dos .input-contenedor {
+  flex: 1;
+  min-width: 0;
+}
+
+.grupo-inputs {
+  gap: clamp(0.5rem, 1.4vh, 0.9rem);
+}
+
+.textarea-estilizado {
+  min-height: 70px;
+}
+
+.grupo-inputs .mensaje-error {
+  padding: 4px 6px;
+  font-size: 0.82rem;
+  margin: 2px 0 0;
+}

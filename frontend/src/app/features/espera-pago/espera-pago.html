@@ -1,0 +1,83 @@
+<div class="pantalla-bodesur">
+
+  <!-- BARRA SUPERIOR -->
+  <div class="barra-superior-oscura">
+    <div class="contenedor-marca">
+      <img src="assets/Logo4.png" alt="Logo" class="logo-barra">
+      <span>BODESUR</span>
+    </div>
+  </div>
+
+  <!-- MITAD SUPERIOR (Marrón Oscuro) -->
+  <div class="seccion-espera-marron">
+    <p class="texto-maquina-grande">Por favor, aguarde...</p>
+
+    <div class="circulo-icono-grande">
+      <img src="assets/Logo4.png" alt="Logo Bodesur" class="foto-circulo">
+    </div>
+
+    <p class="texto-maquina-chico">En minutos confirmaremos su pago y usted volverá a la pantalla de ingreso...</p>
+  </div>
+
+  <!-- MITAD INFERIOR (Beige Claro) -->
+  <div class="seccion-agradecimiento-beige">
+    <p class="texto-agradecimiento">MUCHAS GRACIAS POR<br>VISITARNOS.</p>
+
+    <p class="texto-despedida">Esperamos que hayan<br>disfrutado la comida.</p>
+  </div>
+
+  @if (factura) {
+    <div style="position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 1rem;">
+      <div style="background: #efece8; color: #1a1a1a; border: 2px solid #2c1e16; border-radius: 8px; width: 100%; max-width: 360px; padding: 1.2rem; box-sizing: border-box; font-family: Arial, sans-serif;">
+
+        <h2 style="text-align: center; margin: 0 0 0.3rem 0;">Tu factura</h2>
+        <p style="text-align: center; font-size: 0.85rem; margin: 0 0 1rem 0;">Mesa {{ factura.mesa }} · {{ factura.fecha }}</p>
+
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem;">
+          <tr style="background: #4a3324; color: white;">
+            <th style="padding: 6px; text-align: left;">Producto</th>
+            <th style="padding: 6px;">Cantidad</th>
+            <th style="padding: 6px; text-align: right;">Precio unitario</th>
+            <th style="padding: 6px; text-align: right;">Importe</th>
+          </tr>
+          @for (l of paginar(factura.lineas, paginaLineas, LINEAS_POR_PAGINA); track $index) {
+            <tr>
+              <td style="padding: 6px; border-bottom: 1px solid #ccc;">{{ l.nombre }}</td>
+              <td style="padding: 6px; border-bottom: 1px solid #ccc; text-align: center;">{{ l.cantidad }}</td>
+              <td style="padding: 6px; border-bottom: 1px solid #ccc; text-align: right;">${{ l.precioUnitario }}</td>
+              <td style="padding: 6px; border-bottom: 1px solid #ccc; text-align: right;">${{ l.importe }}</td>
+            </tr>
+          }
+        </table>
+        <div style="margin-top: 0.5rem;">
+          <app-paginador texto="Productos" [pagina]="paginaLineas" [total]="totalPaginas(factura.lineas, LINEAS_POR_PAGINA)" (cambio)="paginaLineas = $event"></app-paginador>
+        </div>
+
+        <p style="text-align: right; margin: 0.8rem 0 0 0;">Subtotal: ${{ factura.subtotal }}</p>
+        @if (factura.descuento > 0) {
+          <p style="text-align: right; margin: 0.2rem 0;">Descuento por juegos ({{ factura.descuentoPorc }}%): -${{ factura.descuento }}</p>
+        }
+        @if (factura.propina > 0) {
+          <p style="text-align: right; margin: 0.2rem 0;">Propina: ${{ factura.propina }}</p>
+        }
+        <h3 style="text-align: right; margin: 0.6rem 0 1rem 0;">TOTAL: ${{ factura.total }}</h3>
+
+        @if (errorFactura) {
+          <div class="mensaje-error">{{ errorFactura }}</div>
+        }
+
+        @if (!esAnonimo) {
+          <p style="text-align: center; font-size: 0.95rem; margin: 0 0 0.6rem 0;">También te la enviamos a tu correo electrónico.</p>
+        }
+        <button type="button" [disabled]="descargando" (click)="descargarFactura()" style="width: 100%; padding: 1rem; font-size: 1rem; border-radius: 8px; border: 2px solid #2c1e16; background-color: #c78b4f; color: black; font-weight: bold; cursor: pointer; margin-bottom: 0.6rem;">
+          {{ descargando ? 'GENERANDO...' : 'DESCARGAR FACTURA (PDF)' }}
+        </button>
+
+        <button type="button" (click)="salir()" style="width: 100%; padding: 1rem; font-size: 1rem; border-radius: 8px; border: 2px solid #2c1e16; background-color: #59221d; color: white; font-weight: bold; cursor: pointer;">
+          CONTINUAR
+        </button>
+      </div>
+    </div>
+  }
+
+</div>

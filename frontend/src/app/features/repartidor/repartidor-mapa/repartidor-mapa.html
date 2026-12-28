@@ -1,0 +1,31 @@
+<div class="pantalla-bodesur">
+  <div class="barra-superior-oscura">
+    <div class="contenedor-marca">
+      <img src="assets/Logo4.png" alt="Logo" class="logo-barra">
+      <span>BODESUR</span>
+    </div>
+    <span class="titulo-barra">RUTA</span>
+  </div>
+
+  <div class="contenido">
+    @if (pedido) {
+      <div class="tarjeta">
+        <p class="tarjeta-titulo">📍 {{ pedido.direccion }}</p>
+        @if (pedido.referencia) { <p>{{ pedido.referencia }}</p> }
+        <p>{{ pedido.clienteNombre }}</p>
+        @if (ruta) {
+          <p><strong>{{ ruta.km }} km · {{ ruta.minutos }} minutos</strong>@if (ruta.aproximada) { (estimado) }</p>
+        }
+      </div>
+    }
+
+    <div #mapa class="mapa"></div>
+
+    @if (errorGeneral) { <div class="mensaje-error">{{ errorGeneral }}</div> }
+
+    <div class="botones-fila">
+      <button type="button" class="btn btn-secundario" (click)="volver()">VOLVER</button>
+      <button type="button" class="btn btn-principal" [disabled]="!pedido" (click)="abrirNavegacion()">NAVEGAR</button>
+    </div>
+  </div>
+</div>

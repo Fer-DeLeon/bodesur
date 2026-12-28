@@ -1,0 +1,47 @@
+<div class="pantalla-bodesur">
+  
+  <!-- BARRA SUPERIOR CON CAMPANA -->
+  <div class="barra-superior-oscura">   
+    <div class="contenedor-marca">
+      <img src="assets/Logo4.png" alt="Logo" class="logo-barra">
+      <span>BODESUR</span>
+    </div>
+    
+    <div class="contenedor-campana" (click)="verNotificaciones()">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icono-campana">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+      </svg>
+      <span *ngIf="cantidadNoLeidas > 0" class="badge-notificacion">
+        {{ textoBadge }}
+      </span>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR CENTRAL "RESORTE" -->
+  <div class="contenedor-central-resorte">
+    
+    <!-- Sección Superior: Título y Foto -->
+    <div class="seccion-superior">
+      <h2 class="titulo-perfil">
+        PERFIL:<br>METRE
+      </h2>
+
+      <div class="seccion-icono">
+        <div class="circulo-icono">
+          <img src="assets/Metre.jpg" alt="Foto Metre" class="foto-circulo">
+        </div>
+      </div>
+    </div>
+
+    <!-- Contenedor de Botones -->
+    <div class="contenedor-botones-roles">
+      <button class="btn-naranja btn-rol-gigante" (click)="irRegistrarCliente()">REGISTRAR CLIENTE</button>
+      <button class="btn-naranja btn-rol-gigante" (click)="irAsignarMesa()">ASIGNAR MESA</button>
+      <button class="btn-naranja btn-rol-gigante" (click)="irQrMesa()">LEER QR DE MESA</button>
+      
+      <button class="btn-beige btn-rol btn-volver" (click)="volverAlMenu()">VOLVER AL MENÚ</button>
+    </div>
+    
+  </div>
+</div>

@@ -1,0 +1,248 @@
+/* CONTENEDOR PRINCIPAL ESTRICTO */
+.pantalla-bodesur {
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: #1f130b; /* Fondo unificado corporativo */
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+/* BARRA SUPERIOR */
+.barra-superior-oscura {
+  flex: 0 0 8vh;
+  min-height: 60px;
+  background-color: #1a1a1a;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #c78b4f;
+}
+
+.contenedor-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+}
+
+.logo-barra {
+  width: clamp(35px, 5vh, 45px);
+  height: clamp(35px, 5vh, 45px);
+  object-fit: cover;
+  clip-path: circle(43% at 50% 50%); 
+}
+
+/* CONTENEDOR RESORTE */
+.contenedor-central-resorte {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* <--- CAMBIADO: Arranca bien arriba de todo */
+  align-items: stretch;        /* <--- CAMBIADO: Estira los elementos al 100% de ancho sin centrar */
+  padding: 1vh 1.5rem;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  gap: 15px;                   /* <--- Espacio prolijo y fijo entre el título, la lista y los botones */
+}
+
+.titulo-pantalla {
+  font-family: Arial, sans-serif;
+  font-size: clamp(1.2rem, 3.5vh, 1.6rem);
+  text-align: center;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin: 0;
+  color: #c78b4f;
+}
+
+/* LISTA DE MESAS */
+.contenedor-lista {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;        /* <--- Asegura que las tarjetas de las mesas ocupen todo el ancho */
+  gap: clamp(0.5rem, 1.2vh, 1rem);
+}
+
+.tarjeta-mesa {
+  background-color: #141414;
+  border: 1px solid #5c3a26;
+  border-radius: 6px;
+  padding: clamp(0.6rem, 1.5vh, 1rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+.info-mesa {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.numero-mesa {
+  font-size: clamp(0.9rem, 2vh, 1.1rem);
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.detalle-mesa {
+  font-size: clamp(0.75rem, 1.5vh, 0.85rem);
+  color: #b0a499;
+}
+
+.estado-mesa {
+  font-size: clamp(0.8rem, 1.8vh, 0.95rem);
+  font-weight: bold;
+  margin-top: 2px;
+}
+
+.texto-verde { color: #34d399; }
+.texto-rojo { color: #fca5a5; }
+
+/* ACCIONES DE MESA */
+.acciones-mesa {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 1vw, 1rem);
+}
+
+.contenedor-boton-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative; /* Permite que el QR flote respecto a este contenedor */
+}
+
+.btn-ver-qr, .btn-cambiar {
+  padding: clamp(0.4rem, 1vh, 0.6rem) clamp(0.6rem, 1.5vw, 0.8rem);
+  font-size: clamp(0.7rem, 1.5vh, 0.85rem);
+  border-radius: 4px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  transition: transform 0.1s ease, filter 0.2s ease;
+  background-color: #c78b4f !important;
+  color: #141414 !important;
+}
+
+button:active {
+  transform: scale(0.95);
+  filter: brightness(0.9);
+}
+
+/* CÓDIGO QR FLOTANTE (Adaptado a oscuro corporativo en lugar de blanco) */
+.contenedor-qr {
+  position: absolute;
+  top: 115%; 
+  right: 0;
+  z-index: 100;
+  background-color: #141414;
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.9);
+  border: 2px solid #c78b4f;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px; /* Espacio entre el QR y el botón descargar */
+}
+
+/* Hacemos el QR bien grande (Punto 4) */
+.qr-imagen-grande {
+  width: clamp(140px, 20vh, 200px); /* Aumentado drásticamente */
+  height: clamp(140px, 20vh, 200px); /* Aumentado drásticamente */
+  object-fit: contain;
+  background-color: white; 
+  padding: 8px;
+  border-radius: 4px;
+}
+
+/* PAGINACIÓN Y VOLVER */
+.bloque-paginacion {
+  background-color: #1a1a1a;
+  color: white;
+  border-radius: 6px;
+  padding: clamp(0.5rem, 1.2vh, 0.8rem) 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: clamp(0.85rem, 1.8vh, 1rem);
+  width: 100%;
+  font-weight: bold;
+  box-sizing: border-box;
+  border: 1px solid #5c3a26;
+}
+
+.btn-flecha {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.btn-flecha:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Reemplazado el botón claro por tinto corporativo sólido */
+.btn-volver {
+  width: 100%;
+  padding: clamp(0.8rem, 2vh, 1.2rem);
+  font-size: clamp(0.9rem, 2vh, 1.1rem);
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  background-color: #59221d !important;
+  color: #ffffff !important;
+  transition: transform 0.1s ease, filter 0.2s ease;
+  text-align: center;
+}
+
+.mensaje-vacio {
+  text-align: center;
+  color: #ebdcc9;
+  opacity: 0.9;
+  font-size: clamp(0.9rem, 2vh, 1.1rem);
+}
+
+/* FOOTER */
+.footer-equipo {
+  flex: 0 0 auto;
+  padding-bottom: 2vh;
+  text-align: center;
+  opacity: 0.8;
+  font-size: clamp(0.75rem, 1.5vh, 0.9rem);
+  font-family: Arial, sans-serif;
+  color: #b0a499;
+}
+
+.btn-descargar-qr {
+  width: 100%;
+  padding: clamp(0.5rem, 1.2vh, 0.7rem);
+  background-color: #59221d; /* Tinto corporativo */
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: clamp(0.8rem, 1.5vh, 0.9rem);
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+.btn-descargar-qr:active {
+  background-color: #c78b4f;
+  color: #141414;
+}

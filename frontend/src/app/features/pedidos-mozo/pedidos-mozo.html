@@ -1,0 +1,91 @@
+<div class="pantalla-bodesur">
+  
+  <!-- BARRA SUPERIOR -->
+  <div class="barra-superior-oscura">
+    <div class="contenedor-marca">
+      <img src="assets/Logo4.png" alt="Logo" class="logo-barra">
+      <span>BODESUR</span>
+    </div>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="#f59e0b" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icono-campana">
+      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+      <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+    </svg>
+  </div>
+
+  <!-- CONTENEDOR CENTRAL -->
+  <div class="contenedor-central-resorte">
+    <h2 class="titulo-pantalla">PEDIDOS PENDIENTES</h2>
+
+    @if (errorGeneral) {
+      <div class="mensaje-error">{{ errorGeneral }}</div>
+    }
+
+    @if (pedidosPendientes.length === 0) {
+      <app-estado-vacio tipo="pedido" texto="No hay pedidos pendientes de entrega." subtexto="Te avisamos cuando la cocina y el bar terminen un pedido."></app-estado-vacio>
+    }
+
+    <!-- CONTENEDOR DE TICKETS: cada pedido muestra sus partes (cocina y bar) con su estado -->
+    <div class="contenedor-tickets" appDeslizar (siguiente)="paginaActual < totalPaginas && cambiarPagina(1)" (anterior)="paginaActual > 1 && cambiarPagina(-1)">
+      @for (pedido of pedidosPaginados; track pedido.id) {
+        <div class="ticket">
+
+          <div class="ticket-header">
+            <div class="info-mesa-fecha">
+              <span class="ticket-mesa">MESA: {{ pedido.numeroMesa }}</span>
+              <span class="ticket-fecha">{{ pedido.fechaFormateada }}</span>
+            </div>
+            @if (pedido.completo) {
+              <span class="estado-texto-verde">PEDIDO COMPLETO</span>
+            } @else {
+              <span class="estado-texto-pendiente">EN PROCESO</span>
+            }
+          </div>
+
+          <div class="ticket-detalle">
+            @for (parte of pedido.partes; track parte.nombre) {
+              <p class="detalle-titulo">
+                {{ parte.nombre }}:
+                <span [class.estado-texto-verde]="parte.estado === 'listo'" [class.estado-texto-pendiente]="parte.estado !== 'listo'">
+                  {{ textoEstado(parte.estado) | uppercase }}
+                </span>
+              </p>
+              <ul class="lista-items">
+                @for (item of parte.items; track item.producto.nombre) {
+                  <li><span class="cantidad">{{ item.cantidad }} ×</span> {{ item.producto.nombre }}</li>
+                }
+              </ul>
+            }
+          </div>
+
+          <div class="contenedor-botones-ticket">
+            <button class="btn-verde btn-completo"
+                    [disabled]="!pedido.completo || entregandoId !== null"
+                    [style.opacity]="pedido.completo ? '1' : '0.5'"
+                    (click)="marcarComoEntregado(pedido)">
+              {{ pedido.completo ? (entregandoId === pedido.id ? 'ENTREGANDO...' : 'ENTREGADO EN MESA') : 'ESPERANDO A LA COCINA O AL BAR' }}
+            </button>
+          </div>
+
+        </div>
+      }
+    </div>
+
+    <!-- CONTENEDOR DE ACCIONES -->
+    <div class="contenedor-acciones">
+      
+      @if (pedidosPendientes.length > 0) {
+        <div class="bloque-paginacion">
+          <button (click)="cambiarPagina(-1)" [disabled]="paginaActual === 1" class="btn-flecha">❮</button>
+          <span>PÁGINA {{ totalPaginas === 0 ? 0 : paginaActual }} DE {{ totalPaginas }}</span>
+          <button (click)="cambiarPagina(1)" [disabled]="paginaActual >= totalPaginas" class="btn-flecha">❯</button>
+        </div>
+      }
+
+      <button class="btn-beige btn-volver" (click)="volverAlMenu()">
+        VOLVER AL MENÚ
+      </button>
+
+    </div>
+  </div>
+
+</div>

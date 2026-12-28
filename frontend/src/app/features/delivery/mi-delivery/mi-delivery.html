@@ -1,0 +1,89 @@
+<div class="pantalla-bodesur">
+  <div class="barra-superior-oscura">
+    <div class="contenedor-marca">
+      <img src="assets/Logo4.png" alt="Logo" class="logo-barra">
+      <span>BODESUR</span>
+    </div>
+    <span class="titulo-barra">MI PEDIDO</span>
+  </div>
+
+  <div class="contenido">
+    <h2 class="titulo-pantalla">PEDIDO A DOMICILIO</h2>
+
+    @if (cargado && !pedido) {
+      <app-estado-vacio tipo="delivery" texto="No tenés pedidos a domicilio en curso." subtexto="Pedí desde el menú y te lo llevamos a tu casa."></app-estado-vacio>
+      <button type="button" class="btn btn-principal" (click)="nuevoPedido()">HACER UN PEDIDO A DOMICILIO</button>
+    }
+
+    @if (pedido) {
+      <div class="tarjeta tarjeta-estado">
+        <p class="estado-grande">{{ textoEstado(pedido.estado) | uppercase }}</p>
+        @if (pedido.estado === 'delivery_pendiente') {
+          <p>El local está revisando tu pedido. Te avisamos apenas lo confirme.</p>
+        }
+        @if (pedido.tiempoEstimadoTotal && ['pendiente', 'en preparacion', 'listo', 'en_camino'].includes(pedido.estado)) {
+          <p class="tiempo">Llega en aproximadamente <strong>{{ minutosRestantes }} minutos</strong></p>
+          <p class="texto-chico">Preparación: {{ pedido.minutosElaboracion }} minutos · Viaje: {{ pedido.minutosViaje }} minutos</p>
+        }
+        @if (pedido.estado === 'delivery_rechazado') {
+          <p><strong>Motivo:</strong> {{ pedido.motivoRechazo }}</p>
+        }
+        @if (pedido.estado === 'entregado') {
+          <p>El repartidor marcó tu pedido como entregado. Confirmá que lo recibiste.</p>
+        }
+      </div>
+
+      <div class="tarjeta">
+        <p>📍 {{ pedido.direccion }}@if (pedido.referencia) { ({{ pedido.referencia }}) }</p>
+        <p>🕒 Pedido: {{ formatearFecha(pedido.fecha) }}</p>
+        <ul class="lista-items">
+          @for (i of paginar(pedido.items, paginaItems, ITEMS_POR_PAGINA); track $index) { <li>{{ i.cantidad }} × {{ i.producto?.nombre }}</li> }
+        </ul>
+        <app-paginador texto="Productos" [pagina]="paginaItems" [total]="totalPaginas(pedido.items, ITEMS_POR_PAGINA)" (cambio)="paginaItems = $event"></app-paginador>
+        <p><strong>Total: ${{ pedido.total }}</strong></p>
+      </div>
+
+      @if (errorGeneral) { <div class="mensaje-error">{{ errorGeneral }}</div> }
+
+      <div class="botones">
+        @if (pedido.estado === 'entregado') {
+          <button type="button" class="btn btn-ok" [disabled]="procesando" (click)="confirmarRecepcion()">CONFIRMAR RECEPCIÓN</button>
+        }
+        @if (pedido.estado === 'recibido') {
+          <div class="botones-fila">
+            <button type="button" class="btn btn-principal" (click)="irAJuegos()">JUGAR</button>
+            @if (!pedido.encuestaCompletada) {
+              <button type="button" class="btn btn-principal" (click)="irAEncuesta()">ENCUESTA</button>
+            }
+          </div>
+          <button type="button" class="btn btn-principal" [disabled]="procesando" (click)="pedirCuenta()">PEDIR LA CUENTA</button>
+        }
+        @if (pedido.estado === 'cuenta_pedida') {
+          <button type="button" class="btn btn-principal" (click)="irAPagar()">PAGAR</button>
+        }
+        @if (puedeChatear) {
+          <button type="button" class="btn btn-principal" (click)="mostrarChat = true">CHAT CON EL REPARTIDOR</button>
+        }
+        @if (pedido.estado === 'delivery_rechazado' || pedido.estado === 'pagado') {
+          <button type="button" class="btn btn-principal" (click)="nuevoPedido()">HACER OTRO PEDIDO</button>
+        }
+      </div>
+    }
+
+    <button type="button" class="btn btn-secundario btn-volver" (click)="volver()">VOLVER</button>
+  </div>
+
+  @if (mostrarChat && pedido) {
+    <app-chat
+      [mesaId]="'DELIVERY-' + pedido.id"
+      numeroMesa="Domicilio"
+      [direccion]="pedido.direccion || ''"
+      rol="cliente"
+      destino="repartidor"
+      [repartidorId]="pedido.repartidorId || ''"
+      [nombreUsuario]="nombreCliente"
+      [usuarioId]="clienteId"
+      (cerrar)="mostrarChat = false">
+    </app-chat>
+  }
+</div>

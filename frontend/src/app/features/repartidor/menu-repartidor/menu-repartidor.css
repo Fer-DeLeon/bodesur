@@ -1,0 +1,34 @@
+.contenido-menu {
+  justify-content: space-between;
+  align-items: stretch;
+  padding-top: 4vh;
+}
+
+.icono-perfil {
+  align-self: center;
+  width: clamp(130px, 24vh, 210px);
+  height: clamp(130px, 24vh, 210px);
+  border-radius: 50%;
+  border: 3px solid var(--bodesur-naranja);
+  background-color: var(--bodesur-tarjeta);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(4rem, 12vh, 6.5rem);
+}
+
+.botones-menu {
+  flex: 1;
+  justify-content: center;
+  gap: clamp(1.3rem, 3.5vh, 2.2rem);
+}
+
+.btn-gigante {
+  flex: 1 1 0;
+  max-height: 16vh;
+  font-size: 1.2rem;
+}
+
+.btn-volver {
+  margin-top: clamp(1.5rem, 4vh, 3rem);
+}

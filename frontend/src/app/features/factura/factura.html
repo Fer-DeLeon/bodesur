@@ -1,0 +1,63 @@
+<div class="pantalla-bodesur">
+
+  <div class="barra-superior-oscura">
+    <div class="contenedor-marca">
+      <img src="assets/Logo4.png" alt="Logo" class="logo-barra">
+      <span>BODESUR</span>
+    </div>
+    <span class="titulo-derecha">FACTURA</span>
+  </div>
+
+  <div class="contenedor-factura">
+
+    @if (factura) {
+      <div class="tarjeta-factura">
+        <h2 class="titulo-factura">Tu factura</h2>
+        <p class="subtitulo-factura">Mesa {{ factura.mesa }} · {{ factura.fecha }}</p>
+
+        <table class="tabla-factura">
+          <tr>
+            <th class="izq">Producto</th>
+            <th>Cantidad</th>
+            <th class="der">Importe</th>
+          </tr>
+          @for (l of paginar(factura.lineas, paginaLineas, LINEAS_POR_PAGINA); track $index) {
+            <tr>
+              <td class="izq">{{ l.nombre }}</td>
+              <td>{{ l.cantidad }}</td>
+              <td class="der">${{ l.importe }}</td>
+            </tr>
+          }
+        </table>
+        <app-paginador texto="Productos" [pagina]="paginaLineas" [total]="totalPaginas(factura.lineas, LINEAS_POR_PAGINA)" (cambio)="paginaLineas = $event"></app-paginador>
+
+        <p class="linea-total">Subtotal: ${{ factura.subtotal }}</p>
+        @if (factura.descuento > 0) {
+          <p class="linea-total">Descuento por juegos ({{ factura.descuentoPorc }}%): -${{ factura.descuento }}</p>
+        }
+        @if (factura.propina > 0) {
+          <p class="linea-total">Propina: ${{ factura.propina }}</p>
+        }
+        <p class="total-final">TOTAL: ${{ factura.total }}</p>
+      </div>
+    }
+
+    @if (errorGeneral) {
+      <div class="mensaje-error">{{ errorGeneral }}</div>
+    }
+    @if (mensajeExito) {
+      <div class="mensaje-exito">{{ mensajeExito }}</div>
+    }
+
+    <div class="botones-factura">
+      @if (factura) {
+        <button type="button" class="btn-naranja" [disabled]="descargando" (click)="descargar()">
+          {{ descargando ? 'GENERANDO...' : 'DESCARGAR FACTURA (PDF)' }}
+        </button>
+      }
+      @if (cargado) {
+        <button type="button" class="btn-beige" (click)="volver()">VOLVER</button>
+      }
+    </div>
+  </div>
+</div>

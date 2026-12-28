@@ -1,0 +1,172 @@
+.pantalla-bodesur {
+  background-color: #1f130b; /* Fondo unificado corporativo */
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.contenedor-central-resorte {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; 
+  align-items: center;
+  padding: 1rem 1.5rem;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 2rem;
+}
+
+.titulo-perfil {
+  font-family: Arial, sans-serif;
+  font-size: clamp(1.6rem, 7vw, 2.2rem);
+  text-align: center;
+  font-weight: bold;
+  color: #c78b4f;
+  letter-spacing: 1px;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.contenedor-botones-roles {
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.btn-rol {
+  width: 100%;
+  padding: 1.1rem 1rem;
+  font-size: clamp(1rem, 4.2vw, 1.15rem);
+  border-radius: 6px;
+  border: none;
+  font-family: Arial, sans-serif;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  transition: transform 0.1s ease, filter 0.2s ease;
+  text-align: center;
+}
+
+.btn-naranja {
+  background-color: #c78b4f !important;
+  color: #141414 !important;
+}
+
+/* Reemplazado el beige claro por el tinto corporativo sólido */
+.btn-beige {
+  background-color: #59221d !important;
+  color: #ffffff !important;
+}
+
+.btn-rol:active {
+  transform: scale(0.95);
+  filter: brightness(0.9);
+}
+
+.circulo-icono {
+  width: clamp(130px, 40vw, 170px);
+  height: clamp(130px, 40vw, 170px);
+  background-color: #141414;
+  border: 2px solid #c78b4f;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.5rem 0;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.foto-circulo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.barra-superior-oscura {
+  height: 70px;
+  background-color: #1a1a1a;
+  width: calc(100% + 3rem); 
+  margin: -1.5rem -1.5rem 2rem -1.5rem;
+  padding: 1.2rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  font-size: 0.9rem;
+  color: #ffffff;
+  border-bottom: 2px solid #c78b4f;
+}
+
+.logo-barra {
+  width: 40px; 
+  height: 40px;
+  object-fit: cover;
+  clip-path: circle(43% at 50% 50%); 
+}
+
+.contenedor-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-equipo {
+  padding-bottom: 1.5rem;
+  padding-top: 0.5rem;
+  opacity: 0.8;
+  text-align: center;
+  color: #b0a499;
+  font-size: 0.85rem;
+  font-family: Arial, sans-serif;
+  margin-top: auto;
+}
+/* Datos de la mesa escaneada */
+.tarjeta-info-mesa {
+  width: 100%;
+  background-color: #4a3324;
+  border: 2px solid #c78b4f;
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  font-size: 1.1rem;
+  box-sizing: border-box;
+}
+
+.tarjeta-info-mesa p {
+  margin: 0.35rem 0;
+}
+
+.titulo-info-mesa {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #c78b4f;
+}
+
+.texto-libre { color: #34d399; }
+.texto-ocupada { color: #fca5a5; }
+
+/* Barra superior igual a la del resto de las pantallas */
+.barra-superior-oscura {
+  flex: 0 0 8vh;
+  min-height: 60px;
+  height: auto;
+  width: auto;
+  margin: 0;
+  padding: 0 1.5rem;
+  box-sizing: border-box;
+}
+
+.contenedor-central-resorte {
+  margin-top: 0;
+  padding-top: 1.5rem;
+}

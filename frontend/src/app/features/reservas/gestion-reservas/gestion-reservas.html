@@ -1,0 +1,97 @@
+<div class="pantalla-bodesur">
+  <div class="barra-superior-oscura">
+    <div class="contenedor-marca">
+      <img src="assets/Logo4.png" alt="Logo" class="logo-barra">
+      <span>BODESUR</span>
+    </div>
+    <span class="titulo-barra">RESERVAS</span>
+  </div>
+
+  <div class="contenido">
+    <h2 class="titulo-pantalla">RESERVAS</h2>
+
+    <div class="pestanias">
+      <button type="button" [class.activa]="pestania === 'pendientes'" (click)="pestania = 'pendientes'; pagina = 1">PENDIENTES ({{ pendientes.length }})</button>
+      <button type="button" [class.activa]="pestania === 'confirmadas'" (click)="pestania = 'confirmadas'; pagina = 1; cerrar()">CONFIRMADAS ({{ confirmadas.length }})</button>
+    </div>
+
+    @if (errorGeneral) { <div class="mensaje-error">{{ errorGeneral }}</div> }
+    @if (mensajeExito) { <div class="mensaje-exito">{{ mensajeExito }}</div> }
+
+    @if (pestania === 'pendientes') {
+    @if (pendientes.length === 0) {
+      <app-estado-vacio tipo="reserva" texto="No hay reservas para confirmar."></app-estado-vacio>
+    }
+
+    <div class="lista">
+      @for (r of pendientesVisibles; track r.id) {
+        <div class="tarjeta">
+          <p class="tarjeta-titulo">{{ r.clienteNombre }}</p>
+          <p><strong>Día:</strong> {{ textoFecha(r.fechaHora) }}</p>
+          <p><strong>Personas:</strong> {{ r.personas }} · <strong>Mesa:</strong> {{ r.tipoMesa === 'vip' ? 'VIP' : r.tipoMesa === 'discapacitados' ? 'Movilidad reducida' : 'Estándar' }}</p>
+          @if (r.comentario) { <p><strong>Comentario:</strong> {{ r.comentario }}</p> }
+
+          @if (abiertaId !== r.id) {
+            <div class="botones-fila">
+              <button type="button" class="btn btn-peligro" (click)="abrir(r, 'rechazar')">RECHAZAR</button>
+              <button type="button" class="btn btn-ok" (click)="abrir(r, 'confirmar')">CONFIRMAR</button>
+            </div>
+          }
+
+          @if (abiertaId === r.id && accion === 'confirmar') {
+            <div class="campo">
+              <label [for]="'mesa-' + r.id">Mesa para la reserva</label>
+              @if (mesasPara(r).length === 0) {
+                <p class="texto-error-campo">No hay mesas libres con lugar suficiente para ese horario.</p>
+              } @else {
+                <select [id]="'mesa-' + r.id" class="input-estilizado" [(ngModel)]="mesaElegida">
+                  @for (m of mesasPara(r); track m.id) {
+                    <option [value]="m.id">Mesa {{ m.numero }} · {{ m.capacidad }} lugares · {{ m.tipo === 'vip' ? 'VIP' : m.tipo === 'discapacitados' ? 'Movilidad reducida' : 'Estándar' }}</option>
+                  }
+                </select>
+              }
+            </div>
+            <div class="botones-fila">
+              <button type="button" class="btn btn-secundario" (click)="cerrar()">VOLVER</button>
+              <button type="button" class="btn btn-ok" [disabled]="procesando || !mesaElegida" (click)="confirmar(r)">CONFIRMAR</button>
+            </div>
+          }
+
+          @if (abiertaId === r.id && accion === 'rechazar') {
+            <div class="campo">
+              <label [for]="'motivo-' + r.id">Motivo del rechazo</label>
+              <textarea [id]="'motivo-' + r.id" class="input-estilizado" [(ngModel)]="motivo" maxlength="200"
+                        placeholder="Por ejemplo: ese día el local está cerrado por un evento privado"></textarea>
+            </div>
+            <div class="botones-fila">
+              <button type="button" class="btn btn-secundario" (click)="cerrar()">VOLVER</button>
+              <button type="button" class="btn btn-peligro" [disabled]="procesando" (click)="rechazar(r)">RECHAZAR</button>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    @if (!abiertaId) {
+      <app-paginador [pagina]="pagina" [total]="totalPaginas(pendientes, POR_PAGINA)" (cambio)="pagina = $event"></app-paginador>
+    }
+    }
+
+    @if (pestania === 'confirmadas') {
+      @if (confirmadas.length === 0) {
+        <app-estado-vacio tipo="reserva" texto="No hay reservas confirmadas próximas."></app-estado-vacio>
+      }
+      <div class="lista">
+        @for (r of paginar(confirmadas, pagina, 3); track r.id) {
+          <div class="tarjeta">
+            <p class="tarjeta-titulo">{{ r.clienteNombre }} · Mesa {{ r.mesaNumero }}</p>
+            <p>{{ textoFecha(r.fechaHora) }} · {{ r.personas }} personas</p>
+          </div>
+        }
+      </div>
+      <app-paginador [pagina]="pagina" [total]="totalPaginas(confirmadas, 3)" (cambio)="pagina = $event"></app-paginador>
+    }
+
+    <button type="button" class="btn btn-secundario btn-volver" (click)="volver()">VOLVER</button>
+  </div>
+</div>

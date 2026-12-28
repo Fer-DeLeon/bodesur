@@ -1,0 +1,173 @@
+/* CONTENEDOR PRINCIPAL ESTRICTO */
+.pantalla-bodesur {
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: #1f130b; /* Fondo unificado un poco más profundo */
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+/* BARRA SUPERIOR ESTÁNDAR */
+.barra-superior-oscura {
+  flex: 0 0 8vh;
+  min-height: 60px;
+  background-color: #1a1a1a;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  border-bottom: 2px solid #c78b4f;
+}
+
+.contenedor-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.logo-barra {
+  width: clamp(30px, 4.5vh, 40px);
+  height: clamp(30px, 4.5vh, 40px);
+  object-fit: cover;
+  clip-path: circle(43% at 50% 50%); 
+}
+
+/* CONTENEDOR CENTRAL (RESORTE) */
+.contenedor-central-resorte {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 2vh 1.5rem;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.mensaje-carga {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ebdcc9;
+  font-family: Arial, sans-serif;
+  font-size: clamp(1rem, 2.5vh, 1.2rem);
+}
+
+.contenedor-graficos-general {
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ZONA DEL GRÁFICO (Flexible para crecer) */
+.zona-grafico-activa {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.paso-grafico {
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+}
+
+.texto-pregunta {
+  font-family: Arial, sans-serif;
+  font-size: clamp(0.95rem, 2.2vh, 1.2rem);
+  text-align: center;
+  line-height: 1.3;
+  margin: 0 0 1.5vh 0;
+  color: #c78b4f;
+  font-weight: bold;
+}
+
+/* CAJA DEL GRÁFICO (Adaptada a oscuro corporativo en lugar de gris claro) */
+.caja-grafico {
+  background-color: #141414;
+  border: 1px solid #5c3a26;
+  border-radius: 8px;
+  padding: 10px;
+  width: 100%;
+  flex: 1; /* Esto hace que el gráfico ocupe el máximo espacio posible */
+  max-height: 45vh; /* Límite para no empujar los botones afuera */
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ZONA DE BOTONES (CERO BLANCOS) */
+.botonera-inferior {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5vh;
+  margin-top: 2vh;
+}
+
+.fila-botones {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.btn-oscuro, .btn-naranja {
+  border-radius: 8px;
+  border: none;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  letter-spacing: 1px;
+  padding: clamp(0.9rem, 2.2vh, 1.2rem);
+  font-size: clamp(0.9rem, 2vh, 1.1rem);
+  transition: transform 0.1s ease, filter 0.2s ease;
+  text-align: center;
+}
+
+.btn-oscuro {
+  flex: 1;
+  background-color: #141414 !important;
+  color: #ffffff !important;
+  border: 1px solid #5c3a26 !important;
+}
+
+.btn-naranja {
+  width: 100%;
+  background-color: #c78b4f !important;
+  color: #141414 !important;
+}
+
+button:active {
+  transform: scale(0.95);
+  filter: brightness(0.9);
+}
+
+/* FOOTER */
+.footer-equipo {
+  flex: 0 0 auto;
+  padding-bottom: 2vh;
+  text-align: center;
+  opacity: 0.8;
+  font-size: clamp(0.75rem, 1.5vh, 0.9rem);
+  font-family: Arial, sans-serif;
+  color: #b0a499;
+}

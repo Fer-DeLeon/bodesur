@@ -1,0 +1,7 @@
+.contenedor-dado { width: clamp(90px, 16vh, 130px); height: clamp(90px, 16vh, 130px); background-color: #10b981; border-radius: 16px; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 15px rgba(0,0,0,0.2), 0 4px 10px rgba(0,0,0,0.3); border: 3px solid #047857; margin: 2vh 0; transition: transform 0.1s; }
+.numero-dado { font-size: clamp(3.5rem, 7vh, 5rem); font-weight: bold; color: white; }
+.animacion-dado { animation: bounce 0.3s infinite alternate; }
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-15px); }
+}
